@@ -15,11 +15,13 @@
   <meta property="og:image" content="https://pipedream.ventures/apps/alltails/img/icon.png">
   <meta name="apple-itunes-app" content="app-id=6827645579">
   <link rel="preload" href="/apps/alltails/fonts/AlloAT-DisplayRound.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/apps/alltails/fonts/AlloAT-TextRegular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/apps/alltails/invite.css">
+  <noscript><style>main[hidden] { display: grid !important; } #ask[hidden] { display: block !important; }</style></noscript>
 </head>
 <body>
   <div id="paws" aria-hidden="true"></div>
-  <main class="layout">
+  <main class="layout" hidden>
     <div class="invite">
       <div class="faces" id="faces" hidden></div>
       <img class="icon" id="icon" src="/apps/alltails/img/icon.png" alt="AllTails app icon" width="96" height="96">
@@ -36,11 +38,11 @@
         </ol>
         <p class="hint">Already have AllTails? <a href="#" class="open-app">Open it</a>.</p>
         <div class="code-box" id="code-box" hidden>
-          <button class="code" id="code" type="button" aria-label="Copy invite link"></button>
+          <button class="code" id="code" type="button" aria-label="Copy invite link"><span class="code-value"></span><span class="code-confirmation" aria-hidden="true">Copied</span></button>
           <p class="hint">Your invite code. Tap to copy it again.</p>
         </div>
       </section>
-      <section id="ask">
+      <section id="ask" hidden>
         <h1>Add them to your pack</h1>
         <p>Someone you walk with uses AllTails. Share your pack and their walks with your dogs show up for you.</p>
         <div class="actions">
@@ -63,6 +65,92 @@
     </div>
   </main>
   <footer class="colophon"><a href="/apps/alltails/">AllTails</a><a href="/apps/alltails/guide.html">User manual</a><a href="/apps/alltails/support">Help</a><a href="/apps/alltails/privacy">Privacy</a></footer>
+  <script>
+    (function () {
+      var t = new URLSearchParams(location.search).get("t") || "";
+      if (!/^[A-Za-z0-9]+$/.test(t)) {
+        document.getElementById("ask").hidden = false;
+        return;
+      }
+      window.alltailsLink = "alltails://invite?t=" + encodeURIComponent(t);
+      document.getElementById("join").hidden = false;
+      document.getElementById("ask").hidden = true;
+    })();
+
+    // Personal invite: alltailsapp.com injects who sent it.
+    (function () {
+      var el = document.getElementById("invite-preview");
+      if (!el || !window.alltailsLink) return;
+      var data;
+      try { data = JSON.parse(el.textContent); } catch (e) { return; }
+      if (!data || !data.code) return;
+      var dogs = (data.dogs || []).filter(function (d) { return d && d.name; });
+      var person = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c0-4.7 3.8-8 8.5-8s8.5 3.3 8.5 8z"/></svg>';
+      var faces = document.getElementById("faces");
+      function face(cls, photo, fallback, alt) {
+        var f = document.createElement("div");
+        f.className = "face" + cls;
+        if (photo) {
+          var img = new Image();
+          img.src = photo; img.alt = alt;
+          img.onerror = function () { f.innerHTML = fallback; };
+          f.appendChild(img);
+        } else f.innerHTML = fallback;
+        faces.appendChild(f);
+      }
+      face(" owner", data.owner_avatar, person, data.owner_name || "");
+      dogs.slice(0, 4).forEach(function (d) {
+        var span = document.createElement("span");
+        span.textContent = d.symbol || "\uD83D\uDC15";
+        face("", d.photo, span.outerHTML, d.name);
+      });
+      faces.hidden = false;
+      faces.classList.add("wiggle");
+      document.getElementById("icon").hidden = true;
+
+      var list = dogs.map(function (d) { return d.name; });
+      var names = list.length < 3 ? list.join(" and ") : list.slice(0, -1).join(", ") + ", and " + list[list.length - 1];
+      var join = document.getElementById("join");
+      if (data.owner_name && data.pack_name) join.querySelector("h1").textContent = data.owner_name + " invited you to " + data.pack_name;
+      else if (data.pack_name) join.querySelector("h1").textContent = "Join " + data.pack_name + " on AllTails";
+      if (list.length) join.querySelector("p").textContent = names + (list.length === 1 ? " is" : " are") + " waiting for a walk.";
+
+      if (data.code.length <= 8) {
+        document.getElementById("code-box").hidden = false;
+      }
+      var code = document.getElementById("code");
+      code.querySelector(".code-value").textContent = data.code.toUpperCase();
+      var codeReset;
+      code.addEventListener("click", function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () {
+          code.classList.add("is-copied");
+          clearTimeout(codeReset);
+          codeReset = setTimeout(function () { code.classList.remove("is-copied"); }, 1200);
+        }, function () {});
+      });
+      // The app reads the invite from the clipboard after install.
+      window.copyInvite = function () {
+        try { navigator.clipboard.writeText(location.href).catch(function () {}); } catch (e) {}
+      };
+    })();
+    // Tapping the invite link in Messages opens the app when it's installed
+    // (universal link), so anyone on this page most likely doesn't have it.
+    // Get AllTails copies the invite and goes to TestFlight; Open it is for
+    // people who opened the link in Safari directly.
+    (function () {
+      document.querySelectorAll(".get-app").forEach(function (a) {
+        a.addEventListener("click", function () { if (window.copyInvite) window.copyInvite(); });
+      });
+      document.querySelectorAll(".open-app").forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (window.copyInvite) window.copyInvite();
+          location.href = window.alltailsLink || "alltails://invite";
+        });
+      });
+    })();
+    document.querySelector("main").hidden = false;
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
   <script>
     // QR of this exact link, so a desktop visitor can open it on their iPhone.
@@ -115,84 +203,6 @@
       setInterval(walk, 3200);
     })();
 
-    (function () {
-      var t = new URLSearchParams(location.search).get("t") || "";
-      if (!/^[A-Za-z0-9]+$/.test(t)) return;
-      window.alltailsLink = "alltails://invite?t=" + encodeURIComponent(t);
-      document.getElementById("join").hidden = false;
-      document.getElementById("ask").hidden = true;
-    })();
-
-    // Personal invite: alltailsapp.com injects who sent it.
-    (function () {
-      var el = document.getElementById("invite-preview");
-      if (!el || !window.alltailsLink) return;
-      var data;
-      try { data = JSON.parse(el.textContent); } catch (e) { return; }
-      if (!data || !data.code) return;
-      var dogs = (data.dogs || []).filter(function (d) { return d && d.name; });
-      var person = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c0-4.7 3.8-8 8.5-8s8.5 3.3 8.5 8z"/></svg>';
-      var faces = document.getElementById("faces");
-      function face(cls, photo, fallback, alt) {
-        var f = document.createElement("div");
-        f.className = "face" + cls;
-        if (photo) {
-          var img = new Image();
-          img.src = photo; img.alt = alt;
-          img.onerror = function () { f.innerHTML = fallback; };
-          f.appendChild(img);
-        } else f.innerHTML = fallback;
-        faces.appendChild(f);
-      }
-      face(" owner", data.owner_avatar, person, data.owner_name || "");
-      dogs.slice(0, 4).forEach(function (d) {
-        var span = document.createElement("span");
-        span.textContent = d.symbol || "\uD83D\uDC15";
-        face("", d.photo, span.outerHTML, d.name);
-      });
-      faces.hidden = false;
-      faces.classList.add("wiggle");
-      document.getElementById("icon").hidden = true;
-
-      var list = dogs.map(function (d) { return d.name; });
-      var names = list.length < 3 ? list.join(" and ") : list.slice(0, -1).join(", ") + ", and " + list[list.length - 1];
-      var join = document.getElementById("join");
-      if (data.owner_name && data.pack_name) join.querySelector("h1").textContent = data.owner_name + " invited you to " + data.pack_name;
-      else if (data.pack_name) join.querySelector("h1").textContent = "Join " + data.pack_name + " on AllTails";
-      if (list.length) join.querySelector("p").textContent = names + (list.length === 1 ? " is" : " are") + " waiting for a walk.";
-
-      if (data.code.length <= 8) {
-        document.getElementById("code-box").hidden = false;
-      }
-      var code = document.getElementById("code");
-      code.textContent = data.code.toUpperCase();
-      code.addEventListener("click", function () {
-        if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () {
-          code.textContent = "Copied";
-          setTimeout(function () { code.textContent = data.code.toUpperCase(); }, 1200);
-        }, function () {});
-      });
-      // The app reads the invite from the clipboard after install.
-      window.copyInvite = function () {
-        try { navigator.clipboard.writeText(location.href).catch(function () {}); } catch (e) {}
-      };
-    })();
-    // Tapping the invite link in Messages opens the app when it's installed
-    // (universal link), so anyone on this page most likely doesn't have it.
-    // Get AllTails copies the invite and goes to TestFlight; Open it is for
-    // people who opened the link in Safari directly.
-    (function () {
-      document.querySelectorAll(".get-app").forEach(function (a) {
-        a.addEventListener("click", function () { if (window.copyInvite) window.copyInvite(); });
-      });
-      document.querySelectorAll(".open-app").forEach(function (a) {
-        a.addEventListener("click", function (e) {
-          e.preventDefault();
-          if (window.copyInvite) window.copyInvite();
-          location.href = window.alltailsLink || "alltails://invite";
-        });
-      });
-    })();
   </script>
 </body>
 </html>
