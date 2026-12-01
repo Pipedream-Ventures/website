@@ -21,198 +21,80 @@
   <meta name="twitter:description" content="Track walks. Share the replay.">
   <meta name="twitter:image" content="https://alltailsapp.com/apps/alltails/img/og.jpg">
   <meta name="apple-itunes-app" content="app-id=6827645579">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Parkinsans:wght@700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --paper: #F7F8FB;
-      --white: #FFFFFF;
-      --ink: #11131F;
-      --slate: #52535F;
-      --muted: #7A7C88;
-      --cobalt: #606CFF;
-      --cobalt-deep: #4B55E8;
-      --tennis: #C8F45D;
-      --shadow: 0 10px 30px rgba(17, 19, 31, .08);
-      --gutter: 16px;
-      --btn-h: 52px;
-      --card-r: 22px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-text-size-adjust: 100%; }
-    body { background: var(--paper); color: var(--ink); font-family: "Figtree", -apple-system, system-ui, sans-serif; line-height: 1.55; overflow-x: hidden; }
-    img { display: block; max-width: 100%; height: auto; }
-    a { color: inherit; }
-    .wrap { width: min(100% - 2 * var(--gutter), 1080px); margin: 0 auto; }
-    h1, h2, .brand { font-family: "Parkinsans", "Figtree", system-ui, sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
-
-    /* Nav: glass over paper */
-    nav { position: sticky; top: 0; z-index: 10; background: rgba(247, 248, 251, .72); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
-    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; text-decoration: none; }
-    .brand img { width: 32px; height: 32px; border-radius: 8px; }
-    .nav-links { display:flex; align-items:center; gap:22px; }
-    .nav-guide { display:inline-flex; align-items:center; min-height:44px; font-size:.9rem; font-weight:600; text-decoration:none; color:var(--slate); }
-    .nav-guide:hover { color:var(--cobalt-deep); }
-    .nav-cta { --h: 44px; display: inline-flex; align-items: center; height: var(--h); padding: 0 16px; border-radius: calc(var(--h) / 2); background: var(--ink); color: var(--white); font-weight: 700; font-size: .9rem; text-decoration: none; }
-
-    /* Buttons */
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: var(--btn-h); padding: 0 26px; border-radius: calc(var(--btn-h) / 2); background: var(--cobalt-deep); color: var(--white); font-weight: 700; font-size: 1.05rem; text-decoration: none; transition: transform .15s ease, background .15s ease; }
-    .btn:hover { background: #3d46c5; transform: translateY(-1px); }
-    .btn:focus-visible, .nav-cta:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
-    .btn svg { width: 20px; height: 20px; flex: none; }
-    .btn.light { background: var(--white); color: var(--ink); }
-    .btn.light:hover { background: var(--paper); }
-
-    /* Hero */
-    .hero { display: grid; gap: 40px; align-items: center; padding: 40px 0 64px; }
-    .hero h1 { font-size: clamp(2.6rem, 11vw, 4.6rem); }
-    .hero h1 span { color: var(--cobalt); }
-    .lede { margin: 18px 0 28px; max-width: 30rem; color: var(--slate); font-size: 1.15rem; }
-    .note { margin-top: 14px; color: var(--muted); font-size: .9rem; }
-
-    /* Phone frame: inner radius = outer radius minus bezel */
-    .phone { --bezel: 10px; --r: 50px; width: min(300px, 78vw); margin: 0 auto; padding: var(--bezel); border-radius: var(--r); background: var(--ink); box-shadow: 0 30px 60px rgba(17, 19, 31, .18); }
-    .phones { position: relative; width: min(420px, 92vw); margin: 0 auto; aspect-ratio: 420 / 575; overflow: visible; }
-    .phones .phone { position: absolute; width: 64%; }
-    .phones .back { left: 4%; top: 8%; transform: rotate(-6deg); opacity: .96; }
-    .phones .front { right: 4%; top: 0; transform: rotate(3deg); }
-    .phone img, .phone video { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1560; object-fit: cover; border-radius: calc(var(--r) - var(--bezel)); }
-
-    section { padding: 64px 0; }
-    .kicker { display: block; margin-bottom: 10px; color: var(--cobalt); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    h2 { font-size: clamp(2rem, 8vw, 3.2rem); max-width: 16ch; }
-    .sub { margin-top: 14px; max-width: 34rem; color: var(--slate); font-size: 1.1rem; }
-
-    /* Track tiles */
-    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 32px; }
-    .tile { padding: 20px; border-radius: var(--card-r); background: var(--white); box-shadow: var(--shadow); }
-    .tile h3 { margin-bottom: 4px; font-size: 1.05rem; font-weight: 700; }
-    .tile p { color: var(--slate); font-size: .98rem; }
-
-    /* Replay band */
-    .band { background: var(--cobalt); color: var(--white); }
-    .band .kicker { color: var(--tennis); }
-    .band .sub { color: rgba(255, 255, 255, .82); }
-    .band .tile { color: var(--ink); }
-    .cards { display: flex; gap: 14px; margin-top: 36px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; }
-    .cards::-webkit-scrollbar { display: none; }
-    .cards figure { flex: 0 0 min(62vw, 240px); scroll-snap-align: start; }
-    .cards img { width: 100%; border-radius: 7% / 4%; box-shadow: 0 20px 40px rgba(17, 19, 31, .25); }
-    .cards figcaption { margin-top: 12px; font-weight: 700; }
-    .cards figcaption small { display: block; color: rgba(255, 255, 255, .72); font-size: .9rem; font-weight: 400; }
-    .band .fine { margin-top: 28px; color: rgba(255, 255, 255, .82); font-size: .98rem; }
-
-    /* Packs */
-    .duo { display: grid; gap: 12px; margin-top: 32px; }
-    .duo .tile { padding: 26px; }
-    .duo .tile h3 { font-family: "Parkinsans", "Figtree", sans-serif; font-size: 1.45rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 8px; }
-    .duo .tile ul { list-style: none; margin-top: 14px; }
-    .duo .tile li { position: relative; padding-left: 22px; margin-top: 8px; color: var(--slate); }
-    .duo .tile li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 50%; background: var(--cobalt); }
-    .duo .walker { background: var(--ink); color: var(--white); }
-    .duo .walker p, .duo .walker li { color: rgba(255, 255, 255, .78); }
-    .duo .walker li::before { background: var(--tennis); }
-
-    /* Beta install instructions */
-    #beta { scroll-margin-top:80px; }
-    .beta-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:start; gap:28px; }
-    .beta-top h2 { max-width:18ch; }
-    .beta-steps { counter-reset:beta; list-style:none; padding:0; display:grid; gap:28px; margin-top:36px; }
-    .beta-steps li { counter-increment:beta; position:relative; padding-left:50px; }
-    .beta-steps li::before { content:counter(beta); --size:32px; position:absolute; top:0; left:0; width:var(--size); height:var(--size); border-radius:calc(var(--size) / 2); background:var(--white); color:var(--cobalt-deep); font-weight:700; display:grid; place-items:center; }
-    .beta-steps h3 { font-size:1.1rem; margin-bottom:6px; }
-    .beta-steps p { color:var(--slate); }
-    .beta-steps a,.beta-help a { color:var(--cobalt-deep); text-underline-offset:.2em; }
-    .beta-help { margin-top:30px; color:var(--slate); }
-    @media(min-width:820px) { .beta-steps { grid-template-columns:repeat(3,1fr); gap:36px; } }
-    @media(max-width:540px) { .nav-notes { display:none; } .nav-links { gap:12px; } .nav-guide { font-size:.8rem; } .nav-cta { padding-inline:12px; font-size:.8rem; } nav .brand { gap:7px; font-size:1rem; } }
-    @media(max-width:370px) { .nav-links { gap:10px; } nav .brand { font-size:0; gap:0; } }
-
-    /* Final CTA */
-    .final { text-align: center; }
-    .final img { width: 96px; height: 96px; margin: 0 auto 20px; border-radius: 22px; box-shadow: var(--shadow); }
-    .final h2 { margin: 0 auto 24px; }
-
-    footer { padding: 32px 0 48px; color: var(--muted); font-size: .9rem; }
-    footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
-    footer nav { position: static; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; display: flex; flex-wrap: wrap; gap: 8px 20px; }
-    footer a { color: var(--slate); font-weight: 600; text-decoration: none; white-space: nowrap; }
-    footer a:hover { color: var(--ink); }
-
-    @media (min-width: 820px) {
-      .hero { grid-template-columns: 1.1fr .9fr; padding: 72px 0 96px; }
-      section { padding: 96px 0; }
-      .duo { grid-template-columns: 1fr 1fr; }
-      .cards { overflow: visible; }
-      .cards { gap: 28px; }
-      .cards figure { flex: 0 1 280px; }
-    }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-  </style>
+  <link rel="preload" href="/apps/alltails/fonts/AlloAT-DisplayRound.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/apps/alltails/fonts/AlloAT-TextRegular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/apps/alltails/home.css">
 </head>
 <body>
-  <nav>
-    <div class="wrap">
-      <a class="brand" href="/apps/alltails/"><img src="/apps/alltails/img/icon.png" alt="">AllTails</a>
-      <div class="nav-links"><a class="nav-guide" href="/apps/alltails/guide.html">User manual</a><a class="nav-guide nav-notes" href="/field-notes">Field Notes</a><a class="nav-guide" href="/apps/alltails/support.html">Help</a><a class="nav-cta" href="#beta">Join the Beta</a></div>
+  <header class="site-nav">
+    <div class="container">
+      <a class="brand" href="/apps/alltails/"><img src="/apps/alltails/img/icon.png" width="36" height="36" alt=""><span>AllTails</span></a>
+      <nav class="nav-links" aria-label="Main"><a class="nav-manual" href="/apps/alltails/guide.html">User manual</a><a class="nav-notes" href="/field-notes">Field Notes</a><a href="/apps/alltails/support.html">Help</a><a class="btn" href="#beta">Join the Beta</a></nav>
     </div>
-  </nav>
+  </header>
 
   <main>
-    <div class="wrap hero">
+    <div class="container hero">
       <div>
-        <h1>Log your <span>dog walks.</span></h1>
-        <p class="lede">A fun dog walking app for you and your pups. Save routes, share with family and friends, and keep a healthy streak with your pups.</p>
+        <h1>Log your dog walks.</h1>
+        <p class="lead">A fun dog walking app for you and your pups. Save routes, share with family and friends, and keep a healthy streak with your pups.</p>
         <a class="btn" href="https://testflight.apple.com/join/zWksdT2h">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="10" r="2.2"/><circle cx="9.5" cy="6" r="2.2"/><circle cx="14.5" cy="6" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/><path d="M12 11c-3.2 0-6 4.6-6 6.8 0 1.8 1.6 2.4 3 2.4 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.4 0 3-.6 3-2.4C18 15.6 15.2 11 12 11z"/></svg>
           Join the Free Beta
         </a>
-        <p class="note">Free on TestFlight for iPhone and Apple Watch. App Store launch soon.<br><a href="#beta">How to join the beta</a></p>
+        <p class="note">Free on TestFlight for iPhone and Apple Watch. App Store launch soon. <a href="#beta">How to join the beta</a></p>
       </div>
-      <div class="phones"><div class="phone back"><img src="/apps/alltails/img/screen-pack.webp" width="720" height="1564" alt="My Pack: Ralph, Arlo, Seth and Morgan, 4.4 miles this week and a 4-day streak."></div><div class="phone front"><video src="/apps/alltails/img/hero-replay.mp4" poster="/apps/alltails/img/hero-replay-poster.webp" width="720" height="1564" autoplay muted loop playsinline aria-label="The animated replay of a walk with Ralph and Arlo, then swiping between share cards."></video></div></div>
+      <div class="phones">
+        <figure class="phone back"><img src="/apps/alltails/img/screen-pack.webp" width="720" height="1564" alt="My Pack: Ralph, Arlo, Seth and Morgan, 4.4 miles this week and a 4-day streak."></figure>
+        <figure class="phone front"><video id="replay" src="/apps/alltails/img/hero-replay.mp4" poster="/apps/alltails/img/hero-replay-poster.webp" width="720" height="1564" autoplay muted loop playsinline aria-label="The animated replay of a walk with Ralph and Arlo, then swiping between share cards."></video><button class="replay-toggle" type="button" aria-controls="replay" hidden>Pause</button></figure>
+      </div>
     </div>
 
-    <section>
-      <div class="wrap">
-        <span class="kicker">Track</span>
-        <h2>Track the walk for each dog.</h2>
-        <p class="sub">Include everybody in your pack for logged walks. AllTails remembers every route and gives you fun data about each dog.</p>
-        <div class="tiles">
-          <div class="tile"><h3>Live route</h3><p>Route, time, distance and pace while you walk.</p></div>
-          <div class="tile"><h3>Miles for each dog</h3><p>Each dog gets its own totals and streak.</p></div>
-          <div class="tile"><h3>Every route saved</h3><p>Look back at any walk on the map.</p></div>
-          <div class="tile"><h3>Milestones</h3><p>Earn milestones for distance, streaks and long walks.</p></div>
-          <div class="tile"><h3>Apple Watch</h3><p>Start and track a walk from your wrist.</p></div>
-          <div class="tile"><h3>Lock Screen</h3><p>Start, pause and finish a walk from the Lock Screen.</p></div>
+    <section class="section">
+      <div class="container split">
+        <figure class="screen"><img src="/apps/alltails/img/screen-walk-live.webp" width="603" height="1311" alt="A walk in progress with Biscuit: 00:37 on the timer, 0.20 miles, 3:10 per mile pace, with Pause and Finish." loading="lazy"></figure>
+        <div class="copy">
+          <div class="head">
+            <h2>Track the walk for each dog.</h2>
+            <p>Include everybody in your pack for logged walks. AllTails remembers every route and gives you fun data about each dog.</p>
+          </div>
+          <ul class="facts">
+            <li><h3>Live route</h3><p>Route, time, distance and pace while you walk.</p></li>
+            <li><h3>Miles for each dog</h3><p>Each dog gets its own totals and streak.</p></li>
+            <li><h3>Every route saved</h3><p>Look back at any walk on the map.</p></li>
+            <li><h3>Milestones</h3><p>Earn milestones for distance, streaks and long walks.</p></li>
+            <li><h3>Apple Watch</h3><p>Start and track a walk from your wrist.</p></li>
+            <li><h3>Lock Screen</h3><p>Start, pause and finish a walk from the Lock Screen.</p></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="band">
-      <div class="wrap">
-        <span class="kicker">Replay</span>
-        <h2>Share anywhere.</h2>
-        <p class="sub">Every walk becomes an animated replay with your dogs on the route. Pick a card, including ones with your photos.</p>
-        <div class="cards">
-          <figure><img src="/apps/alltails/img/card-replay.webp" width="642" height="1152" alt="Replay card: Ralph and Arlo walking the route, 1.06 miles in." loading="lazy"><figcaption>Replay<small>Animated video</small></figcaption></figure>
-          <figure><img src="/apps/alltails/img/card-route.webp" width="642" height="1152" alt="Route card: a bright green route, 1.24 miles in 24:32." loading="lazy"><figcaption>Route<small>The map, the miles</small></figcaption></figure>
-          <figure><img src="/apps/alltails/img/card-photo.webp" width="642" height="1152" alt="Photo card: Ralph in the car window, Morning Sniff, 1.1 miles in 16:25." loading="lazy"><figcaption>Photo<small>Your dog up front</small></figcaption></figure>
-          <figure><img src="/apps/alltails/img/card-dogs.webp" width="642" height="1152" alt="Pack card: RALPH &amp; ARLO in big letters over two dog photos, 1.1 miles." loading="lazy"><figcaption>Pack<small>Every dog's photo</small></figcaption></figure>
-          <figure><img src="/apps/alltails/img/card-split.webp" width="642" height="1152" alt="Split card: Ralph on top, Arlo below, with miles, time and pace." loading="lazy"><figcaption>Split<small>One dog per half</small></figcaption></figure>
+    <section class="section band">
+      <div class="container">
+        <div class="head">
+          <h2>Share anywhere.</h2>
+          <p>Every walk becomes an animated replay with your dogs on the route. Pick a card, including ones with your photos.</p>
+        </div>
+        <div class="rail" tabindex="0" aria-label="Share cards">
+          <figure><img src="/apps/alltails/img/card-replay.webp" width="642" height="1152" alt="Replay card: Ralph and Arlo walking the route, 1.06 miles in." loading="lazy"><figcaption>Replay<span>Animated video</span></figcaption></figure>
+          <figure><img src="/apps/alltails/img/card-route.webp" width="642" height="1152" alt="Route card: a bright green route, 1.24 miles in 24:32." loading="lazy"><figcaption>Route<span>The map, the miles</span></figcaption></figure>
+          <figure><img src="/apps/alltails/img/card-photo.webp" width="642" height="1152" alt="Photo card: Ralph in the car window, Morning Sniff, 1.1 miles in 16:25." loading="lazy"><figcaption>Photo<span>Your dog up front</span></figcaption></figure>
+          <figure><img src="/apps/alltails/img/card-dogs.webp" width="642" height="1152" alt="Pack card: RALPH &amp; ARLO in big letters over two dog photos, 1.1 miles." loading="lazy"><figcaption>Pack<span>Every dog’s photo</span></figcaption></figure>
+          <figure><img src="/apps/alltails/img/card-split.webp" width="642" height="1152" alt="Split card: Ralph on top, Arlo below, with miles, time and pace." loading="lazy"><figcaption>Split<span>One dog per half</span></figcaption></figure>
         </div>
         <p class="fine">Plus Big Number and Poster cards. Each share hides the start and end of the route, so home stays private.</p>
       </div>
     </section>
 
-    <section>
-      <div class="wrap">
-        <span class="kicker">Packs</span>
-        <h2>See who walked the dogs.</h2>
-        <p class="sub">Invite your family or your dog walker with a link. When someone walks your dogs, you get a heads-up and can follow along live.</p>
-        <div class="duo">
-          <div class="tile">
+    <section class="section">
+      <div class="container">
+        <div class="head">
+          <h2>See who walked the dogs.</h2>
+          <p>Invite your family or your dog walker with a link. When someone walks your dogs, you get a heads-up and can follow along live.</p>
+        </div>
+        <div class="pair">
+          <div class="panel">
             <h3>For families</h3>
             <p>Your partner, kids or roommate join your pack.</p>
             <ul>
@@ -221,43 +103,54 @@
               <li>Miles and streaks count for the whole pack.</li>
             </ul>
           </div>
-          <div class="tile walker">
+          <div class="panel walker">
             <h3>For dog walkers</h3>
             <p>One app for all your clients.</p>
             <ul>
-              <li>Join each client's pack.</li>
+              <li>Join each client’s pack.</li>
               <li>Switch packs from the top of the Pack tab.</li>
-              <li>Each client sees only their own dogs' walks.</li>
+              <li>Each client sees only their own dogs’ walks.</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="band">
-      <div class="wrap">
-        <span class="kicker">Health</span>
-        <h2>Keep your dogs happy and healthy.</h2>
-        <p class="sub">Get inspired to keep a healthy streak. AllTails suggests daily exercise for each dog from breed, weight and age.</p>
-        <div class="tiles">
-          <div class="tile"><h3>Walk streak</h3><p>Walk today to keep it going.</p></div>
-          <div class="tile"><h3>Daily exercise</h3><p>Suggested minutes for each dog, every day.</p></div>
-          <div class="tile"><h3>Weekly goal</h3><p>Pick a number of walks or minutes for each week.</p></div>
+    <section class="section">
+      <div class="container split flip">
+        <div class="copy">
+          <div class="head">
+            <h2>Keep your dogs happy and healthy.</h2>
+            <p>Get inspired to keep a healthy streak. AllTails suggests daily exercise for each dog from breed, weight and age.</p>
+          </div>
+          <ul class="facts stack">
+            <li><h3>Walk streak</h3><p>Walk today to keep it going.</p></li>
+            <li><h3>Daily exercise</h3><p>Suggested minutes for each dog, every day.</p></li>
+            <li><h3>Weekly goal</h3><p>Pick a number of walks or minutes for each week.</p></li>
+          </ul>
         </div>
+        <figure class="screen"><img src="/apps/alltails/img/screen-walk-details-stats.webp" width="603" height="1311" alt="Walk details for Morning Sniff: Biscuit walked 20 of a 75-minute daily goal, with splits and photos." loading="lazy"></figure>
       </div>
     </section>
 
-    <section id="beta">
-      <div class="wrap">
-        <div class="beta-top"><div><h2>Join the free beta.</h2><p class="sub">Install AllTails on your iPhone with TestFlight, Apple's app for trying beta apps.</p></div><a class="btn" href="https://testflight.apple.com/join/zWksdT2h">Join the Free Beta</a></div>
-        <ol class="beta-steps"><li><h3>Get TestFlight.</h3><p>Install <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight from the App Store</a> on your iPhone.</p></li><li><h3>Accept the invite.</h3><p>Return here and <a href="https://testflight.apple.com/join/zWksdT2h">open the AllTails beta</a>. Tap View in TestFlight, then Accept and Install.</p></li><li><h3>Open AllTails.</h3><p>Set up your dogs or open a pack invite from someone you walk with.</p></li></ol>
+    <section class="section" id="beta">
+      <div class="container">
+        <div class="beta-top">
+          <div class="head"><h2>Join the free beta.</h2><p>Install AllTails on your iPhone with TestFlight, Apple’s app for trying beta apps.</p></div>
+          <a class="btn" href="https://testflight.apple.com/join/zWksdT2h">Join the Free Beta</a>
+        </div>
+        <ol class="steps">
+          <li><h3>Get TestFlight.</h3><p>Install <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight from the App Store</a> on your iPhone.</p></li>
+          <li><h3>Accept the invite.</h3><p>Return here and <a href="https://testflight.apple.com/join/zWksdT2h">open the AllTails beta</a>. Tap View in TestFlight, then Accept and Install.</p></li>
+          <li><h3>Open AllTails.</h3><p>Set up your dogs or open a pack invite from someone you walk with.</p></li>
+        </ol>
         <p class="beta-help">iOS 17 or later. Optional Watch app: watchOS 11 or later. <a href="/apps/alltails/guide.html#beta">Read the install guide</a> or <a href="/apps/alltails/support.html#beta-install">get help joining</a>. On a computer? <a href="https://beta.alltailsapp.com">Scan the QR code</a>.</p>
       </div>
     </section>
 
-    <section class="final">
-      <div class="wrap">
-        <img src="/apps/alltails/img/icon.png" width="96" height="96" alt="AllTails app icon">
+    <section class="close">
+      <div class="container">
+        <img src="/apps/alltails/img/icon.png" width="112" height="112" alt="AllTails app icon">
         <h2>Take the dogs out.</h2>
         <a class="btn" href="https://testflight.apple.com/join/zWksdT2h">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="10" r="2.2"/><circle cx="9.5" cy="6" r="2.2"/><circle cx="14.5" cy="6" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/><path d="M12 11c-3.2 0-6 4.6-6 6.8 0 1.8 1.6 2.4 3 2.4 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.4 0 3-.6 3-2.4C18 15.6 15.2 11 12 11z"/></svg>
@@ -267,17 +160,33 @@
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <span>&copy; 2026 Pipedream Ventures LLC</span>
-      <nav aria-label="AllTails links">
-        <a href="https://beta.alltailsapp.com">Beta</a>
-        <a href="/apps/alltails/guide.html">User manual</a>
-        <a href="/field-notes">Field Notes</a>
-        <a href="/apps/alltails/support.html">Help center</a>
-        <a href="/apps/alltails/privacy.html">Privacy</a>
-      </nav>
+  <footer class="site-foot">
+    <div class="container">
+      <p class="mast" aria-hidden="true">AllTails</p>
+      <div class="row">
+        <span>&copy; 2026 Pipedream Ventures LLC</span>
+        <nav aria-label="AllTails links">
+          <a href="https://beta.alltailsapp.com">Beta</a>
+          <a href="/apps/alltails/guide.html">User manual</a>
+          <a href="/field-notes">Field Notes</a>
+          <a href="/apps/alltails/support.html">Help center</a>
+          <a href="/apps/alltails/privacy.html">Privacy</a>
+        </nav>
+      </div>
     </div>
   </footer>
+  <script>
+    // Pause control for the looping replay; it stays still for reduced motion.
+    (function () {
+      var v = document.getElementById("replay"), b = document.querySelector(".replay-toggle");
+      if (!v || !b) return;
+      b.hidden = false;
+      function sync() { b.textContent = v.paused ? "Play" : "Pause"; }
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
+      v.addEventListener("play", sync); v.addEventListener("pause", sync);
+      b.addEventListener("click", function () { v.paused ? v.play() : v.pause(); });
+      sync();
+    })();
+  </script>
 </body>
 </html>
