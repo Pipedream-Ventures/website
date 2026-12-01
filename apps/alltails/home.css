@@ -2,7 +2,6 @@
  * paper: #F7F8FB · accent: #4B55E8 (cobalt #606CFF) · display: Allo Display Round · body: Allo Text · hero: Counter (the beta button beside the replay playing) · nav: edge-aligned · footer: mast · signature: the walk replay of Ralph and Arlo, playing large in the hero
  * axes: light/rounded-sans/chromatic-blue · posture: Counter · colour posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · waive 23 · .band is the only accent field on the page · cobalt carries the Share anywhere band, where the share cards are the marketing */
-/* Hallmark · waive 77 · .close holds the icon, one line and one action · Take the dogs out closes on the beta button alone */
 /* Hallmark · waive 26b · no disabled attribute anywhere · every button and link on the page always works, so nothing shows a disabled state */
 /* Hallmark · waive 44c · the phones fan left from the replay toward the headline · the walk replay and the pack screen lean in toward the head, so the hero reads as one piece */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the Track and Health splits share a skeleton, so they sit apart with the replay band and packs between them */
@@ -45,18 +44,19 @@ body { line-height: 1.55; }
 .hero .note { margin-top: var(--space-md); color: var(--color-muted); font-size: var(--text-sm); max-width: 30rem; }
 .hero .note a { color: var(--color-ink-2); }
 
-.phones { position: relative; justify-self: start; width: min(100%, 580px); aspect-ratio: 540 / 660; }
+.hero-media { display: grid; justify-items: end; gap: var(--space-md); width: min(100%, 580px); }
+.phones { position: relative; width: 100%; aspect-ratio: 540 / 740; }
 .phone { position: absolute; margin: 0; border-radius: var(--radius-phone); overflow: hidden; background: var(--color-ink); box-shadow: var(--shadow-phone); }
 .phone img, .phone video { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1564; object-fit: cover; }
 .phones .back { width: 52%; left: 0; top: 12%; transform: rotate(-5deg); }
 .phones .front { width: 58%; right: 0; top: 0; transform: rotate(3deg); }
-.replay-toggle { position: absolute; right: var(--space-md); bottom: var(--space-md); z-index: var(--z-raised); display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font-weight: 600; font-size: var(--text-sm); cursor: pointer; box-shadow: var(--shadow-card); transition: transform var(--dur-micro) var(--ease-out); }
+.replay-toggle { position: relative; z-index: var(--z-raised); display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font-weight: 600; font-size: var(--text-sm); cursor: pointer; box-shadow: var(--shadow-card); transition: transform var(--dur-micro) var(--ease-out); }
 .replay-toggle:hover { background: var(--color-paper-3); }
 .replay-toggle:active { transform: scale(0.96); }
 .replay-toggle:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 
 /* Sections */
-.section { padding-block: var(--section-gap-s); }
+.section { padding-block: clamp(48px, 5vw, 72px); }
 .head p { margin-top: var(--space-md); color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.45; max-width: 36rem; }
 .head h2 { max-width: 14ch; }
 
@@ -67,7 +67,7 @@ body { line-height: 1.55; }
 .split.flip .screen { grid-column: 8 / span 5; grid-row: 1; }
 .split.flip .copy { grid-column: 1 / span 6; grid-row: 1; }
 .screen { margin: 0; border-radius: var(--radius-phone); overflow: hidden; box-shadow: var(--shadow-phone); background: var(--color-paper-2); }
-.screen img { width: 100%; aspect-ratio: 603 / 1311; object-fit: cover; }
+.screen img { width: 100%; aspect-ratio: 720 / 1564; object-fit: cover; }
 .facts { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
 .facts h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg); letter-spacing: 0; }
 .facts p { margin-top: var(--space-2xs); color: var(--color-ink-2); }
@@ -110,11 +110,6 @@ body { line-height: 1.55; }
 .beta-help { margin-top: var(--space-2xl); color: var(--color-ink-2); max-width: 52rem; }
 #beta { scroll-margin-top: 80px; }
 
-/* Close */
-.close { text-align: center; padding-block: var(--section-gap) var(--section-gap-s); }
-.close img { width: 112px; height: 112px; margin: 0 auto var(--space-lg); border-radius: 25px; box-shadow: var(--shadow-card); }
-.close h2 { margin: 0 auto var(--space-xl); font-size: var(--text-display-s); }
-
 /* Footer: mast */
 .site-foot { padding-block: var(--space-2xl) var(--space-xl); background: var(--color-paper-3); }
 .site-foot .mast { font-family: var(--font-display); font-weight: 800; font-size: clamp(4rem, 12vw, 10rem); line-height: 0.9; letter-spacing: -0.03em; color: var(--color-ink); }
@@ -125,7 +120,7 @@ body { line-height: 1.55; }
 
 @media (max-width: 60rem) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); min-height: 0; }
-  .phones { width: min(92%, 420px); justify-self: center; }
+  .hero-media { width: min(92%, 420px); justify-self: center; justify-items: center; }
   .split { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .split .copy, .split .screen, .split.flip .copy, .split.flip .screen { grid-column: 1; grid-row: auto; }
   .split .screen { order: 2; width: min(78%, 320px); }
@@ -139,7 +134,9 @@ body { line-height: 1.55; }
   .nav-links a.nav-notes { display: none; }
   .brand span { display: none; }
   .panel { padding: var(--space-lg); }
-  .phones { width: 92%; }
+  .hero-media { width: 92%; }
+  .facts, .pair, .rail, .steps { margin-top: var(--space-xl); }
+  .beta-help { margin-top: var(--space-xl); }
 }
 @media (max-width: 22.5rem) {
   .nav-links a.nav-manual { display: none; }

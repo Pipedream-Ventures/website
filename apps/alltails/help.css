@@ -968,3 +968,12 @@ html.has-section-nav { scroll-padding-top: 164px; }
 .button:active { background: var(--color-ink); }
 a:active { color: var(--color-ink); }
 html, body { overflow-x: clip; }
+
+/* Manual cover: the Pack screen beside the title, big enough to read */
+.manual-cover { flex-direction: column; gap: var(--space-md); }
+.manual-cover img { width: min(56vw, 220px); border-radius: 26px; transform: rotate(3deg); box-shadow: 0 24px 48px var(--color-shadow-deep); }
+.manual-cover figcaption { max-width: 24ch; text-align: center; }
+@media (min-width: 760px) {
+  .manual-intro { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-2xl); }
+  .manual-cover { width: auto; }
+}
