@@ -44,15 +44,18 @@
         </a>
         <p class="note">Free on TestFlight for iPhone and Apple Watch. App Store launch soon. <a href="#beta">How to join the beta</a></p>
       </div>
+      <div class="hero-media">
       <div class="phones">
         <figure class="phone back"><img src="/apps/alltails/img/screen-pack-b19.webp" width="720" height="1564" alt="My Pack: You, Ralph and Arlo, with this week's miles and a walk on Tuesday."></figure>
-        <figure class="phone front"><video id="replay" src="/apps/alltails/img/hero-replay-b19.mp4" poster="/apps/alltails/img/hero-replay-b19-poster.webp" width="720" height="1564" autoplay muted loop playsinline aria-label="The animated replay of a walk with Ralph and Arlo, then swiping between share cards."></video><button class="replay-toggle" type="button" aria-controls="replay" hidden>Pause</button></figure>
+        <figure class="phone front"><video id="replay" src="/apps/alltails/img/hero-replay-b19.mp4" poster="/apps/alltails/img/hero-replay-b19-poster.webp" width="720" height="1564" autoplay muted loop playsinline aria-label="The animated replay of a walk with Ralph and Arlo, then swiping between share cards."></video></figure>
+      </div>
+      <button class="replay-toggle" type="button" aria-controls="replay" hidden><span>Pause replay</span><span aria-hidden="true">Pause replay</span></button>
       </div>
     </div>
 
     <section class="section">
       <div class="container split">
-        <figure class="screen"><img src="/apps/alltails/img/screen-walk-live.webp" width="603" height="1311" alt="A walk in progress with Biscuit: 00:37 on the timer, 0.20 miles, 3:10 per mile pace, with Pause and Finish." loading="lazy"></figure>
+        <figure class="screen"><img src="/apps/alltails/img/screen-walk-live-b19.webp" width="720" height="1564" alt="A walk in progress with Ralph and Arlo: 2:05 on the timer, 0.22 miles at 9:27 per mile, with Pause and Finish." loading="lazy"></figure>
         <div class="copy">
           <div class="head">
             <h2>Track the walk for each dog.</h2>
@@ -64,7 +67,7 @@
             <li><h3>Every route saved</h3><p>Look back at any walk on the map.</p></li>
             <li><h3>Milestones</h3><p>Earn milestones for distance, streaks and long walks.</p></li>
             <li><h3>Apple Watch</h3><p>Start and track a walk from your wrist.</p></li>
-            <li><h3>Lock Screen</h3><p>Start, pause and finish a walk from the Lock Screen.</p></li>
+            <li><h3>Lock Screen</h3><p>Pause or finish with your phone locked.</p></li>
           </ul>
         </div>
       </div>
@@ -129,7 +132,7 @@
             <li><h3>Weekly goal</h3><p>Pick a number of walks or minutes for each week.</p></li>
           </ul>
         </div>
-        <figure class="screen"><img src="/apps/alltails/img/screen-walk-details-stats.webp" width="603" height="1311" alt="Walk details for Morning Sniff: Biscuit walked 20 of a 75-minute daily goal, with splits and photos." loading="lazy"></figure>
+        <figure class="screen"><img src="/apps/alltails/img/screen-walk-details-b19.webp" width="720" height="1564" alt="Walk details for Morning Sniff: Ralph and Arlo's route on the map, 0.3 miles in 4 minutes, then pack stats for each dog." loading="lazy"></figure>
       </div>
     </section>
 
@@ -148,16 +151,6 @@
       </div>
     </section>
 
-    <section class="close">
-      <div class="container">
-        <img src="/apps/alltails/img/icon.png" width="112" height="112" alt="AllTails app icon">
-        <h2>Take the dogs out.</h2>
-        <a class="btn" href="https://testflight.apple.com/join/zWksdT2h">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="10" r="2.2"/><circle cx="9.5" cy="6" r="2.2"/><circle cx="14.5" cy="6" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/><path d="M12 11c-3.2 0-6 4.6-6 6.8 0 1.8 1.6 2.4 3 2.4 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.4 0 3-.6 3-2.4C18 15.6 15.2 11 12 11z"/></svg>
-          Join the Free Beta
-        </a>
-      </div>
-    </section>
   </main>
 
   <footer class="site-foot">
@@ -181,7 +174,7 @@
       var v = document.getElementById("replay"), b = document.querySelector(".replay-toggle");
       if (!v || !b) return;
       b.hidden = false;
-      function sync() { b.textContent = v.paused ? "Play" : "Pause"; }
+      function sync() { b.firstElementChild.textContent = v.paused ? "Play replay" : "Pause replay"; }
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
       v.addEventListener("play", sync); v.addEventListener("pause", sync);
       b.addEventListener("click", function () { v.paused ? v.play() : v.pause(); });
