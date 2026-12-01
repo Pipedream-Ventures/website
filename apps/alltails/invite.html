@@ -14,137 +14,55 @@
   <meta property="og:description" content="Track dog walks together. Open this link on your iPhone.">
   <meta property="og:image" content="https://pipedream.ventures/apps/alltails/img/icon.png">
   <meta name="apple-itunes-app" content="app-id=6827645579">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Parkinsans:wght@700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --paper: #F7F8FB; --white: #FFFFFF; --ink: #11131F; --slate: #52535F;
-      --cobalt: #606CFF; --cobalt-deep: #4B55E8;
-      --shadow: 0 10px 30px rgba(17, 19, 31, .08);
-      --gutter: 16px; --btn-h: 52px; --card-r: 22px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--paper); color: var(--ink); font-family: "Figtree", -apple-system, system-ui, sans-serif; line-height: 1.55; min-height: 100vh; display: grid; place-items: center; padding: 40px var(--gutter); overflow-x: hidden; }
-    @media (hover: hover) and (pointer: fine) {
-      body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 64 64'%3E%3Cg fill='%23606CFF' stroke='white' stroke-width='3'%3E%3Cellipse cx='14' cy='26' rx='7' ry='9'/%3E%3Cellipse cx='26' cy='14' rx='7' ry='9'/%3E%3Cellipse cx='40' cy='14' rx='7' ry='9'/%3E%3Cellipse cx='52' cy='26' rx='7' ry='9'/%3E%3Cpath d='M33 30c-10 0-19 11-19 20 0 7 7 9 19 9s19-2 19-9c0-9-9-20-19-20z'/%3E%3C/g%3E%3C/svg%3E") 14 14, auto; }
-      a { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 64 64'%3E%3Cg fill='%23C8F45D' stroke='%2311131F' stroke-width='3'%3E%3Cellipse cx='14' cy='26' rx='7' ry='9'/%3E%3Cellipse cx='26' cy='14' rx='7' ry='9'/%3E%3Cellipse cx='40' cy='14' rx='7' ry='9'/%3E%3Cellipse cx='52' cy='26' rx='7' ry='9'/%3E%3Cpath d='M33 30c-10 0-19 11-19 20 0 7 7 9 19 9s19-2 19-9c0-9-9-20-19-20z'/%3E%3C/g%3E%3C/svg%3E") 16 16, pointer; }
-    }
-    body { grid-template-rows: 1fr auto; padding-bottom: 0; }
-    .layout { position: relative; z-index: 1; width: min(100%, 440px); }
-    main { width: 100%; text-align: center; }
-
-    /* Walking paws behind everything */
-    #paws { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-    .paw { position: absolute; width: 26px; height: 26px; opacity: 0; animation: step 4.2s ease-out forwards; }
-    .paw svg { width: 100%; height: 100%; display: block; }
-    @keyframes step { 0% { opacity: 0; transform: var(--t) scale(.6); } 12% { opacity: .55; transform: var(--t) scale(1); } 70% { opacity: .35; } 100% { opacity: 0; transform: var(--t) scale(1); } }
-
-    /* Phones: inner radius = outer radius minus bezel */
-    .phones { display: flex; justify-content: center; gap: 16px; margin-top: 40px; }
-    .phone { --bezel: 7px; --r: 34px; width: 46%; max-width: 200px; padding: var(--bezel); border-radius: var(--r); background: var(--ink); box-shadow: 0 24px 48px rgba(17, 19, 31, .16); }
-    .phone img { display: block; width: 100%; height: auto; border-radius: calc(var(--r) - var(--bezel)); }
-    .phone:first-child { transform: rotate(-4deg); }
-    .phone:last-child { transform: rotate(4deg); }
-
-    /* Footer: quiet, bottom center */
-    footer { position: relative; z-index: 1; align-self: end; padding: 40px 0 calc(20px + env(safe-area-inset-bottom)); text-align: center; font-size: .85rem; color: #8A8C99; }
-    footer a { color: inherit; text-decoration: none; }
-    footer a:hover { color: var(--ink); }
-
-    /* Scan from a computer */
-    .qr { display: none; margin: 28px auto 0; padding: 16px; width: max-content; background: var(--white); border-radius: var(--card-r); box-shadow: var(--shadow); align-items: center; gap: 16px; text-align: left; }
-    .qr-code { position: relative; width: 132px; height: 132px; }
-    .qr-code svg { width: 100%; height: 100%; display: block; }
-    .qr-code img { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; translate: -50% -50%; border-radius: 9px; border: 3px solid var(--white); }
-    .qr strong { display: block; font-size: 1rem; }
-    .qr span { color: var(--slate); font-size: .9rem; }
-    @media (hover: hover) and (pointer: fine) { .qr { display: flex; } }
-    @media (prefers-reduced-motion: reduce) { #paws { display: none; } }
-    .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: var(--shadow); margin: 0 auto 24px; display: block; }
-    h1 { font-family: "Parkinsans", "Figtree", system-ui, sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; font-size: 2.2rem; margin-bottom: 12px; }
-    p { color: var(--slate); font-size: 1.05rem; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; height: var(--btn-h); padding: 0 26px; border-radius: calc(var(--btn-h) / 2); background: var(--cobalt); color: var(--white); font-weight: 700; font-size: 1.05rem; text-decoration: none; margin: 28px 0 32px; }
-    .btn:hover { background: var(--cobalt-deep); }
-    .actions { display: grid; gap: 12px; margin: 28px 0 20px; }
-    .actions .btn { margin: 0; }
-    .btn.alt { background: var(--white); color: var(--cobalt); box-shadow: var(--shadow); }
-    .btn.alt:hover { background: var(--white); color: var(--cobalt-deep); }
-    [hidden] { display: none !important; }
-    .hint { font-size: .95rem; }
-    ol { text-align: left; background: var(--white); border-radius: var(--card-r); box-shadow: var(--shadow); padding: 20px 20px 20px 40px; display: grid; gap: 10px; }
-    li { color: var(--ink); }
-    .more { margin-top: 24px; font-size: .95rem; }
-    /* Personal invite: owner face overlapping the dogs */
-    .faces { display: flex; justify-content: center; margin: 0 auto 24px; padding-left: 14px; }
-    .face { --d: 76px; width: var(--d); height: var(--d); border-radius: calc(var(--d) / 2); margin-left: -14px; background: var(--white); box-shadow: 0 0 0 4px var(--paper), var(--shadow); display: grid; place-items: center; overflow: hidden; font-size: 2.2rem; line-height: 1; }
-    .face img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .face.owner { --d: 88px; z-index: 2; background: var(--cobalt); color: var(--white); }
-    .face.owner svg { width: 46%; height: 46%; }
-    .face:nth-child(3n+2) { background: #EEF6D8; }
-    .face:nth-child(3n+3) { background: #FFE8DE; }
-    .face:nth-child(3n+4) { background: #FCE4EF; }
-    .faces.wiggle .face { animation: hop .5s ease-out backwards; }
-    .faces.wiggle .face:nth-child(2) { animation-delay: .08s; }
-    .faces.wiggle .face:nth-child(3) { animation-delay: .16s; }
-    .faces.wiggle .face:nth-child(4) { animation-delay: .24s; }
-    @keyframes hop { 0% { transform: translateY(10px) scale(.85); } 70% { transform: translateY(-4px) scale(1.03); } 100% { transform: none; } }
-    .code { --h: 56px; display: inline-flex; align-items: center; height: var(--h); padding: 0 28px; border-radius: calc(var(--h) / 2); background: var(--white); box-shadow: var(--shadow); font-family: "Parkinsans", "Figtree", system-ui, sans-serif; font-weight: 800; font-size: 1.6rem; letter-spacing: .14em; color: var(--ink); border: 0; cursor: inherit; -webkit-tap-highlight-color: transparent; }
-    .code-box { margin: -6px 0 0; }
-    .code-box .hint { margin-top: 12px; }
-
-    .more a { color: var(--cobalt); font-weight: 600; text-decoration: none; }
-    .steps { text-align: left; margin: 18px auto 0; max-width: 340px; padding-left: 22px; color: var(--slate); font-size: .95rem; line-height: 1.5; }
-    .steps li { margin: 6px 0; }
-    .steps a, .hint a { color: inherit; font-weight: 700; }
-  </style>
+  <link rel="preload" href="/apps/alltails/fonts/AlloAT-DisplayRound.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/apps/alltails/invite.css">
 </head>
 <body>
   <div id="paws" aria-hidden="true"></div>
-  <div class="layout">
-  <main>
-    <div class="faces" id="faces" hidden></div>
-    <img class="icon" id="icon" src="/apps/alltails/img/icon.png" alt="AllTails app icon" width="96" height="96">
-    <section id="join" hidden>
-      <h1>Join the pack on AllTails</h1>
-      <p>You're invited to share dog walks. See every walk with the pack's dogs and log your own.</p>
-      <div class="actions">
-        <a class="btn get-app" href="https://testflight.apple.com/join/zWksdT2h">Get AllTails</a>
+  <main class="layout">
+    <div class="invite">
+      <div class="faces" id="faces" hidden></div>
+      <img class="icon" id="icon" src="/apps/alltails/img/icon.png" alt="AllTails app icon" width="96" height="96">
+      <section id="join" hidden>
+        <h1>Join the pack on AllTails</h1>
+        <p>You’re invited to share dog walks. See every walk with the pack’s dogs and log your own.</p>
+        <div class="actions">
+          <a class="btn get-app" href="https://testflight.apple.com/join/zWksdT2h">Get AllTails</a>
+        </div>
+        <ol class="steps" id="join-hint">
+          <li><span>AllTails is in free beta. First get <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> from the App Store.</span></li>
+          <li><span>Come back here and tap Get AllTails, then Accept and Install.</span></li>
+          <li><span>Open AllTails and tap Got an invite? Your invite is already copied.</span></li>
+        </ol>
+        <p class="hint">Already have AllTails? <a href="#" class="open-app">Open it</a>.</p>
+        <div class="code-box" id="code-box" hidden>
+          <button class="code" id="code" type="button" aria-label="Copy invite link"></button>
+          <p class="hint">Your invite code. Tap to copy it again.</p>
+        </div>
+      </section>
+      <section id="ask">
+        <h1>Add them to your pack</h1>
+        <p>Someone you walk with uses AllTails. Share your pack and their walks with your dogs show up for you.</p>
+        <div class="actions">
+          <a class="btn get-app" href="https://testflight.apple.com/join/zWksdT2h">Get AllTails</a>
+        </div>
+        <ol class="steps">
+          <li><span>Install AllTails and add your dog.</span></li>
+          <li><span>Tap this link again, or tap Invite in the app.</span></li>
+          <li><span>Send the invite. They tap it and join your pack.</span></li>
+        </ol>
+      </section>
+      <div class="qr" id="qr">
+        <div class="qr-code"><div id="qr-svg"></div><img src="/apps/alltails/img/icon.png" alt=""></div>
+        <div><strong>On a computer?</strong><span>Scan with your iPhone camera<br>to open this invite there.</span></div>
       </div>
-      <ol class="steps" id="join-hint">
-        <li>AllTails is in free beta. First get <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> from the App Store.</li>
-        <li>Come back here and tap Get AllTails, then Accept and Install.</li>
-        <li>Open AllTails and tap Got an invite? Your invite is already copied.</li>
-      </ol>
-      <p class="hint">Already have AllTails? <a href="#" class="open-app">Open it</a>.</p>
-      <div class="code-box" id="code-box" hidden>
-        <button class="code" id="code" type="button" aria-label="Copy invite link"></button>
-        <p class="hint">Your invite code. Tap to copy it again.</p>
-      </div>
-    </section>
-    <section id="ask">
-      <h1>Add them to your pack</h1>
-      <p>Someone you walk with uses AllTails. Share your pack and their walks with your dogs show up for you.</p>
-      <div class="actions">
-        <a class="btn get-app" href="https://testflight.apple.com/join/zWksdT2h">Get AllTails</a>
-      </div>
-      <ol>
-        <li>Install AllTails and add your dog.</li>
-        <li>Tap this link again, or tap Invite in the app.</li>
-        <li>Send the invite. They tap it and join your pack.</li>
-      </ol>
-    </section>
-    <div class="qr" id="qr">
-      <div class="qr-code"><div id="qr-svg"></div><img src="/apps/alltails/img/icon.png" alt=""></div>
-      <div><strong>On a computer?</strong><span>Scan with your iPhone camera<br>to open this invite there.</span></div>
     </div>
     <div class="phones">
-      <div class="phone"><img src="/apps/alltails/img/hero-replay-poster.webp" width="720" height="1565" alt="An AllTails animated walk Replay with Ralph and Arlo."></div>
-      <div class="phone"><img src="/apps/alltails/img/screen-pack.webp" width="720" height="1565" alt="The AllTails Pack screen with dogs and weekly progress."></div>
+      <figure class="phone"><img src="/apps/alltails/img/hero-replay-poster.webp" width="720" height="1565" alt="An AllTails animated walk Replay with Ralph and Arlo."></figure>
+      <figure class="phone"><img src="/apps/alltails/img/screen-pack.webp" width="720" height="1565" alt="The AllTails Pack screen with dogs and weekly progress."></figure>
     </div>
   </main>
-  </div>
-  <footer><a href="/apps/alltails/">AllTails</a> · <a href="/apps/alltails/guide.html">User manual</a> · <a href="/apps/alltails/support">Help</a> · <a href="/apps/alltails/privacy">Privacy</a></footer>
+  <footer class="colophon"><a href="/apps/alltails/">AllTails</a><a href="/apps/alltails/guide.html">User manual</a><a href="/apps/alltails/support">Help</a><a href="/apps/alltails/privacy">Privacy</a></footer>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
   <script>
     // QR of this exact link, so a desktop visitor can open it on their iPhone.
@@ -158,14 +76,15 @@
         if (qr.isDark(r, c)) cells += "M" + c + " " + r + "h1v1h-1z";
       }
       document.getElementById("qr-svg").innerHTML =
-        '<svg viewBox="-1 -1 ' + (n + 2) + ' ' + (n + 2) + '" shape-rendering="crispEdges"><path fill="#11131F" d="' + cells + '"/></svg>';
+        '<svg viewBox="-1 -1 ' + (n + 2) + ' ' + (n + 2) + '" shape-rendering="crispEdges"><path fill="currentColor" d="' + cells + '"/></svg>';
     })();
 
     // Little paws that walk across the page, then fade.
     (function () {
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       var box = document.getElementById("paws");
-      var colors = ["#606CFF", "#C8F45D", "#FF8A5B", "#F06FA8", "#11131F"];
+      var css = getComputedStyle(document.documentElement);
+      var colors = ["--color-cobalt", "--color-tennis", "--paw-peach", "--paw-pink", "--color-ink"].map(function (n) { return css.getPropertyValue(n).trim(); });
       var paw = function (fill) {
         return '<svg viewBox="0 0 64 64"><g fill="' + fill + '"><ellipse cx="14" cy="26" rx="7" ry="9"/><ellipse cx="26" cy="14" rx="7" ry="9"/><ellipse cx="40" cy="14" rx="7" ry="9"/><ellipse cx="52" cy="26" rx="7" ry="9"/><path d="M33 30c-10 0-19 11-19 20 0 7 7 9 19 9s19-2 19-9c0-9-9-20-19-20z"/></g></svg>';
       };

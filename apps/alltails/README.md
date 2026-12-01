@@ -9,7 +9,10 @@ Current content: October 19, 2026. AllTails is in free beta on TestFlight.
 - Approved 27-second demo: `https://alltailsapp.com/apps/alltails/video/alltails-demo-27s.mp4`.
 - Demo poster: `https://alltailsapp.com/apps/alltails/video/alltails-demo-27s-poster.jpg`.
 
-These are static pages. `help.css` is shared by the manual and help center.
+These are static pages. `tokens.css` holds the AllTails colors, spacing and the
+self-hosted Allo fonts (`fonts/`, SIL OFL, same files as the app). `base.css` is
+Hallmark's base layer. Pages: `home.css` (home), `invite.css` (invites),
+`docs.css` (privacy, field notes) and `help.css` (manual and help center).
 `help.js` searches the answers already present in `support.html`. No search
 request leaves the page. All answers remain accessible without JavaScript.
 Answer IDs are stable links used by the manual; keep them when editing content.

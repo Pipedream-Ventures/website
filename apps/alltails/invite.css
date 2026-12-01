@@ -1,0 +1,104 @@
+/* Hallmark · shape: Invitation (one column on a phone, the invite beside the app on a computer) · genre: playful · theme: brand · redesign: full
+ * paper: #F7F8FB · accent: #4B55E8 (cobalt #606CFF) · display: Allo Display Round · body: Allo Text · hero: Counter (Get AllTails beside the app) · nav: none, the icon leads · footer: colophon · signature: the inviter's face over their dogs, with paw prints walking across the page
+ * axes: light/rounded-sans/chromatic-blue · posture: Counter · colour posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, the paw trail is the one motion, kept from the old page because it is the invite's character, and it stops for reduced motion */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  --paw-peach: #FF8A5B; --paw-pink: #F06FA8;
+  --cursor-paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 64 64'%3E%3Cg fill='%23606CFF' stroke='white' stroke-width='3'%3E%3Cellipse cx='14' cy='26' rx='7' ry='9'/%3E%3Cellipse cx='26' cy='14' rx='7' ry='9'/%3E%3Cellipse cx='40' cy='14' rx='7' ry='9'/%3E%3Cellipse cx='52' cy='26' rx='7' ry='9'/%3E%3Cpath d='M33 30c-10 0-19 11-19 20 0 7 7 9 19 9s19-2 19-9c0-9-9-20-19-20z'/%3E%3C/g%3E%3C/svg%3E") 14 14;
+  --cursor-paw-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 64 64'%3E%3Cg fill='%23C8F45D' stroke='%2311131F' stroke-width='3'%3E%3Cellipse cx='14' cy='26' rx='7' ry='9'/%3E%3Cellipse cx='26' cy='14' rx='7' ry='9'/%3E%3Cellipse cx='40' cy='14' rx='7' ry='9'/%3E%3Cellipse cx='52' cy='26' rx='7' ry='9'/%3E%3Cpath d='M33 30c-10 0-19 11-19 20 0 7 7 9 19 9s19-2 19-9c0-9-9-20-19-20z'/%3E%3C/g%3E%3C/svg%3E") 16 16;
+}
+
+body { min-height: 100dvh; display: grid; grid-template-rows: 1fr auto; }
+@media (hover: hover) and (pointer: fine) {
+  body { cursor: var(--cursor-paw), auto; }
+  a, button { cursor: var(--cursor-paw-link), pointer; }
+}
+
+/* Paw prints walking behind everything */
+#paws { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.paw { position: absolute; width: 26px; height: 26px; opacity: 0; animation: step 4.2s ease-out forwards; }
+.paw svg { width: 100%; height: 100%; }
+@keyframes step { 0% { opacity: 0; transform: var(--t) scale(0.6); } 12% { opacity: 0.55; transform: var(--t) scale(1); } 70% { opacity: 0.35; } 100% { opacity: 0; transform: var(--t) scale(1); } }
+
+.layout { position: relative; z-index: var(--z-base); width: 100%; max-width: calc(1120px + 2 * var(--gutter)); margin-inline: auto; padding: var(--space-2xl) var(--gutter) var(--space-xl); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3xl); align-items: center; }
+.invite { width: 100%; max-width: 30rem; min-width: 0; }
+
+.icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: var(--shadow-card); margin-bottom: var(--space-lg); }
+h1 { font-size: var(--text-display-s); line-height: 1.02; max-width: 12ch; }
+.invite > section > p:not(.hint) { margin-top: var(--space-md); color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.45; }
+
+/* One action, a full capsule */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--btn-h); padding: 0 var(--space-xl); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; font-size: var(--text-md); text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-accent-deep); }
+.btn:active { transform: scale(0.97); }
+.btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; transition: none; }
+.actions { margin-top: var(--space-xl); }
+
+/* Install steps */
+.steps { margin: var(--space-xl) 0 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: var(--space-md); }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-sm); color: var(--color-ink-2); }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-pill); background: var(--color-paper-2); box-shadow: var(--shadow-card); color: var(--color-accent); font-weight: 600; font-size: var(--text-sm); }
+.steps a, .hint a, .colophon a:hover { color: var(--color-accent); font-weight: 600; text-underline-offset: 0.2em; }
+.steps a:hover, .hint a:hover { color: var(--color-accent-deep); }
+.steps a:focus-visible, .hint a:focus-visible, .colophon a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; border-radius: 4px; }
+.hint { margin-top: var(--space-lg); color: var(--color-ink-2); }
+
+/* The personal invite: the owner's face over the dogs */
+.faces { display: flex; margin-bottom: var(--space-lg); padding-left: var(--space-md); }
+.face { --d: 76px; width: var(--d); height: var(--d); border-radius: var(--radius-pill); margin-left: calc(-1 * var(--space-md)); background: var(--color-paper-2); box-shadow: 0 0 0 4px var(--color-paper), var(--shadow-card); display: grid; place-items: center; overflow: hidden; font-size: var(--text-3xl); line-height: 1; }
+.face img { width: 100%; height: 100%; object-fit: cover; }
+.face.owner { --d: 88px; z-index: var(--z-raised); background: var(--color-accent); color: var(--color-accent-ink); }
+.face.owner svg { width: 46%; height: 46%; }
+.face:nth-child(3n+2) { background: var(--tint-sage); }
+.face:nth-child(3n+3) { background: var(--tint-peach); }
+.face:nth-child(3n+4) { background: var(--tint-pink); }
+.faces.wiggle .face { animation: hop 0.5s ease-out backwards; }
+.faces.wiggle .face:nth-child(2) { animation-delay: 0.08s; }
+.faces.wiggle .face:nth-child(3) { animation-delay: 0.16s; }
+.faces.wiggle .face:nth-child(4) { animation-delay: 0.24s; }
+@keyframes hop { 0% { transform: translateY(10px) scale(0.85); } 70% { transform: translateY(-4px) scale(1.03); } 100% { transform: none; } }
+
+/* Invite code, tap to copy */
+.code-box { margin-top: var(--space-xl); }
+.code { --h: 52px; display: inline-flex; align-items: center; min-height: var(--h); padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-pill); background: var(--color-paper-2); box-shadow: var(--shadow-card); font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); font-variant-numeric: tabular-nums; color: var(--color-ink); -webkit-tap-highlight-color: transparent; transition: transform var(--dur-micro) var(--ease-out); }
+.code:hover { background: var(--color-paper-3); }
+.code:active { transform: scale(0.97); }
+.code:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.code-box .hint { margin-top: var(--space-sm); font-size: var(--text-sm); }
+
+/* Scan from a computer */
+.qr { display: none; margin-top: var(--space-xl); padding: var(--space-md); width: fit-content; max-width: 100%; background: var(--color-paper-2); border-radius: var(--radius-card); box-shadow: var(--shadow-card); align-items: center; gap: var(--space-md); }
+.qr-code { position: relative; width: 132px; height: 132px; flex: none; color: var(--color-ink); }
+.qr-code svg { width: 100%; height: 100%; }
+.qr-code img { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; translate: -50% -50%; border-radius: 9px; border: 3px solid var(--color-paper-2); }
+.qr strong { display: block; font-weight: 600; }
+.qr span { color: var(--color-ink-2); font-size: var(--text-sm); }
+@media (hover: hover) and (pointer: fine) { .qr { display: flex; } }
+
+/* The app, two screens */
+.phones { position: relative; display: flex; justify-content: center; gap: var(--space-lg); }
+.phone { width: 46%; max-width: 260px; margin: 0; border-radius: 36px; overflow: hidden; background: var(--color-ink); box-shadow: var(--shadow-phone); }
+.phone img { width: 100%; aspect-ratio: 720 / 1565; object-fit: cover; }
+.phone:first-child { transform: rotate(-4deg) translateY(var(--space-lg)); }
+.phone:last-child { transform: rotate(4deg); }
+
+.colophon { position: relative; z-index: var(--z-base); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs) var(--space-lg); padding: var(--space-xl) var(--gutter) calc(var(--space-lg) + env(safe-area-inset-bottom)); font-size: var(--text-sm); }
+.colophon a { color: var(--color-muted); text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
+
+@media (max-width: 60rem) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); padding-top: var(--space-xl); justify-items: center; text-align: center; }
+  .invite { margin-inline: auto; }
+  .invite h1 { margin-inline: auto; }
+  .icon { margin-inline: auto; }
+  .faces { justify-content: center; }
+  .steps { text-align: left; max-width: 22rem; margin-inline: auto; }
+  .qr { margin-inline: auto; text-align: left; }
+  .phones { width: min(100%, 420px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #paws { display: none; }
+  .btn, .code { transition: none; }
+}
