@@ -49,7 +49,7 @@
         <figure class="phone back"><img src="/apps/alltails/img/screen-pack-b19.webp" width="720" height="1564" alt="My Pack: You, Ralph and Arlo, with this week's miles and a walk on Tuesday."></figure>
         <figure class="phone front"><video id="replay" src="/apps/alltails/img/hero-replay-b19.mp4" poster="/apps/alltails/img/hero-replay-b19-poster.webp" width="720" height="1564" autoplay muted loop playsinline aria-label="The animated replay of a walk with Ralph and Arlo, then swiping between share cards."></video></figure>
       </div>
-      <button class="replay-toggle" type="button" aria-controls="replay" hidden>Pause replay</button>
+      <button class="replay-toggle" type="button" aria-controls="replay" hidden><span>Pause replay</span><span aria-hidden="true">Pause replay</span></button>
       </div>
     </div>
 
@@ -174,7 +174,7 @@
       var v = document.getElementById("replay"), b = document.querySelector(".replay-toggle");
       if (!v || !b) return;
       b.hidden = false;
-      function sync() { b.textContent = v.paused ? "Play replay" : "Pause replay"; }
+      function sync() { b.firstElementChild.textContent = v.paused ? "Play replay" : "Pause replay"; }
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
       v.addEventListener("play", sync); v.addEventListener("pause", sync);
       b.addEventListener("click", function () { v.paused ? v.play() : v.pause(); });

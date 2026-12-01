@@ -63,7 +63,10 @@ h1 { font-size: var(--text-display-s); line-height: 1.02; max-width: 12ch; }
 
 /* Invite code, tap to copy */
 .code-box { margin-top: var(--space-xl); }
-.code { --h: 52px; display: inline-flex; align-items: center; min-height: var(--h); padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-pill); background: var(--color-paper-2); box-shadow: var(--shadow-card); font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); font-variant-numeric: tabular-nums; color: var(--color-ink); -webkit-tap-highlight-color: transparent; transition: transform var(--dur-micro) var(--ease-out); }
+.code { --h: 52px; display: inline-grid; place-items: center; min-height: var(--h); padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-pill); background: var(--color-paper-2); box-shadow: var(--shadow-card); font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); font-variant-numeric: tabular-nums; color: var(--color-ink); -webkit-tap-highlight-color: transparent; transition: transform var(--dur-micro) var(--ease-out); }
+.code span { grid-area: 1 / 1; }
+.code-confirmation, .code.is-copied .code-value { visibility: hidden; }
+.code.is-copied .code-confirmation { visibility: visible; }
 .code:hover { background: var(--color-paper-3); }
 .code:active { transform: scale(0.97); }
 .code:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }

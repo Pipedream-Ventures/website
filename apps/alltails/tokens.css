@@ -1,7 +1,7 @@
 /* AllTails tokens. Values from ~/code/alltails/DESIGN.md (PawTheme.swift, PawFont.swift). */
-@font-face { font-family: "Allo Display"; src: url("./fonts/AlloAT-DisplayRound.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }
-@font-face { font-family: "Allo"; src: url("./fonts/AlloAT-TextRegular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Allo"; src: url("./fonts/AlloAT-TextSemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Allo Display"; src: url("./fonts/AlloAT-DisplayRound.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: optional; }
+@font-face { font-family: "Allo"; src: url("./fonts/AlloAT-TextRegular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: optional; }
+@font-face { font-family: "Allo"; src: url("./fonts/AlloAT-TextSemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: optional; }
 
 :root {
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;

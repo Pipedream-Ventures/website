@@ -13,7 +13,8 @@
 <link rel="preload" href="/apps/alltails/fonts/AlloAT-DisplayRound.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="/apps/alltails/fonts/AlloAT-TextRegular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/apps/alltails/help.css">
 <script src="/apps/alltails/navigation.js" defer></script>
-<script src="/apps/alltails/help.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a>
+<script src="/apps/alltails/help.js" defer></script>
+<noscript><style>.search, [data-nav-shortcut] { display: none !important; }</style></noscript></head><body><a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="shell header-inner">
   <a class="brand" href="/apps/alltails/" aria-label="AllTails home"><img src="/apps/alltails/img/icon.png" width="34" height="34" alt=""><span>AllTails</span></a>
@@ -24,11 +25,12 @@
   </nav>
 </div>
 </header>
-<nav class="section-jump" aria-label="Page navigation" hidden>
+<nav class="section-jump" aria-label="Page navigation">
 <div class="shell section-jump-inner">
   <details class="section-menu">
     <summary><svg class="contents-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10M2 5h1M2 10h1M2 15h1" stroke-linecap="round"/></svg><span>Contents</span><svg class="contents-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-    <nav class="section-links" aria-label="Help topics"></nav>
+    <nav class="section-links" aria-label="Help topics"><a href="#search" data-nav-shortcut>Search answers</a>
+<a href="#getting-started">Getting started</a><a href="#walks">Walks and location</a><a href="#pack-help">Packs and invitations</a><a href="#health-help">Apple Watch and Health</a><a href="#share-help">Photos and sharing</a><a href="#account-help">Account and settings</a><a href="#contact">Contact support</a></nav>
   </details>
   <span class="section-current">Help center</span>
 </div>
@@ -36,7 +38,7 @@
 <main id="main" class="shell">
 <div class="help-intro" id="search"><h1>How can we help?</h1>
 <p class="intro">Find an answer and get back to your walk.</p>
-<form class="search" role="search" hidden>
+<form class="search" role="search" inert>
 <label for="help-search">Search the help center</label><div class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="help-search" type="search" placeholder="Try invites, GPS or Health" autocomplete="off" spellcheck="false"><button type="button" class="clear-search" hidden>Clear</button></div>
 <p class="search-status" role="status" aria-live="polite"></p>
 </form>
@@ -48,11 +50,7 @@
 <p>Install with TestFlight on your iPhone.</p>
 </div>
 <span aria-hidden="true">↗</span></a></div>
-<div class="reading-layout help-layout"><aside class="contents">
-<nav aria-label="Help topics"><p>Browse help</p>
-<a href="#search" data-nav-shortcut>Search answers</a>
-<a href="#getting-started">Getting started</a><a href="#walks">Walks and location</a><a href="#pack-help">Packs and invitations</a><a href="#health-help">Apple Watch and Health</a><a href="#share-help">Photos and sharing</a><a href="#account-help">Account and settings</a><a href="#contact">Contact support</a></nav>
-</aside>
+<div class="reading-layout help-layout">
 <div class="help-answers"><section class="help-group" id="getting-started">
 <h2>Getting started</h2>
 <details id="beta-install" data-terms="download join accept iphone">

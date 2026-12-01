@@ -50,7 +50,9 @@ body { line-height: 1.55; }
 .phone img, .phone video { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1564; object-fit: cover; }
 .phones .back { width: 52%; left: 0; top: 12%; transform: rotate(-5deg); }
 .phones .front { width: 58%; right: 0; top: 0; transform: rotate(3deg); }
-.replay-toggle { position: relative; z-index: var(--z-raised); display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font-weight: 600; font-size: var(--text-sm); cursor: pointer; box-shadow: var(--shadow-card); transition: transform var(--dur-micro) var(--ease-out); }
+.replay-toggle { position: relative; z-index: var(--z-raised); display: inline-grid; place-items: center; min-height: 44px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font-weight: 600; font-size: var(--text-sm); cursor: pointer; box-shadow: var(--shadow-card); transition: transform var(--dur-micro) var(--ease-out); }
+.replay-toggle span { grid-area: 1 / 1; }
+.replay-toggle [aria-hidden] { visibility: hidden; }
 .replay-toggle:hover { background: var(--color-paper-3); }
 .replay-toggle:active { transform: scale(0.96); }
 .replay-toggle:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
