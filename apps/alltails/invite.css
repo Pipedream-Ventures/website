@@ -81,7 +81,7 @@ h1 { font-size: var(--text-display-s); line-height: 1.02; max-width: 12ch; }
 /* The app, two screens */
 .phones { position: relative; display: flex; justify-content: center; gap: var(--space-lg); }
 .phone { width: 46%; max-width: 260px; margin: 0; border-radius: 36px; overflow: hidden; background: var(--color-ink); box-shadow: var(--shadow-phone); }
-.phone img { width: 100%; aspect-ratio: 720 / 1565; object-fit: cover; }
+.phone img { width: 100%; aspect-ratio: 720 / 1564; object-fit: cover; }
 .phone:first-child { transform: rotate(-4deg) translateY(var(--space-lg)); }
 .phone:last-child { transform: rotate(4deg); }
 
