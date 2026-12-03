@@ -5,14 +5,6 @@
 @import url("./docs.css");
 
 .doc-top, .doc, .doc-foot { max-width: calc(920px + 2 * var(--gutter)); }
-.doc-top { justify-content: space-between; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--btn-h); padding: 0 var(--space-lg); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; font-size: var(--text-md); text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
-.doc .btn { color: var(--color-accent-ink); }
-.btn:hover { background: var(--color-accent-deep); }
-.btn:active { transform: scale(0.97); }
-.btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; transition: none; }
-.doc-top .btn { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
-
 .doc > header { margin-bottom: var(--space-xl); }
 .doc h1 { font-size: var(--text-display); line-height: 0.98; max-width: 10ch; }
 
@@ -40,10 +32,10 @@
 .new li { position: relative; padding-left: var(--space-lg); }
 .new li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--color-cobalt); }
 .try label { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-sm); align-items: start; cursor: pointer; }
-.try input { appearance: none; width: 28px; height: 28px; margin: 0; border-radius: 50%; background: var(--color-paper-3); display: grid; place-items: center; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
+.try input { appearance: none; width: 28px; height: 28px; margin: 0; border-radius: 50%; background: var(--color-paper-2); box-shadow: inset 0 0 0 2px var(--color-muted); display: grid; place-items: center; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
 .try input::after { content: ""; width: 12px; height: 7px; border: solid var(--color-accent-ink); border-width: 0 0 3px 3px; transform: rotate(-45deg) translateY(-1px); opacity: 0; }
-.try input:hover { background: var(--color-rule); }
-.try input:checked { background: var(--color-accent); }
+.try input:hover { background: var(--color-paper-3); }
+.try input:checked { background: var(--color-accent); box-shadow: none; }
 .try input:checked::after { opacity: 1; }
 .try input:checked + span { color: var(--color-muted); }
 .try input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
@@ -64,6 +56,11 @@ summary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3
 .doc .tell h2 { margin: 0; font-size: var(--text-section); color: var(--color-on-band); }
 .doc .tell p { color: var(--color-on-band); max-width: 34rem; font-size: var(--text-lead); }
 .doc .tell a { color: var(--color-on-band); }
+.doc .tell a:focus-visible { outline-color: var(--color-tennis); }
+.motion { margin-top: var(--space-md); min-height: 44px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font-weight: 600; font-size: var(--text-sm); cursor: pointer; box-shadow: var(--shadow-card); }
+.motion:hover { background: var(--color-paper-3); }
+.motion:active { transform: scale(0.97); }
+.motion:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 
 @media (max-width: 44rem) {
   .tracks, .cols { grid-template-columns: minmax(0, 1fr); }

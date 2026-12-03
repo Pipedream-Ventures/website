@@ -1,6 +1,6 @@
 # AllTails website
 
-Current content: October 19, 2026. AllTails is in free beta on TestFlight.
+Current content: December 3, 2026. AllTails is in free beta on TestFlight.
 
 - Home: `https://alltailsapp.com/`, including the `#beta` install steps.
 - User manual: `https://alltailsapp.com/apps/alltails/guide.html`.
@@ -25,7 +25,7 @@ these pages and assets do not require a Worker deployment.
 ## Keep instructions current
 
 Copy and visuals follow `alltails/COPY.md` and `alltails/DESIGN.md`. The guide's
-app labels were checked against AllTails commit `916a496` in:
+app labels were checked against AllTails commit `89b35ca` (build 23) in:
 
 - `DogOnboardingView.swift`: setup, invitations and account restore.
 - `WalkReadyPanel.swift` and `ActiveWalkPanel.swift`: starting and ending walks.
