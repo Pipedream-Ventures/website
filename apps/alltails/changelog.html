@@ -15,15 +15,16 @@
   <meta property="og:url" content="https://alltailsapp.com/changelog">
   <meta property="og:title" content="What’s New · AllTails">
   <meta property="og:description" content="Every AllTails beta build and what to try in each.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://alltailsapp.com/apps/alltails/img/og.jpg">
   <link rel="preload" href="/apps/alltails/fonts/AlloAT-DisplayRound.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/apps/alltails/changelog.css">
 </head>
 <body>
-  <header class="doc-top"><a class="brand" href="/apps/alltails/"><img src="/apps/alltails/img/icon.png" width="32" height="32" alt="">AllTails</a><a class="btn" href="https://testflight.apple.com/join/zWksdT2h">Join the Beta</a></header>
+  <header class="doc-top"><a class="brand" href="/apps/alltails/"><img src="/apps/alltails/img/icon-96.png" width="32" height="32" alt="">AllTails</a><nav aria-label="Main"><a class="wide" href="/apps/alltails/guide.html">User manual</a><a href="/apps/alltails/changelog.html">What’s New</a><a href="/apps/alltails/support.html">Help</a><a class="btn" href="https://testflight.apple.com/join/zWksdT2h">Join the Free Beta</a></nav></header>
   <main class="doc">
     <header>
-      <h1>What’s new</h1>
+      <h1>What’s New</h1>
       <p>Every beta build, and what to try in each.</p>
     </header>
 
@@ -36,7 +37,7 @@
       <div class="track">
         <p>App Store</p>
         <p class="name">Not out yet</p>
-        <p>1.0 goes to Apple once the beta feels right. Your notes decide when.</p>
+        <p>1.0 goes to Apple after the beta. Tell us what’s off.</p>
       </div>
     </div>
 
@@ -50,6 +51,7 @@
         <figure><video src="/apps/alltails/video/share-bignumber-b23.mp4" poster="/apps/alltails/img/share-bignumber-b23.webp" width="540" height="960" autoplay muted loop playsinline aria-label="Big Number card: the miles count up to 0.20."></video><figcaption>Big Number counts up.</figcaption></figure>
         <figure><video src="/apps/alltails/video/share-poster-b23.mp4" poster="/apps/alltails/img/share-poster-b23.webp" width="540" height="960" autoplay muted loop playsinline aria-label="Poster card: RALPH slides in and his photo pops up."></video><figcaption>Poster. The dog pops in.</figcaption></figure>
       </div>
+      <button class="motion" type="button" hidden>Pause the cards</button>
       <div class="cols">
         <div class="panel">
           <h3>New</h3>
@@ -149,6 +151,7 @@
       <nav aria-label="AllTails links">
         <a href="https://beta.alltailsapp.com">Beta</a>
         <a href="/apps/alltails/guide.html">User manual</a>
+        <a href="/apps/alltails/changelog.html">What’s New</a>
         <a href="/field-notes">Field Notes</a>
         <a href="/apps/alltails/support.html">Help center</a>
         <a href="/apps/alltails/privacy.html">Privacy</a>
@@ -156,10 +159,15 @@
     </div>
   </footer>
   <script>
-    // The card videos stay on their poster for reduced motion.
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.querySelectorAll("video").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
-    }
+    // One button pauses the three card videos. They start still for reduced motion.
+    (function () {
+      var vids = document.querySelectorAll(".shots video"), b = document.querySelector(".motion");
+      if (!vids.length || !b) return;
+      var on = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function set() { vids.forEach(function (v) { on ? v.play() : v.pause(); }); b.textContent = on ? "Pause the cards" : "Play the cards"; }
+      if (!on) vids.forEach(function (v) { v.removeAttribute("autoplay"); });
+      b.hidden = false; b.addEventListener("click", function () { on = !on; set(); }); set();
+    })();
   </script>
 </body>
 </html>

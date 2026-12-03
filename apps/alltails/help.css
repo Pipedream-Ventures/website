@@ -343,6 +343,7 @@ strong{
 .note h3{
   margin-bottom:var(--space-xs)
 }
+.reference{margin-block:var(--space-lg)}
 .reference>div+div{
   margin-top:var(--space-lg)
 }
