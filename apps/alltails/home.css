@@ -74,6 +74,12 @@ body { line-height: 1.55; }
 .facts.stack { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); max-width: 30rem; }
 .facts.stack li { padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper-2); box-shadow: var(--shadow-card); }
 
+/* Cards: Explore and a dog's page, side by side, the second a step lower */
+.duo { grid-column: 7 / span 6; grid-row: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); align-items: start; }
+.split.flip .duo .screen { grid-column: auto; grid-row: auto; width: 100%; }
+.split.flip .duo .screen:last-child { margin-top: var(--space-2xl); }
+.split.flip:has(.duo) .copy { grid-column: 1 / span 5; }
+
 /* Replay: cobalt band, the share cards in a rail */
 .band { background: var(--color-accent); color: var(--color-on-band); }
 .band .head p { color: var(--color-on-band-2); }
@@ -124,6 +130,8 @@ body { line-height: 1.55; }
   .split { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .split .copy, .split .screen, .split.flip .copy, .split.flip .screen { grid-column: 1; grid-row: auto; }
   .split .screen { order: 2; width: min(78%, 320px); }
+  .duo, .split.flip:has(.duo) .copy { grid-column: 1; grid-row: auto; }
+  .duo { order: 2; }
   .pair, .steps { grid-template-columns: minmax(0, 1fr); }
   .rail { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
   .rail figure { flex: 0 0 min(62vw, 240px); }

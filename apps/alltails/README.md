@@ -6,6 +6,7 @@ Current content: October 19, 2026. AllTails is in free beta on TestFlight.
 - User manual: `https://alltailsapp.com/apps/alltails/guide.html`.
 - Help center: `https://alltailsapp.com/support` and the existing `support.html` path.
 - Privacy: `https://alltailsapp.com/privacy`.
+- What's New: `https://alltailsapp.com/changelog` (`changelog.html`, `changelog.css`). Add each beta build at the top of the builds block and update the track card.
 - Approved 27-second demo: `https://alltailsapp.com/apps/alltails/video/alltails-demo-27s.mp4`.
 - Demo poster: `https://alltailsapp.com/apps/alltails/video/alltails-demo-27s-poster.jpg`.
 
