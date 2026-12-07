@@ -1,6 +1,6 @@
 # AllTails website
 
-Current content: December 3, 2026. AllTails is in free beta on TestFlight.
+Current content: December 7, 2026 (build 24). AllTails is in free beta on TestFlight.
 
 - Home: `https://alltailsapp.com/`, including the `#beta` install steps.
 - User manual: `https://alltailsapp.com/apps/alltails/guide.html`.
