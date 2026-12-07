@@ -7,6 +7,7 @@ Current content: December 7, 2026 (build 24). AllTails is in free beta on TestFl
 - Help center: `https://alltailsapp.com/support` and the existing `support.html` path.
 - Privacy: `https://alltailsapp.com/privacy`.
 - What's New: `https://alltailsapp.com/changelog` (`changelog.html`, `changelog.css`). Add each beta build at the top of the builds block and update the track card.
+  Each entry follows the changelog entry shape in `pipedream-agent-harness/docs/release-standard.md`: header line (1.0 · Build 24 · Dec 7, 2026 · Beta), one headline, then New, Improved, Fixed, Not yet and Try this.
 - Approved 27-second demo: `https://alltailsapp.com/apps/alltails/video/alltails-demo-27s.mp4`.
 - Demo poster: `https://alltailsapp.com/apps/alltails/video/alltails-demo-27s-poster.jpg`.
 
