@@ -50,7 +50,7 @@
       requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
     }
   }
-  form.hidden = false;
+  form.inert = false;
   form.addEventListener('submit', event => { event.preventDefault(); filter(); });
   input.addEventListener('input', filter);
   clear.addEventListener('click', reset);

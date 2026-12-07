@@ -3,7 +3,7 @@
   const menu = document.querySelector('.section-menu');
   const menuLinks = document.querySelector('.section-links');
   const currentLabel = document.querySelector('.section-current');
-  const links = [...document.querySelectorAll('.contents a[href^="#"]')];
+  const links = [...document.querySelectorAll('.section-links a[href^="#"]')];
   if (!toolbar || !menu || !menuLinks || !currentLabel || !links.length) return;
   const summary = menu.querySelector('summary');
   const pageLabel = currentLabel.textContent;
@@ -12,14 +12,6 @@
     link,
     target: document.getElementById(link.hash.slice(1)),
   })).filter(section => section.target);
-  for (const section of sections) {
-    section.menuLink = section.link.cloneNode(true);
-    section.menuLink.setAttribute('aria-label', section.link.textContent.trim());
-    menuLinks.append(section.menuLink);
-  }
-  toolbar.hidden = false;
-  document.documentElement.classList.add('has-section-nav');
-
   function updateCurrent() {
     const offset = toolbar.getBoundingClientRect().height
       + document.querySelector('.site-header').getBoundingClientRect().height + 32;
@@ -32,10 +24,8 @@
       current = sections.filter(section => !section.target.hidden).at(-1);
     }
     for (const section of sections) {
-      for (const link of [section.link, section.menuLink]) {
-        if (section === current) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      }
+      if (section === current) section.link.setAttribute('aria-current', 'location');
+      else section.link.removeAttribute('aria-current');
     }
     currentLabel.textContent = current?.link.textContent || pageLabel;
   }

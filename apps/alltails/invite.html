@@ -14,7 +14,9 @@
   <meta property="og:description" content="Track dog walks together. Open this link on your iPhone.">
   <meta property="og:image" content="https://alltailsapp.com/apps/alltails/img/icon.png">
   <meta name="apple-itunes-app" content="app-id=6827645579">
-  <link rel="preload" href="/apps/alltails/fonts/AlloAT-DisplayRound.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/apps/alltails/fonts/AlloAT-DisplayRound.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/apps/alltails/fonts/AlloAT-TextRegular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/apps/alltails/fonts/AlloAT-TextSemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/apps/alltails/invite.css">
 </head>
 <body>
@@ -36,7 +38,7 @@
         </ol>
         <p class="hint">Already have AllTails? <a href="#" class="open-app">Open it</a>.</p>
         <div class="code-box" id="code-box" hidden>
-          <button class="code" id="code" type="button" aria-label="Copy invite link"></button>
+          <button class="code alternate-label" id="code" type="button" aria-label="Copy invite link"><span></span><span>Copied</span></button>
           <p class="hint">Your invite code. Tap to copy it again.</p>
         </div>
       </section>
@@ -63,10 +65,10 @@
     </div>
   </main>
   <footer class="colophon"><a href="/apps/alltails/">AllTails</a><a href="/apps/alltails/guide.html">User manual</a><a href="/apps/alltails/support">Help</a><a href="/apps/alltails/privacy">Privacy</a></footer>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
   <script>
-    // QR of this exact link, so a desktop visitor can open it on their iPhone.
-    (function () {
+    // The invite is ready before the optional QR library arrives.
+    document.addEventListener("DOMContentLoaded", function () {
       if (typeof qrcode !== "function") return;
       var qr = qrcode(0, "H");
       qr.addData(location.href);
@@ -77,7 +79,7 @@
       }
       document.getElementById("qr-svg").innerHTML =
         '<svg viewBox="-1 -1 ' + (n + 2) + ' ' + (n + 2) + '" shape-rendering="crispEdges"><path fill="currentColor" d="' + cells + '"/></svg>';
-    })();
+    });
 
     // Little paws that walk across the page, then fade.
     (function () {
@@ -165,11 +167,13 @@
         document.getElementById("code-box").hidden = false;
       }
       var code = document.getElementById("code");
-      code.textContent = data.code.toUpperCase();
+      code.firstElementChild.textContent = data.code.toUpperCase();
+      var resetCopy;
       code.addEventListener("click", function () {
         if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () {
-          code.textContent = "Copied";
-          setTimeout(function () { code.textContent = data.code.toUpperCase(); }, 1200);
+          code.setAttribute("data-alternate", "");
+          clearTimeout(resetCopy);
+          resetCopy = setTimeout(function () { code.removeAttribute("data-alternate"); }, 1200);
         }, function () {});
       });
       // The app reads the invite from the clipboard after install.
