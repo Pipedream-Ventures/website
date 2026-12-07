@@ -17,7 +17,9 @@
   <meta property="og:description" content="Every AllTails beta build and what to try in each.">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://alltailsapp.com/apps/alltails/img/og.jpg">
-  <link rel="preload" href="/apps/alltails/fonts/AlloAT-DisplayRound.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/apps/alltails/fonts/AlloAT-DisplayRound.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/apps/alltails/fonts/AlloAT-TextRegular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/apps/alltails/fonts/AlloAT-TextSemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/apps/alltails/changelog.css">
 </head>
 <body>
@@ -51,7 +53,7 @@
         <figure><video src="/apps/alltails/video/share-bignumber-b23.mp4" poster="/apps/alltails/img/share-bignumber-b23.webp" width="540" height="960" autoplay muted loop playsinline aria-label="Big Number card: the miles count up to 0.20."></video><figcaption>Big Number counts up.</figcaption></figure>
         <figure><video src="/apps/alltails/video/share-poster-b23.mp4" poster="/apps/alltails/img/share-poster-b23.webp" width="540" height="960" autoplay muted loop playsinline aria-label="Poster card: RALPH slides in and his photo pops up."></video><figcaption>Poster. The dog pops in.</figcaption></figure>
       </div>
-      <button class="motion" type="button" hidden>Pause the cards</button>
+      <button class="motion alternate-label" type="button" hidden><span>Pause the cards</span><span>Play the cards</span></button>
       <div class="cols">
         <div class="panel">
           <h3>New</h3>
@@ -164,7 +166,7 @@
       var vids = document.querySelectorAll(".shots video"), b = document.querySelector(".motion");
       if (!vids.length || !b) return;
       var on = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-      function set() { vids.forEach(function (v) { on ? v.play() : v.pause(); }); b.textContent = on ? "Pause the cards" : "Play the cards"; }
+      function set() { vids.forEach(function (v) { on ? v.play() : v.pause(); }); b.toggleAttribute("data-alternate", !on); }
       if (!on) vids.forEach(function (v) { v.removeAttribute("autoplay"); });
       b.hidden = false; b.addEventListener("click", function () { on = !on; set(); }); set();
     })();

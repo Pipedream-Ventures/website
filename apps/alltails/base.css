@@ -14,6 +14,11 @@ img, video { max-width: 100%; height: auto; display: block; }
 svg { display: block; }
 [hidden] { display: none !important; }
 button, input, select, textarea { font: inherit; }
+/* Both button labels size the same grid cell when the action changes. */
+button.alternate-label { display: inline-grid; place-items: center; }
+.alternate-label > span { grid-area: 1 / 1; }
+.alternate-label:not([data-alternate]) > span:last-child,
+.alternate-label[data-alternate] > span:first-child { visibility: hidden; }
 .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
 .num, .figure, td.num { font-variant-numeric: tabular-nums; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

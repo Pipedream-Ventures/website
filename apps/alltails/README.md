@@ -11,13 +11,15 @@ Current content: December 3, 2026. AllTails is in free beta on TestFlight.
 - Demo poster: `https://alltailsapp.com/apps/alltails/video/alltails-demo-27s-poster.jpg`.
 
 These are static pages. `tokens.css` holds the AllTails colors, spacing and the
-self-hosted Allo fonts (`fonts/`, SIL OFL, same files as the app). `base.css` is
+self-hosted Allo fonts (`fonts/`, SIL OFL). The site preloads WOFF2 copies
+of the app fonts and keeps the first rendered face if a font arrives late. `base.css` is
 Hallmark's base layer. Pages: `home.css` (home), `invite.css` (invites),
 `docs.css` (privacy, field notes) and `help.css` (manual and help center).
 `help.js` searches the answers already present in `support.html`. No search
 request leaves the page. All answers remain accessible without JavaScript.
 Answer IDs are stable links used by the manual; keep them when editing content.
-`navigation.js` adds a Contents menu on every screen and marks the current section.
+The manual and help center include a Contents menu in the HTML.
+`navigation.js` marks the current section as you read.
 The manual also has previous/next chapter links that work without JavaScript.
 The AllTails Cloudflare Worker already passes through `/apps/alltails/*`, so
 these pages and assets do not require a Worker deployment.
