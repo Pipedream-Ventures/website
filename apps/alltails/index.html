@@ -25,6 +25,41 @@
   <link rel="preload" href="/apps/alltails/fonts/AlloAT-TextRegular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/apps/alltails/fonts/AlloAT-TextSemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/apps/alltails/home.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://alltailsapp.com/#organization",
+        "name": "AllTails",
+        "url": "https://alltailsapp.com/",
+        "logo": "https://alltailsapp.com/apps/alltails/img/icon.png",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Pipedream Ventures LLC",
+          "url": "https://pipedream.ventures/"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://alltailsapp.com/#website",
+        "name": "AllTails",
+        "url": "https://alltailsapp.com/",
+        "publisher": { "@id": "https://alltailsapp.com/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "AllTails",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "iOS, watchOS",
+        "url": "https://alltailsapp.com/",
+        "description": "A fun dog walking app for you and your pups. Log your dog walks, save GPS routes, see who walked the dogs, and share with family and friends.",
+        "publisher": { "@id": "https://alltailsapp.com/#organization" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-nav">

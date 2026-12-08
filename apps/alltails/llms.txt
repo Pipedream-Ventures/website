@@ -1,0 +1,20 @@
+# AllTails
+
+> AllTails is a dog walking tracker app for iPhone and Apple Watch that lets households and friends log GPS dog walks, see who walked the dogs, and keep a daily streak.
+
+## Key facts
+- **Platforms:** iPhone (iOS 17+) and Apple Watch (watchOS)
+- **Built by:** Pipedream Ventures LLC (https://pipedream.ventures)
+- **Core features:**
+  - GPS route tracking, distance, duration, and pace for every dog walk
+  - Shared household packs so everyone sees who walked the dogs and when
+  - Animated walk replays and shareable walk cards
+  - Apple Watch companion app and live widgets
+
+## Pages
+- Home: https://alltailsapp.com/
+- User Manual: https://alltailsapp.com/guide
+- Help & FAQ: https://alltailsapp.com/support
+- What's New: https://alltailsapp.com/changelog
+- Field Notes: https://alltailsapp.com/field-notes
+- Privacy Policy: https://alltailsapp.com/privacy
