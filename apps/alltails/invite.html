@@ -42,6 +42,19 @@
           <p class="hint">Your invite code. Tap to copy it again.</p>
         </div>
       </section>
+      <section id="follow" hidden>
+        <h1>Follow their dogs on AllTails</h1>
+        <p>See their walks and send kudos.</p>
+        <div class="actions">
+          <a class="btn get-app" href="https://testflight.apple.com/join/zWksdT2h">Get AllTails</a>
+        </div>
+        <ol class="steps">
+          <li><span>AllTails is in free beta. First get <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> from the App Store.</span></li>
+          <li><span>Come back here and tap Get AllTails, then Accept and Install.</span></li>
+          <li><span>Open AllTails, tap Use Invite Code, then Paste. Your link is already copied.</span></li>
+        </ol>
+        <p class="hint">Already have AllTails? <a href="#" class="open-app">Open it</a>.</p>
+      </section>
       <section id="ask">
         <h2 class="h1">Add them to your pack</h2>
         <p>Someone you walk with uses AllTails. Share your pack and their walks with your dogs show up for you.</p>
@@ -118,11 +131,23 @@
     })();
 
     (function () {
-      var t = new URLSearchParams(location.search).get("t") || "";
-      if (!/^[A-Za-z0-9]+$/.test(t)) return;
-      window.alltailsLink = "alltails://invite?t=" + encodeURIComponent(t);
-      document.getElementById("join").hidden = false;
+      var params = new URLSearchParams(location.search);
+      var t = params.get("t") || "", f = params.get("f") || "";
+      if (/^[A-Za-z0-9]+$/.test(t)) {
+        window.alltailsLink = "alltails://invite?t=" + encodeURIComponent(t);
+        document.getElementById("join").hidden = false;
+      } else if (/^[A-Za-z0-9]+$/.test(f)) {
+        // A friend link: follow the sharer's dogs.
+        window.alltailsLink = "alltails://invite?f=" + encodeURIComponent(f);
+        window.alltailsFriend = true;
+        document.getElementById("follow").hidden = false;
+        document.title = "Follow their dogs on AllTails";
+      } else return;
       document.getElementById("ask").hidden = true;
+      // The app reads the link from the clipboard after install.
+      window.copyInvite = function () {
+        try { navigator.clipboard.writeText(location.href).catch(function () {}); } catch (e) {}
+      };
     })();
 
     // Personal invite: alltailsapp.com injects who sent it.
@@ -146,7 +171,7 @@
         } else f.innerHTML = fallback;
         faces.appendChild(f);
       }
-      face(" owner", data.owner_avatar, person, data.owner_name || "");
+      if (data.kind !== "friend") face(" owner", data.owner_avatar, person, data.owner_name || "");
       dogs.slice(0, 4).forEach(function (d) {
         var span = document.createElement("span");
         span.textContent = d.symbol || "\uD83D\uDC15";
@@ -158,6 +183,12 @@
 
       var list = dogs.map(function (d) { return d.name; });
       var names = list.length < 3 ? list.join(" and ") : list.slice(0, -1).join(", ") + ", and " + list[list.length - 1];
+      if (data.kind === "friend") {
+        var follow = document.getElementById("follow");
+        if (list.length) follow.querySelector("h1").textContent = data.owner_name ? data.owner_name + " invited you to follow " + names : "Follow " + names + " on AllTails";
+        document.title = follow.querySelector("h1").textContent;
+        return;
+      }
       var join = document.getElementById("join");
       if (data.owner_name && data.pack_name) join.querySelector("h1").textContent = data.owner_name + " invited you to " + data.pack_name;
       else if (data.pack_name) join.querySelector("h1").textContent = "Join " + data.pack_name + " on AllTails";
@@ -176,10 +207,6 @@
           resetCopy = setTimeout(function () { code.removeAttribute("data-alternate"); }, 1200);
         }, function () {});
       });
-      // The app reads the invite from the clipboard after install.
-      window.copyInvite = function () {
-        try { navigator.clipboard.writeText(location.href).catch(function () {}); } catch (e) {}
-      };
     })();
     // Tapping the invite link in Messages opens the app when it's installed
     // (universal link), so anyone on this page most likely doesn't have it.
