@@ -69,19 +69,39 @@
           <a href="/about.html">About</a>
           <a href="/contact.html">Contact</a>
         </nav>
-        <a class="btn btn--sm btn--dark topbar-cta" href="#inquire">Get in touch</a>
+        <a class="btn btn--sm btn--dark topbar-cta" href="/contact.html">Get in touch</a>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-heading">
+    <section class="hero hero--viewport" aria-labelledby="hero-heading">
+      <canvas class="whiteboard-canvas" id="whiteboard-bg" aria-hidden="true"></canvas>
+
+      <div class="wb-doodles" aria-hidden="true">
+        <svg class="wb-doodle wb-doodle--wave" viewBox="0 0 160 44" fill="none">
+          <path class="wb-draw" d="M6 22c8-14 14-14 22 0s14 14 22 0 12-18 20 0 14 16 22 0 14-12 22 0 14 12 22 0 10-8 18 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+
+        <svg class="wb-doodle wb-doodle--arc" viewBox="0 0 140 72" fill="none">
+          <path class="wb-draw wb-draw--delay" d="M12 58C38 14 96 10 128 38" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path class="wb-draw wb-draw--delay" d="M118 28l10 10-14 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <svg class="wb-doodle wb-doodle--frame" viewBox="0 0 120 76" fill="none">
+          <rect class="wb-draw wb-draw--delay2" x="8" y="8" width="104" height="60" rx="10" stroke="currentColor" stroke-width="1.5"/>
+          <path class="wb-draw wb-draw--delay2" d="M22 26h44M22 38h68M22 50h32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+
+        <span class="wb-doodle wb-doodle--note">draw anywhere on the board</span>
+      </div>
+
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 class="hero-title" id="hero-heading">We create things.</h1>
           <p class="hero-lead">From the team behind Rapchat, Music House, AllTails, and more.</p>
           <div class="hero-actions">
-            <a class="btn btn--primary" href="#inquire">Get in touch</a>
+            <a class="btn btn--primary" href="/contact.html">Get in touch</a>
             <a class="btn" href="/products.html">See products</a>
           </div>
           <div class="hero-meta">
@@ -90,115 +110,15 @@
           </div>
         </div>
         <div class="hero-stage">
-          <div class="hero-frame">
-            <img src="/assets/brand/pipedream-seal-transparent.png" width="960" height="960" alt="Hand-drawn dry-erase Pipedream Ventures studio seal with cobalt center dot">
-          </div>
+          <button class="hero-seal-btn hero-frame" type="button" aria-label="Spin the Pipedream Ventures vinyl seal">
+            <svg class="hero-seal-orbit" viewBox="0 0 448 448" fill="none" aria-hidden="true">
+              <circle cx="224" cy="224" r="214" stroke="#d7dce4" stroke-width="1" stroke-dasharray="18 14 48 16 8 12"/>
+              <circle cx="224" cy="224" r="198" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="6 28 32 44" opacity="0.55"/>
+            </svg>
+            <img class="hero-seal-img" src="/assets/brand/pipedream-seal-transparent.png" width="960" height="960" alt="Hand-drawn dry-erase Pipedream Ventures studio seal with cobalt center dot">
+          </button>
           <p class="margin-note">Made in Columbus, Ohio.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="products" aria-labelledby="products-heading">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title" id="products-heading">Selected work</h2>
-          <a class="section-link" href="/products.html">
-            <span>All products</span>
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-
-        <div class="product-grid">
-          <a class="product-card" href="https://musichouse.app/">
-            <div>
-              <div class="product-top">
-                <img class="product-icon" src="/assets/icons/music-house.png" width="44" height="44" alt="">
-                <span class="chip">Music</span>
-              </div>
-              <div class="product-body">
-                <h3 class="product-name">Music House</h3>
-                <p class="product-desc">Make songs, beats, album art, and music videos in one place.</p>
-              </div>
-            </div>
-            <div class="product-foot">
-              <span class="product-domain">musichouse.app</span>
-              <svg class="product-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-          </a>
-
-          <a class="product-card" href="https://rapchat.com/">
-            <div>
-              <div class="product-top">
-                <img class="product-icon" src="/assets/icons/rapchat.png" width="44" height="44" alt="">
-                <span class="chip">Music</span>
-              </div>
-              <div class="product-body">
-                <h3 class="product-name">Rapchat</h3>
-                <p class="product-desc">Record music on your phone and share tracks with other artists.</p>
-              </div>
-            </div>
-            <div class="product-foot">
-              <span class="product-domain">rapchat.com</span>
-              <svg class="product-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-          </a>
-
-          <a class="product-card" href="/apps/alltails/">
-            <div>
-              <div class="product-top">
-                <img class="product-icon" src="/assets/icons/alltails.png" width="44" height="44" alt="">
-                <span class="chip">Dogs</span>
-              </div>
-              <div class="product-body">
-                <h3 class="product-name">AllTails</h3>
-                <p class="product-desc">Track walks with your dogs, save routes, and share the replay.</p>
-              </div>
-            </div>
-            <div class="product-foot">
-              <span class="product-domain">alltailsapp.com</span>
-              <svg class="product-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="inquire" aria-labelledby="inquire-heading">
-      <div class="container contact-split">
-        <div class="contact-copy">
-          <h2 id="inquire-heading">Start a conversation</h2>
-          <p>Working on a product, brand, website, or local business project in Columbus or beyond? Send a quick note and we will get right back to you.</p>
-          <div class="contact-direct">
-            <a href="mailto:seth@pipedream.ventures">seth@pipedream.ventures</a>
-            <a href="tel:+16146342357">+1 614 634 2357</a>
-          </div>
-        </div>
-
-        <form class="form-card" data-inquiry-form action="mailto:seth@pipedream.ventures" method="post" enctype="text/plain">
-          <div class="form-grid">
-            <div class="field">
-              <label for="home-name">Name</label>
-              <input class="input" id="home-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
-            </div>
-            <div class="field">
-              <label for="home-email">Email</label>
-              <input class="input" id="home-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
-            </div>
-            <div class="field field--full">
-              <label for="home-company">Company or business <span class="field-optional">(optional)</span></label>
-              <input class="input" id="home-company" name="company" type="text" autocomplete="organization" placeholder="Business name or website">
-            </div>
-            <div class="field field--full">
-              <label for="home-message">What are you working on?</label>
-              <textarea class="textarea" id="home-message" name="message" placeholder="Tell us a bit about what you want to build or fix." required></textarea>
-            </div>
-          </div>
-          <div class="form-actions">
-            <button class="btn btn--primary" type="submit">Send message</button>
-            <span class="form-hint">Based in Columbus, Ohio.</span>
-          </div>
-          <div class="form-status" role="status" aria-live="polite" hidden></div>
-        </form>
       </div>
     </section>
   </main>
@@ -223,6 +143,6 @@
       </ul>
     </div>
   </footer>
-  <script src="/assets/contact.js" defer></script>
+  <script src="/assets/whiteboard.js" defer></script>
 </body>
 </html>
