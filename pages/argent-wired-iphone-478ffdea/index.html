@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Driving a plugged-in iPhone with Argent + Music House renders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Shantell+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --dot: #d7dce4;
+      --surface: #f4f5f7;
+      --hairline: #e6e8ee;
+      --border: #d5d9e2;
+      --border-strong: #b5bece;
+      --ink: #0e1015;
+      --ink-2: #4e5564;
+      --ink-3: #687082;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --fairway: #15803d;
+      --fairway-soft: #f0fdf4;
+      --sticky-bg: #fef9c3;
+      --sticky-border: #e7d87c;
+      --r-card: 12px;
+      --r-control: 8px;
+      --r-chip: 6px;
+      --sans: "Geist", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --hand: "Shantell Sans", cursive;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1.05px, transparent 1.05px);
+      background-size: 24px 24px;
+      font: 15px/1.55 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.87em;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 5px;
+      padding: 1px 5px;
+      color: var(--ink);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .stu-back {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      flex-shrink: 0;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: var(--r-control);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .crumb {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .crumb b { color: var(--ink); font-weight: 600; }
+    .nav-jumps { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--r-chip);
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .nav-chip:hover { border-color: var(--border-strong); color: var(--ink); text-decoration: none; }
+    .nav-chip.accent {
+      border-color: rgba(37, 99, 235, 0.25);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(250px, 0.85fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      padding: 22px 24px;
+      min-width: 0;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 23px;
+      padding: 0 8px;
+      border-radius: var(--r-chip);
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .badge.green {
+      background: var(--fairway-soft);
+      border-color: rgba(21, 128, 61, 0.2);
+      color: var(--fairway);
+    }
+    .live-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--fairway); }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3.8vw, 36px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+    }
+    .lead {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .sticky {
+      background: var(--sticky-bg);
+      border: 1px solid var(--sticky-border);
+      border-radius: var(--r-card);
+      padding: 18px 18px;
+      font-family: var(--hand);
+      font-size: 14px;
+      line-height: 1.5;
+      color: #2b240b;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .sticky-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #7c6718;
+      margin-bottom: 6px;
+    }
+    .sticky p { margin: 0 0 8px; }
+    .sticky p:last-child { margin-bottom: 0; }
+
+    /* Real iPhone captures strip */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .section-head span { font-size: 13px; color: var(--ink-3); }
+
+    .phone-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .capture-card {
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-card);
+      background: var(--surface);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .capture-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #181b22;
+      background: #0e1015;
+      cursor: zoom-in;
+      padding: 0;
+      display: block;
+      width: 100%;
+    }
+    .capture-frame img {
+      width: 100%;
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      display: block;
+    }
+    .capture-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 0 2px;
+    }
+    .capture-meta strong { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .capture-meta span { font-size: 11.5px; color: var(--ink-3); }
+
+    /* Compact setup card */
+    .setup-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .steps {
+      list-style: none;
+      margin: 6px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .steps li {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr);
+      gap: 9px;
+      font-size: 14px;
+      line-height: 1.48;
+      color: var(--ink-2);
+    }
+    .steps li b { color: var(--ink); font-weight: 600; }
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--r-chip);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .code-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--r-control);
+      overflow: hidden;
+      background: #12141a;
+      color: #eef1f6;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 11px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #9ba3b4;
+    }
+    .copy-btn {
+      height: 22px;
+      padding: 0 8px;
+      border-radius: var(--r-chip);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #eef1f6;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    pre {
+      margin: 0;
+      padding: 12px 13px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      color: #eef1f6;
+    }
+    pre code { background: transparent; border: 0; padding: 0; color: inherit; font-size: inherit; }
+
+    /* Music House Showcase Section */
+    .mh-shell {
+      background: #0e1015;
+      color: #f4f6fa;
+      border-radius: 16px;
+      border: 1px solid #1e2330;
+      padding: 26px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+    .mh-head h2 {
+      color: #ffffff;
+      font-size: clamp(22px, 3vw, 28px);
+      margin: 8px 0 6px;
+    }
+    .mh-head p { color: #a1a9ba; max-width: 600px; font-size: 14.5px; margin: 0; }
+    .mh-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 23px;
+      padding: 0 8px;
+      border-radius: var(--r-chip);
+      background: rgba(96, 165, 250, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      color: #93c5fd;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .mh-subhead {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .mh-subhead h3 { color: #ffffff; font-size: 15.5px; margin: 0; font-weight: 600; }
+    .mh-subhead span { font-size: 12.5px; color: #8f98ab; }
+
+    .ad-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .ad-card {
+      background: #161922;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--r-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .ad-video-wrap { aspect-ratio: 9 / 16; background: #0a0c10; }
+    .ad-video-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ad-meta { padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+    .ad-meta strong { font-size: 13.5px; font-weight: 600; color: #ffffff; }
+    .ad-meta span { font-size: 12px; color: #959eb0; }
+
+    .playable-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) 280px;
+      gap: 20px;
+      align-items: center;
+      background: #141821;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--r-card);
+      padding: 18px;
+    }
+    .playable-copy p { color: #a1a9ba; font-size: 14px; margin: 0 0 12px; }
+    .prompt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .prompt-btn {
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: var(--r-control);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      color: #eef1f6;
+      font-family: var(--sans);
+      cursor: pointer;
+    }
+    .prompt-btn:hover { border-color: rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.06); }
+    .prompt-btn.active { border-color: #60a5fa; background: rgba(37, 99, 235, 0.22); }
+    .prompt-cat { display: block; font-family: var(--mono); font-size: 10.5px; color: #93c5fd; margin-bottom: 2px; }
+    .prompt-text { display: block; font-size: 12.5px; line-height: 1.35; font-weight: 500; }
+
+    .phone-stage {
+      width: 266px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 26px;
+      border: 5px solid #242936;
+      background: #090b10;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+    }
+    .phone-stage video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .phone-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 10, 14, 0.55) 0%, rgba(8, 10, 14, 0.05) 36%, rgba(8, 10, 14, 0.86) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 13px;
+      pointer-events: none;
+    }
+    .phone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .phone-pill {
+      padding: 2px 7px;
+      border-radius: var(--r-chip);
+      background: rgba(14, 16, 21, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: var(--mono);
+      font-size: 10px;
+    }
+    .phone-bottom { display: flex; flex-direction: column; gap: 8px; pointer-events: auto; }
+    .phone-prompt-card {
+      background: rgba(14, 16, 21, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: #ffffff;
+      font-weight: 500;
+    }
+    .phone-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 35px;
+      border-radius: var(--r-control);
+      background: #ffffff;
+      color: #0e1015;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 0;
+      cursor: pointer;
+      width: 100%;
+    }
+    .phone-cta.clicked { background: #22c55e; color: #052e16; }
+
+    .art-wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .art-tile {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #161922;
+      padding: 0;
+      cursor: zoom-in;
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+    }
+    .art-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 200ms ease; }
+    .art-tile:hover img { transform: scale(1.03); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(10, 12, 16, 0.86);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox[hidden] { display: none; }
+    .lightbox img {
+      max-width: min(860px, 94vw);
+      max-height: 88vh;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: block;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .setup-grid, .playable-box { grid-template-columns: minmax(0, 1fr); }
+      .phone-strip, .ad-grid, .art-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .topbar-inner { padding: 8px 14px; }
+      .nav-jumps { display: none; }
+      main { padding: 18px 14px 56px; gap: 16px; }
+      .card { padding: 18px 16px; }
+      .mh-shell { padding: 20px 16px 22px; }
+      .prompt-grid { grid-template-columns: 1fr; }
+      .phone-stage { width: 100%; max-width: 270px; }
+    }
+  </style>
+  <meta name="description" content="No jailbreak: drive any iOS app on a wired iPhone with Software Mansion">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="canonical" href="https://pipedream.ventures/pages/argent-wired-iphone-478ffdea/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Driving a plugged-in iPhone with Argent + Music House renders">
+  <meta property="og:description" content="No jailbreak: drive any iOS app on a wired iPhone with Software Mansion">
+  <meta property="og:url" content="https://pipedream.ventures/pages/argent-wired-iphone-478ffdea/">
+  <meta property="og:image" content="https://pipedream.ventures/pages/argent-wired-iphone-478ffdea/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Driving a plugged-in iPhone with Argent + Music House renders">
+  <meta name="twitter:description" content="No jailbreak: drive any iOS app on a wired iPhone with Software Mansion">
+  <meta name="twitter:image" content="https://pipedream.ventures/pages/argent-wired-iphone-478ffdea/og.png">
+  <style data-stu-unlisted>[data-stu-only]{display:none!important;}</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-left">
+        <a class="stu-back" data-stu-only href="/">← the stu</a>
+        <span class="crumb"><b>Seth → Thomas</b> / Wired iPhone + Argent + Music House renders</span>
+      </div>
+      <nav class="nav-jumps" aria-label="Jump to section">
+        <a class="nav-chip" href="#captures">Real captures</a>
+        <a class="nav-chip" href="#setup">Setup</a>
+        <a class="nav-chip accent" href="#musichouse">Music House renders</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-grid">
+      <div class="card">
+        <div class="meta-row">
+          <span class="badge green"><span class="live-dot"></span>No jailbreak</span>
+          <span class="badge">Stock iPhone + Mac</span>
+          <span class="badge">@swmansion/argent</span>
+        </div>
+        <h1>Driving a plugged-in iPhone with Argent</h1>
+        <p class="lead">No jailbreak needed. One App Store app can't touch another, but Apple's own XCUITest runner can over USB. Software Mansion's <a href="https://docs.swmansion.com/argent/" target="_blank" rel="noopener">Argent</a> wraps it behind a CLI, YAML replay, and MCP so you can open any app on a normal cabled iPhone, read the screen, and tap buttons in order.</p>
+      </div>
+
+      <aside class="sticky">
+        <span class="sticky-label">note from seth</span>
+        <p>Replaced Mobbin and ScreensDesign for us. When I wanted to see how Suno or ElevenLabs handle autocorrect, the agent just opened the real app on my desk iPhone and typed into it.</p>
+        <p>Threw our fresh Music House ads and renders below since you brought up playable ads.</p>
+      </aside>
+    </section>
+
+    <!-- Real iPhone captures pulled via Argent -->
+    <section id="captures" class="card">
+      <div class="section-head">
+        <h2>Straight off my cabled iPhone via Argent</h2>
+        <span>Real third-party App Store apps driven over USB (tap any screen to zoom)</span>
+      </div>
+      <div class="phone-strip">
+        <div class="capture-card">
+          <button class="capture-frame" type="button" data-zoom="assets/scout-suno.jpg">
+            <img src="assets/scout-suno.jpg" alt="Suno iOS Create screen captured via Argent" />
+          </button>
+          <div class="capture-meta"><strong>Suno</strong><span>Typed live in Create</span></div>
+        </div>
+        <div class="capture-card">
+          <button class="capture-frame" type="button" data-zoom="assets/scout-donna.jpg">
+            <img src="assets/scout-donna.jpg" alt="Donna AI dual-CTA paywall captured via Argent" />
+          </button>
+          <div class="capture-meta"><strong>Donna AI</strong><span>Dual-CTA paywall</span></div>
+        </div>
+        <div class="capture-card">
+          <button class="capture-frame" type="button" data-zoom="assets/scout-retake.jpg">
+            <img src="assets/scout-retake.jpg" alt="Retake AI trial toggle paywall captured via Argent" />
+          </button>
+          <div class="capture-meta"><strong>Retake</strong><span>Trial toggle</span></div>
+        </div>
+        <div class="capture-card">
+          <button class="capture-frame" type="button" data-zoom="assets/scout-remini.jpg">
+            <img src="assets/scout-remini.jpg" alt="Remini paywall captured via Argent" />
+          </button>
+          <div class="capture-meta"><strong>Remini</strong><span>Expandable plans</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact 5-minute setup -->
+    <section id="setup" class="card">
+      <div class="setup-grid">
+        <div>
+          <h2>5-minute setup</h2>
+          <ol class="steps">
+            <li><span class="step-num">1</span><div><b>Plug any stock iPhone into a Mac with Xcode.</b> Tap Trust and turn on <code>Privacy &amp; Security &gt; Developer Mode</code>.</div></li>
+            <li><span class="step-num">2</span><div><b>Keep the screen awake</b> (<code>Auto-Lock: Never</code>). First run installs <code>Argent Runner</code>; trust it once in <code>VPN &amp; Device Management</code>.</div></li>
+            <li><span class="step-num">3</span><div><b>Scale or repeat:</b> replay a YAML file with zero LLM cost, or plug a USB hub into a Mac mini to drive several phones by <code>--device</code>.</div></li>
+          </ol>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>Install + replay a tap sequence</span>
+            <button class="copy-btn" type="button" data-copy="all">Copy</button>
+          </div>
+          <pre><code id="code-all">npm i -g @swmansion/argent
+argent init --global
+argent run list-devices
+
+# flow.yaml -> replay on loop with zero LLM calls:
+# steps:
+#   - launch: com.example.targetapp
+#   - tap: { text: Continue }
+#   - tap: { text: Next }
+argent e2e run flow.yaml --device &lt;UDID&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Music House Renders & Playable Ads Showcase -->
+    <section id="musichouse" class="mh-shell">
+      <div class="mh-head">
+        <span class="mh-badge">Music House · fresh creative batch</span>
+        <h2>The Music House ads &amp; renders we just made</h2>
+        <p>9:16 phone video ads with sound, a tappable HTML playable switcher built straight from our splash renders, and the latest visual worlds.</p>
+      </div>
+
+      <!-- 4 Video Ads -->
+      <div>
+        <div class="mh-subhead">
+          <h3>9:16 phone ads</h3>
+          <span>Tap any clip for sound</span>
+        </div>
+        <div class="ad-grid">
+          <article class="ad-card">
+            <div class="ad-video-wrap">
+              <video src="assets/ad-gospel-trio.mp4" poster="assets/ad-gospel-trio.jpg" controls playsinline preload="metadata"></video>
+            </div>
+            <div class="ad-meta">
+              <strong>The trio</strong>
+              <span>Songs · First Paycheck Hallelujah</span>
+            </div>
+          </article>
+          <article class="ad-card">
+            <div class="ad-video-wrap">
+              <video src="assets/ad-pink-wall.mp4" poster="assets/ad-pink-wall.jpg" controls playsinline preload="metadata"></video>
+            </div>
+            <div class="ad-meta">
+              <strong>Pink wall</strong>
+              <span>Videos · Sand and Radio</span>
+            </div>
+          </article>
+          <article class="ad-card">
+            <div class="ad-video-wrap">
+              <video src="assets/ad-turtle-lift.mp4" poster="assets/ad-turtle-lift.jpg" controls playsinline preload="metadata"></video>
+            </div>
+            <div class="ad-meta">
+              <strong>Turtle lift</strong>
+              <span>Beats · Knuckleslap</span>
+            </div>
+          </article>
+          <article class="ad-card">
+            <div class="ad-video-wrap">
+              <video src="assets/ad-billboard-crew.mp4" poster="assets/ad-billboard-crew.jpg" controls playsinline preload="metadata"></video>
+            </div>
+            <div class="ad-meta">
+              <strong>Billboard crew</strong>
+              <span>Covers · Borrowed Door</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Interactive Playable Splash Prototype -->
+      <div>
+        <div class="mh-subhead">
+          <h3>Interactive HTML playable concept</h3>
+          <span>Tap a prompt to swap the animated phone live</span>
+        </div>
+        <div class="playable-box">
+          <div class="playable-copy">
+            <p>Once the renders exist, turning them into a tappable HTML playable takes minutes. Tap any prompt below.</p>
+            <div class="prompt-grid" id="promptGrid"></div>
+          </div>
+          <div class="phone-stage">
+            <video id="stageVideo" src="assets/splash-0.mp4" poster="assets/splash-0.jpg" autoplay muted loop playsinline></video>
+            <div class="phone-overlay">
+              <div class="phone-top">
+                <span>Music House</span>
+                <span class="phone-pill" id="stageCat">Songs</span>
+              </div>
+              <div class="phone-bottom">
+                <div class="phone-prompt-card" id="stagePrompt">A birthday song for Grandma Rose. She owns every room</div>
+                <button class="phone-cta" id="stageCta" type="button">Make this in Music House</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Splash Art Worlds -->
+      <div>
+        <div class="mh-subhead">
+          <h3>Splash worlds &amp; cover renders</h3>
+          <span>Click any frame to zoom</span>
+        </div>
+        <div class="art-wall">
+          <button class="art-tile" type="button" data-zoom="assets/art-barragan-0.jpg"><img src="assets/art-barragan-0.jpg" alt="Barragan pink steps music video render" loading="lazy" /></button>
+          <button class="art-tile" type="button" data-zoom="assets/art-barragan-2.jpg"><img src="assets/art-barragan-2.jpg" alt="Barragan vinyl still life render" loading="lazy" /></button>
+          <button class="art-tile" type="button" data-zoom="assets/art-dogs-0.jpg"><img src="assets/art-dogs-0.jpg" alt="Dogs jazz trio cover art render" loading="lazy" /></button>
+          <button class="art-tile" type="button" data-zoom="assets/art-dogs-2.jpg"><img src="assets/art-dogs-2.jpg" alt="Renaissance hound portrait render" loading="lazy" /></button>
+          <button class="art-tile" type="button" data-zoom="assets/art-turtle-0.jpg"><img src="assets/art-turtle-0.jpg" alt="Singing turtle on clouds render" loading="lazy" /></button>
+          <button class="art-tile" type="button" data-zoom="assets/art-turtle-2.jpg"><img src="assets/art-turtle-2.jpg" alt="Painter turtle studio render" loading="lazy" /></button>
+          <button class="art-tile" type="button" data-zoom="assets/art-pixel-0.jpg"><img src="assets/art-pixel-0.jpg" alt="Rooftop sunset singing pixel art render" loading="lazy" /></button>
+          <button class="art-tile" type="button" data-zoom="assets/art-cloud-0.jpg"><img src="assets/art-cloud-0.jpg" alt="Piano stairs through clouds render" loading="lazy" /></button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Seth · ping me in Slack if you want to chat playable ads or wired device setups.</span>
+      <span>Unlisted · pipedream.ventures</span>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <img id="lightboxImg" src="" alt="Full-size preview" />
+  </div>
+
+  <script>
+    (() => {
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const el = document.getElementById("code-" + btn.dataset.copy);
+          if (!el) return;
+          try {
+            await navigator.clipboard.writeText(el.textContent);
+            const prev = btn.textContent;
+            btn.textContent = "Copied";
+            setTimeout(() => { btn.textContent = prev; }, 1400);
+          } catch {}
+        });
+      });
+
+      const adVideos = [...document.querySelectorAll(".ad-card video")];
+      adVideos.forEach((v) => {
+        v.addEventListener("play", () => {
+          adVideos.forEach((o) => { if (o !== v && !o.paused) o.pause(); });
+        });
+      });
+
+      const SPLASHES = [
+        { cat: "Songs", prompt: "A birthday song for Grandma Rose. She owns every room", video: "assets/splash-0.mp4", poster: "assets/splash-0.jpg" },
+        { cat: "Videos", prompt: "Turn this into our music video", video: "assets/splash-1.mp4", poster: "assets/splash-1.jpg" },
+        { cat: "Covers", prompt: "My face, but flowers everywhere", video: "assets/splash-2.mp4", poster: "assets/splash-2.jpg" },
+        { cat: "Beats", prompt: "A dusty hip hop beat, 88 bpm", video: "assets/splash-3.mp4", poster: "assets/splash-3.jpg" },
+        { cat: "Vocals", prompt: "Put my voice on a house beat", video: "assets/splash-4.mp4", poster: "assets/splash-4.jpg" },
+        { cat: "Lyrics", prompt: "A breakup song set in a diner", video: "assets/splash-5.mp4", poster: "assets/splash-5.jpg" },
+      ];
+
+      const promptGrid = document.getElementById("promptGrid");
+      const stageVideo = document.getElementById("stageVideo");
+      const stageCat = document.getElementById("stageCat");
+      const stagePrompt = document.getElementById("stagePrompt");
+      const stageCta = document.getElementById("stageCta");
+
+      function selectSplash(idx) {
+        const s = SPLASHES[idx];
+        if (!s) return;
+        promptGrid.querySelectorAll(".prompt-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+        stageCat.textContent = s.cat;
+        stagePrompt.textContent = s.prompt;
+        stageCta.classList.remove("clicked");
+        stageCta.textContent = "Make this in Music House";
+        stageVideo.poster = s.poster;
+        stageVideo.src = s.video;
+        stageVideo.load();
+        stageVideo.play().catch(() => {});
+      }
+
+      promptGrid.innerHTML = SPLASHES.map((s, i) => `
+        <button class="prompt-btn ${i === 0 ? "active" : ""}" type="button" data-idx="${i}">
+          <span class="prompt-cat">${s.cat}</span>
+          <span class="prompt-text">${s.prompt}</span>
+        </button>
+      `).join("");
+
+      promptGrid.querySelectorAll(".prompt-btn").forEach((b) => {
+        b.addEventListener("click", () => selectSplash(Number(b.dataset.idx)));
+      });
+
+      stageCta.addEventListener("click", () => {
+        stageCta.classList.add("clicked");
+        stageCta.textContent = "Opens Music House on this slide";
+        setTimeout(() => {
+          stageCta.classList.remove("clicked");
+          stageCta.textContent = "Make this in Music House";
+        }, 1800);
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightboxImg");
+      document.querySelectorAll("[data-zoom]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          lbImg.src = btn.dataset.zoom;
+          lb.hidden = false;
+        });
+      });
+      lb.addEventListener("click", () => { lb.hidden = true; lbImg.src = ""; });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !lb.hidden) { lb.hidden = true; lbImg.src = ""; }
+      });
+    })();
+  </script>
+</body>
+</html>
