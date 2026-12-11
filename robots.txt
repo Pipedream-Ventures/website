@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /work/
+Disallow: /pages/
 Disallow: /scratch/
 Allow: /scratch/groovfold/
 Disallow: /plans/
