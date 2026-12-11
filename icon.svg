@@ -1,1 +1,20 @@
-<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><linearGradient id="a" x1="0%" x2="100%" y1="0%" y2="100%"><stop offset="0" stop-color="#e63939"/><stop offset=".1428" stop-color="#e63939"/><stop offset=".1428" stop-color="#f5a623"/><stop offset=".2856" stop-color="#f5a623"/><stop offset=".2856" stop-color="#f8e71c"/><stop offset=".4284" stop-color="#f8e71c"/><stop offset=".4284" stop-color="#7ed321"/><stop offset=".5712" stop-color="#7ed321"/><stop offset=".5712" stop-color="#4a90d9"/><stop offset=".714" stop-color="#4a90d9"/><stop offset=".714" stop-color="#9013fe"/><stop offset=".8568" stop-color="#9013fe"/><stop offset=".8568" stop-color="#bd10e0"/><stop offset="1" stop-color="#bd10e0"/></linearGradient><path d="m0 0h512v512h-512z" fill="#f5f0e6"/><rect fill="#2d2d2d" height="400" rx="4" width="320" x="96" y="56"/><rect fill="url(#a)" height="280" rx="2" width="280" x="116" y="76"/><g style="fill:#f5f0e6;text-anchor:middle;font-family:monospace;font-size:28;font-weight:bold;letter-spacing:1"><text x="256" y="410">PIPEDREAM</text><text x="256" y="440">VENTURES</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.15" fill="#d7dce4"/>
+    </pattern>
+    <path id="topArc" d="M 122,262 A 134,134 0 0,1 390,262"/>
+    <path id="botArc" d="M 124,274 A 134,134 0 0,0 388,274"/>
+  </defs>
+  <rect width="512" height="512" fill="#ffffff"/>
+  <rect width="512" height="512" fill="url(#dots)"/>
+  <circle cx="256" cy="256" r="204" fill="none" stroke="#0e1015" stroke-width="9.5" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="184" fill="none" stroke="#0e1015" stroke-width="7.5" stroke-linecap="round"/>
+  <text fill="#0e1015" font-family="'Shantell Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="48" font-weight="600" letter-spacing="1">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">pipedream</textPath>
+  </text>
+  <text fill="#0e1015" font-family="'Shantell Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="38" font-weight="500" letter-spacing="1.5">
+    <textPath href="#botArc" startOffset="50%" text-anchor="middle">ventures</textPath>
+  </text>
+  <circle cx="256" cy="256" r="30" fill="#2563eb"/>
+</svg>

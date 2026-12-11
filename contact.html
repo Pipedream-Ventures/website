@@ -3,41 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact | Pipedream Ventures LLC</title>
-  <meta name="description" content="Contact Pipedream Ventures LLC in Columbus, Ohio.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Contact | Pipedream Ventures</title>
+  <meta name="description" content="Get in touch with Pipedream Ventures LLC in Columbus, Ohio.">
   <link rel="canonical" href="https://pipedream.ventures/contact.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact | Pipedream Ventures">
+  <meta property="og:description" content="Get in touch with Pipedream Ventures LLC in Columbus, Ohio.">
+  <meta property="og:image" content="https://pipedream.ventures/assets/brand/pipedream-og-1200x630.png">
+  <meta property="og:url" content="https://pipedream.ventures/contact.html">
+
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { min-height: 100vh; padding: 4rem 2rem; background: #f5f0e6; color: #2d2d2d; font-family: "Space Mono", monospace; line-height: 1.7; }
-    main { width: min(100%, 44rem); margin: 0 auto; }
-    .back-link { display: inline-block; margin-bottom: 3rem; font-size: 0.875rem; }
-    h1 { margin-bottom: 1.5rem; font-size: 1.875rem; line-height: 1.2; text-wrap: balance; }
-    h2 { margin-top: 2.5rem; margin-bottom: 0.75rem; font-size: 1rem; }
-    p, address { margin-bottom: 1rem; color: #555; font-size: 0.875rem; text-wrap: pretty; }
-    address { font-style: normal; }
-    a { color: #2563a8; text-underline-offset: 0.25rem; }
-    a:focus-visible { outline: 3px solid #4a90d9; outline-offset: 4px; }
-    footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #d9d3c8; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Shantell+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-  <main>
-    <a class="back-link" href="/">&larr; Back to home</a>
-    <h1>Contact</h1>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <h2>Email and phone</h2>
-    <p><a href="mailto:seth@pipedream.ventures">seth@pipedream.ventures</a><br><a href="tel:+16146342357">+1 614 634 2357</a></p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="/">
+        <img class="brand-mark" src="/assets/brand/pipedream-mark-128.png" width="30" height="30" alt="">
+        <span class="brand-name">Pipedream Ventures</span>
+      </a>
+      <div class="topbar-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/products.html">Products</a>
+          <a href="/about.html">About</a>
+          <a href="/contact.html" aria-current="page">Contact</a>
+        </nav>
+        <a class="btn btn--sm btn--dark topbar-cta" href="mailto:seth@pipedream.ventures">Email us</a>
+      </div>
+    </div>
+  </header>
 
-    <h2>Business address</h2>
-    <address>Pipedream Ventures LLC<br>426 Arden Road<br>Columbus, Ohio 43214<br>United States</address>
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1 class="page-title">Get in touch</h1>
+        <p class="page-lead">Tell us what you are building, or reach us directly in Columbus, Ohio.</p>
+      </div>
+    </section>
 
-    <footer>
-      <p><a href="/about.html">About</a> &middot; <a href="/products.html">Products</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
-    </footer>
+    <section class="section section--tight">
+      <div class="container contact-split">
+        <form class="form-card" id="inquire" data-inquiry-form action="mailto:seth@pipedream.ventures" method="post" enctype="text/plain">
+          <div class="form-grid">
+            <div class="field">
+              <label for="contact-name">Name</label>
+              <input class="input" id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="contact-email">Email</label>
+              <input class="input" id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+            </div>
+            <div class="field field--full">
+              <label for="contact-company">Company or business <span class="field-optional">(optional)</span></label>
+              <input class="input" id="contact-company" name="company" type="text" autocomplete="organization" placeholder="Business name or website">
+            </div>
+            <div class="field field--full">
+              <label for="contact-message">What are you working on?</label>
+              <textarea class="textarea" id="contact-message" name="message" placeholder="Tell us a bit about what you want to build or fix." required></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">Send message</button>
+            <span class="form-hint">Replies come straight from Columbus.</span>
+          </div>
+          <div class="form-status" role="status" aria-live="polite" hidden></div>
+        </form>
+
+        <div class="info-card">
+          <div>
+            <h2>Direct contact</h2>
+            <p>Prefer email or a quick call? Reach Pipedream Ventures LLC directly.</p>
+            <div class="contact-direct">
+              <a href="mailto:seth@pipedream.ventures">seth@pipedream.ventures</a>
+              <a href="tel:+16146342357">+1 614 634 2357</a>
+            </div>
+            <address class="contact-address">Pipedream Ventures LLC<br>426 Arden Road<br>Columbus, Ohio 43214<br>United States</address>
+          </div>
+          <span class="product-domain">39.9612°N 83.0007°W</span>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-entity">Pipedream Ventures LLC</p>
+        <address class="footer-address">426 Arden Road<br>Columbus, Ohio 43214, United States</address>
+        <p class="footer-coords">39.9612°N 83.0007°W</p>
+      </div>
+      <div class="footer-contact">
+        <a href="mailto:seth@pipedream.ventures">seth@pipedream.ventures</a>
+        <a href="tel:+16146342357">+1 614 634 2357</a>
+      </div>
+      <ul class="footer-nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/products.html">Products</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a href="/terms.html">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/assets/contact.js" defer></script>
 </body>
 </html>
