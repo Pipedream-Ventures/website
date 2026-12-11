@@ -1,23 +1,19 @@
 # Pipedream Ventures
 
-Pipedream Ventures is an AI product studio based in Columbus, Ohio.
+Pipedream Ventures LLC is an independent studio based in Columbus, Ohio creating software, brands, and digital products. From the team behind Rapchat, Music House, AllTails, and more.
 
-## What we do
+## Products
 
-- AI product and workflow sprints
-- Web, iOS, Android, API, and agent development
-- Product strategy, monetization, lifecycle, acquisition, and analytics
-- Monthly product and growth operating partnerships
-
-## Selected products
-
-- CancelPMI: https://cancelpmi.app
+- Music House: https://musichouse.app
+- Rapchat: https://rapchat.com
+- AllTails: https://alltailsapp.com
 - Front Porch: https://frontporch.house
-- OpenShifts: https://openshifts.co
+- CancelPMI: https://cancelpmi.app
 
 ## Contact
 
 - Website: https://pipedream.ventures
+- Contact page: https://pipedream.ventures/contact.html
 - Email: seth@pipedream.ventures
-
-Pipedream Ventures LLC is led by Seth Miller, founder of Rapchat.
+- Phone: +1 614 634 2357
+- Location: Columbus, Ohio

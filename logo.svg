@@ -1,1 +1,15 @@
-<svg viewBox="0 0 280 334" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><linearGradient id="a" x1="0%" x2="100%" y1="0%" y2="100%"><stop offset="0" stop-color="#e63939"/><stop offset=".1428" stop-color="#e63939"/><stop offset=".1428" stop-color="#f5a623"/><stop offset=".2856" stop-color="#f5a623"/><stop offset=".2856" stop-color="#f8e71c"/><stop offset=".4284" stop-color="#f8e71c"/><stop offset=".4284" stop-color="#7ed321"/><stop offset=".5712" stop-color="#7ed321"/><stop offset=".5712" stop-color="#4a90d9"/><stop offset=".714" stop-color="#4a90d9"/><stop offset=".714" stop-color="#9013fe"/><stop offset=".8568" stop-color="#9013fe"/><stop offset=".8568" stop-color="#bd10e0"/><stop offset="1" stop-color="#bd10e0"/></linearGradient><rect fill="#2d2d2d" height="334" rx="2" width="280"/><rect fill="url(#a)" height="248" rx="1" width="248" x="16" y="16"/><text style="text-anchor:middle;font-family:monospace;font-size:15;font-weight:bold;fill:#f5f0e6;letter-spacing:1" x="140" y="299">PIPEDREAM VENTURES</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <path id="topArc" d="M 122,262 A 134,134 0 0,1 390,262"/>
+    <path id="botArc" d="M 124,274 A 134,134 0 0,0 388,274"/>
+  </defs>
+  <circle cx="256" cy="256" r="204" fill="none" stroke="#0e1015" stroke-width="9.5" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="184" fill="none" stroke="#0e1015" stroke-width="7.5" stroke-linecap="round"/>
+  <text fill="#0e1015" font-family="'Shantell Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="48" font-weight="600" letter-spacing="1">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">pipedream</textPath>
+  </text>
+  <text fill="#0e1015" font-family="'Shantell Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="38" font-weight="500" letter-spacing="1.5">
+    <textPath href="#botArc" startOffset="50%" text-anchor="middle">ventures</textPath>
+  </text>
+  <circle cx="256" cy="256" r="30" fill="#2563eb"/>
+</svg>

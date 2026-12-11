@@ -3,66 +3,186 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Products | Pipedream Ventures LLC</title>
-  <meta name="description" content="Apps operated by Pipedream Ventures LLC.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Products | Pipedream Ventures</title>
+  <meta name="description" content="Products from Pipedream Ventures LLC and the team behind Rapchat, Music House, and AllTails.">
   <link rel="canonical" href="https://pipedream.ventures/products.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Products | Pipedream Ventures">
+  <meta property="og:description" content="From the team behind Rapchat, Music House, AllTails, and more.">
+  <meta property="og:image" content="https://pipedream.ventures/assets/brand/pipedream-og-1200x630.png">
+  <meta property="og:url" content="https://pipedream.ventures/products.html">
+
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { min-height: 100vh; padding: 4rem 2rem; background: #f5f0e6; color: #2d2d2d; font-family: "Space Mono", monospace; line-height: 1.7; }
-    main { width: min(100%, 52rem); margin: 0 auto; }
-    .back-link { display: inline-block; margin-bottom: 3rem; font-size: 0.875rem; }
-    h1 { margin-bottom: 1rem; font-size: 1.875rem; line-height: 1.2; text-wrap: balance; }
-    .product { padding: 2rem 0; border-top: 1px solid #d9d3c8; }
-    h2 { margin-bottom: 0.75rem; font-size: 1.125rem; }
-    p { margin-bottom: 1rem; color: #555; font-size: 0.875rem; text-wrap: pretty; }
-    a { color: #2563a8; cursor: pointer; text-underline-offset: 0.25rem; }
-    a:hover { color: #2d2d2d; }
-    a:focus-visible { outline: 3px solid #4a90d9; outline-offset: 4px; }
-    footer { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #d9d3c8; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Shantell+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-  <main>
-    <a class="back-link" href="/">&larr; Back to home</a>
-    <h1>Product directory</h1>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <article class="product">
-      <h2>Music House</h2>
-      <p>Make songs, beats, and music videos.</p>
-      <p><a href="https://musichouse.app/">Visit musichouse.app</a></p>
-    </article>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="/">
+        <img class="brand-mark" src="/assets/brand/pipedream-mark-128.png" width="30" height="30" alt="">
+        <span class="brand-name">Pipedream Ventures</span>
+      </a>
+      <div class="topbar-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/products.html" aria-current="page">Products</a>
+          <a href="/about.html">About</a>
+          <a href="/contact.html">Contact</a>
+        </nav>
+        <a class="btn btn--sm btn--dark topbar-cta" href="/contact.html">Get in touch</a>
+      </div>
+    </div>
+  </header>
 
-    <article class="product">
-      <h2>Rapchat</h2>
-      <p>Record music. Find your people.</p>
-      <p><a href="https://rapchat.com/">Visit rapchat.com</a></p>
-    </article>
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1 class="page-title">Product directory</h1>
+        <p class="page-lead">From the team behind Rapchat, Music House, AllTails, and more.</p>
+      </div>
+    </section>
 
-    <article class="product">
-      <h2>Front Porch</h2>
-      <p>Get help from a local real estate agent.</p>
-      <p><a href="https://frontporch.house/">Visit frontporch.house</a> &middot; <a href="https://frontporch.house/privacy">Privacy</a> &middot; <a href="https://frontporch.house/terms">Terms</a></p>
-    </article>
+    <div class="container">
+      <section class="directory-group" aria-labelledby="group-featured">
+        <h2 class="directory-group-title" id="group-featured">Apps</h2>
+        <div class="directory-list">
+          <article class="dir-card">
+            <div>
+              <div class="dir-header">
+                <img class="product-icon" src="/assets/icons/music-house.png" width="44" height="44" alt="">
+                <div class="dir-meta">
+                  <div class="dir-title-row">
+                    <h3 class="product-name">Music House</h3>
+                    <span class="chip">iOS and web</span>
+                  </div>
+                  <span class="product-domain">musichouse.app</span>
+                </div>
+              </div>
+              <p class="product-desc dir-desc">Make songs, beats, album art, and music videos in one place.</p>
+            </div>
+            <div class="dir-links">
+              <a href="https://musichouse.app/">Visit musichouse.app</a>
+            </div>
+          </article>
 
-    <article class="product">
-      <h2>CancelPMI</h2>
-      <p>Get help removing PMI.</p>
-      <p><a href="https://cancelpmi.app/">Visit cancelpmi.app</a> &middot; <a href="https://cancelpmi.app/privacy">Privacy</a> &middot; <a href="https://cancelpmi.app/terms">Terms</a></p>
-    </article>
+          <article class="dir-card">
+            <div>
+              <div class="dir-header">
+                <img class="product-icon" src="/assets/icons/rapchat.png" width="44" height="44" alt="">
+                <div class="dir-meta">
+                  <div class="dir-title-row">
+                    <h3 class="product-name">Rapchat</h3>
+                    <span class="chip">iOS, Android, web</span>
+                  </div>
+                  <span class="product-domain">rapchat.com</span>
+                </div>
+              </div>
+              <p class="product-desc dir-desc">Record music on your phone and share tracks with other artists.</p>
+            </div>
+            <div class="dir-links">
+              <a href="https://rapchat.com/">Visit rapchat.com</a>
+            </div>
+          </article>
 
-    <article class="product">
-      <h2>AllTails</h2>
-      <p>Track walks with your dogs. Share the replay.</p>
-      <p><a href="/apps/alltails/">Visit AllTails</a> &middot; <a href="/apps/alltails/support.html">Support</a> &middot; <a href="/apps/alltails/privacy.html">Privacy</a></p>
-    </article>
+          <article class="dir-card">
+            <div>
+              <div class="dir-header">
+                <img class="product-icon" src="/assets/icons/alltails.png" width="44" height="44" alt="">
+                <div class="dir-meta">
+                  <div class="dir-title-row">
+                    <h3 class="product-name">AllTails</h3>
+                    <span class="chip">iOS and watchOS</span>
+                  </div>
+                  <span class="product-domain">alltailsapp.com</span>
+                </div>
+              </div>
+              <p class="product-desc dir-desc">Track walks with your dogs, save routes, and share the replay.</p>
+            </div>
+            <div class="dir-links">
+              <a href="/apps/alltails/">Visit AllTails</a>
+              <a class="secondary-link" href="/apps/alltails/support.html">Support</a>
+              <a class="secondary-link" href="/apps/alltails/privacy.html">Privacy</a>
+            </div>
+          </article>
+        </div>
+      </section>
 
-    <footer>
-      <p><a href="/about.html">About</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
-    </footer>
+      <section class="directory-group" aria-labelledby="group-web">
+        <h2 class="directory-group-title" id="group-web">Web tools</h2>
+        <div class="directory-list">
+          <article class="dir-card">
+            <div>
+              <div class="dir-header">
+                <img class="product-icon" src="/assets/icons/front-porch.svg" width="44" height="44" alt="">
+                <div class="dir-meta">
+                  <div class="dir-title-row">
+                    <h3 class="product-name">Front Porch</h3>
+                    <span class="chip">Web</span>
+                  </div>
+                  <span class="product-domain">frontporch.house</span>
+                </div>
+              </div>
+              <p class="product-desc dir-desc">Get help from a local real estate agent.</p>
+            </div>
+            <div class="dir-links">
+              <a href="https://frontporch.house/">Visit frontporch.house</a>
+              <a class="secondary-link" href="https://frontporch.house/privacy">Privacy</a>
+              <a class="secondary-link" href="https://frontporch.house/terms">Terms</a>
+            </div>
+          </article>
+
+          <article class="dir-card">
+            <div>
+              <div class="dir-header">
+                <img class="product-icon" src="/assets/icons/cancelpmi.svg" width="44" height="44" alt="">
+                <div class="dir-meta">
+                  <div class="dir-title-row">
+                    <h3 class="product-name">CancelPMI</h3>
+                    <span class="chip">Web</span>
+                  </div>
+                  <span class="product-domain">cancelpmi.app</span>
+                </div>
+              </div>
+              <p class="product-desc dir-desc">Get help removing private mortgage insurance.</p>
+            </div>
+            <div class="dir-links">
+              <a href="https://cancelpmi.app/">Visit cancelpmi.app</a>
+              <a class="secondary-link" href="https://cancelpmi.app/privacy">Privacy</a>
+              <a class="secondary-link" href="https://cancelpmi.app/terms">Terms</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-entity">Pipedream Ventures LLC</p>
+        <address class="footer-address">426 Arden Road<br>Columbus, Ohio 43214, United States</address>
+        <p class="footer-coords">39.9612°N 83.0007°W</p>
+      </div>
+      <div class="footer-contact">
+        <a href="mailto:seth@pipedream.ventures">seth@pipedream.ventures</a>
+        <a href="tel:+16146342357">+1 614 634 2357</a>
+      </div>
+      <ul class="footer-nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a href="/terms.html">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>
