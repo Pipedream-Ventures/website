@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Driving a plugged-in iPhone with Argent + Music House renders</title>
+  <title>Driving a plugged-in iPhone with Argent + Music House ads</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Shantell+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -194,7 +194,7 @@
       background: var(--sticky-bg);
       border: 1px solid var(--sticky-border);
       border-radius: var(--r-card);
-      padding: 18px 18px;
+      padding: 18px;
       font-family: var(--hand);
       font-size: 14px;
       line-height: 1.5;
@@ -203,12 +203,7 @@
       flex-direction: column;
       justify-content: center;
     }
-    .sticky-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: #7c6718;
-      margin-bottom: 6px;
-    }
+    .sticky-label { font-family: var(--mono); font-size: 11px; color: #7c6718; margin-bottom: 6px; }
     .sticky p { margin: 0 0 8px; }
     .sticky p:last-child { margin-bottom: 0; }
 
@@ -311,6 +306,10 @@
       min-width: 0;
       max-width: 100%;
     }
+    .code-wrap.dark {
+      border-color: rgba(255, 255, 255, 0.12);
+      background: #0a0c10;
+    }
     .code-head {
       display: flex;
       align-items: center;
@@ -361,7 +360,7 @@
       font-size: clamp(22px, 3vw, 28px);
       margin: 8px 0 6px;
     }
-    .mh-head p { color: #a1a9ba; max-width: 600px; font-size: 14.5px; margin: 0; }
+    .mh-head p { color: #a1a9ba; max-width: 640px; font-size: 14.5px; margin: 0; }
     .mh-badge {
       display: inline-flex;
       align-items: center;
@@ -400,114 +399,40 @@
     .ad-meta strong { font-size: 13.5px; font-weight: 600; color: #ffffff; }
     .ad-meta span { font-size: 12px; color: #959eb0; }
 
-    .playable-box {
+    /* HTML to Ad Export section */
+    .export-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) 280px;
-      gap: 20px;
-      align-items: center;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .export-card {
       background: #141821;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: var(--r-card);
       padding: 18px;
-    }
-    .playable-copy p { color: #a1a9ba; font-size: 14px; margin: 0 0 12px; }
-    .prompt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .prompt-btn {
-      text-align: left;
-      padding: 10px 11px;
-      border-radius: var(--r-control);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(255, 255, 255, 0.03);
-      color: #eef1f6;
-      font-family: var(--sans);
-      cursor: pointer;
-    }
-    .prompt-btn:hover { border-color: rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.06); }
-    .prompt-btn.active { border-color: #60a5fa; background: rgba(37, 99, 235, 0.22); }
-    .prompt-cat { display: block; font-family: var(--mono); font-size: 10.5px; color: #93c5fd; margin-bottom: 2px; }
-    .prompt-text { display: block; font-size: 12.5px; line-height: 1.35; font-weight: 500; }
-
-    .phone-stage {
-      width: 266px;
-      margin: 0 auto;
-      aspect-ratio: 9 / 16;
-      border-radius: 26px;
-      border: 5px solid #242936;
-      background: #090b10;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
-    }
-    .phone-stage video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .phone-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(8, 10, 14, 0.55) 0%, rgba(8, 10, 14, 0.05) 36%, rgba(8, 10, 14, 0.86) 100%);
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 14px 13px;
-      pointer-events: none;
+      gap: 10px;
     }
-    .phone-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.92);
+    .export-card h4 { margin: 0; font-size: 15px; font-weight: 600; color: #ffffff; }
+    .export-card p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #a1a9ba; }
+    .export-card code {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
     }
-    .phone-pill {
-      padding: 2px 7px;
-      border-radius: var(--r-chip);
-      background: rgba(14, 16, 21, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      font-family: var(--mono);
-      font-size: 10px;
+    .export-list {
+      margin: 0;
+      padding-left: 17px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #c2cad8;
     }
-    .phone-bottom { display: flex; flex-direction: column; gap: 8px; pointer-events: auto; }
-    .phone-prompt-card {
-      background: rgba(14, 16, 21, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 10px;
-      padding: 9px 10px;
-      font-size: 12.5px;
-      line-height: 1.35;
-      color: #ffffff;
-      font-weight: 500;
-    }
-    .phone-cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 35px;
-      border-radius: var(--r-control);
-      background: #ffffff;
-      color: #0e1015;
-      font-size: 12.5px;
-      font-weight: 600;
-      border: 0;
-      cursor: pointer;
-      width: 100%;
-    }
-    .phone-cta.clicked { background: #22c55e; color: #052e16; }
-
-    .art-wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    .art-tile {
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      overflow: hidden;
-      background: #161922;
-      padding: 0;
-      cursor: zoom-in;
-      display: block;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-    }
-    .art-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 200ms ease; }
-    .art-tile:hover img { transform: scale(1.03); }
+    .export-list li { margin-bottom: 5px; }
+    .export-list li:last-child { margin-bottom: 0; }
+    .export-list b { color: #ffffff; font-weight: 600; }
 
     .lightbox {
       position: fixed;
@@ -541,8 +466,8 @@
     }
 
     @media (max-width: 860px) {
-      .hero-grid, .setup-grid, .playable-box { grid-template-columns: minmax(0, 1fr); }
-      .phone-strip, .ad-grid, .art-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-grid, .setup-grid, .export-grid { grid-template-columns: minmax(0, 1fr); }
+      .phone-strip, .ad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 520px) {
       .topbar-inner { padding: 8px 14px; }
@@ -550,15 +475,13 @@
       main { padding: 18px 14px 56px; gap: 16px; }
       .card { padding: 18px 16px; }
       .mh-shell { padding: 20px 16px 22px; }
-      .prompt-grid { grid-template-columns: 1fr; }
-      .phone-stage { width: 100%; max-width: 270px; }
     }
   </style>
   <meta name="description" content="No jailbreak: drive any iOS app on a wired iPhone with Software Mansion">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <link rel="canonical" href="https://pipedream.ventures/pages/argent-wired-iphone-478ffdea/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Driving a plugged-in iPhone with Argent + Music House renders">
+  <meta property="og:title" content="Driving a plugged-in iPhone with Argent + Music House ads">
   <meta property="og:description" content="No jailbreak: drive any iOS app on a wired iPhone with Software Mansion">
   <meta property="og:url" content="https://pipedream.ventures/pages/argent-wired-iphone-478ffdea/">
   <meta property="og:image" content="https://pipedream.ventures/pages/argent-wired-iphone-478ffdea/og.png">
@@ -566,7 +489,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Driving a plugged-in iPhone with Argent + Music House renders">
+  <meta name="twitter:title" content="Driving a plugged-in iPhone with Argent + Music House ads">
   <meta name="twitter:description" content="No jailbreak: drive any iOS app on a wired iPhone with Software Mansion">
   <meta name="twitter:image" content="https://pipedream.ventures/pages/argent-wired-iphone-478ffdea/og.png">
   <style data-stu-unlisted>[data-stu-only]{display:none!important;}</style>
@@ -576,12 +499,13 @@
     <div class="topbar-inner">
       <div class="brand-left">
         <a class="stu-back" data-stu-only href="/">← the stu</a>
-        <span class="crumb"><b>Seth → Thomas</b> / Wired iPhone + Argent + Music House renders</span>
+        <span class="crumb"><b>Seth → Thomas</b> / Wired iPhone + Argent + Music House ads</span>
       </div>
       <nav class="nav-jumps" aria-label="Jump to section">
         <a class="nav-chip" href="#captures">Real captures</a>
         <a class="nav-chip" href="#setup">Setup</a>
-        <a class="nav-chip accent" href="#musichouse">Music House renders</a>
+        <a class="nav-chip accent" href="#musichouse">Music House ads</a>
+        <a class="nav-chip" href="#html-export">HTML → Ads</a>
       </nav>
     </div>
   </header>
@@ -602,7 +526,7 @@
       <aside class="sticky">
         <span class="sticky-label">note from seth</span>
         <p>Replaced Mobbin and ScreensDesign for us. When I wanted to see how Suno or ElevenLabs handle autocorrect, the agent just opened the real app on my desk iPhone and typed into it.</p>
-        <p>Threw our fresh Music House ads and renders below since you brought up playable ads.</p>
+        <p>Put the new Music House photo-to-life ads and how we build/export them from HTML right below.</p>
       </aside>
     </section>
 
@@ -671,108 +595,154 @@ argent e2e run flow.yaml --device &lt;UDID&gt;</code></pre>
       </div>
     </section>
 
-    <!-- Music House Renders & Playable Ads Showcase -->
+    <!-- Music House Photo-to-Life Ads (new clean batch: no copy, bigger phone, musichouse.app in Dynamic Island) -->
     <section id="musichouse" class="mh-shell">
       <div class="mh-head">
-        <span class="mh-badge">Music House · fresh creative batch</span>
-        <h2>The Music House ads &amp; renders we just made</h2>
-        <p>9:16 phone video ads with sound, a tappable HTML playable switcher built straight from our splash renders, and the latest visual worlds.</p>
+        <span class="mh-badge">Music House · photo-to-life batch (Dec 11)</span>
+        <h2>The latest Music House ads</h2>
+        <p>Zero overlay copy, full-height centered phone, dark-glass <code>musichouse.app</code> pill right in the Dynamic Island. One tap on a real photo or selfie brings the track to life.</p>
       </div>
 
-      <!-- 4 Video Ads -->
+      <!-- Creators (4) -->
       <div>
         <div class="mh-subhead">
-          <h3>9:16 phone ads</h3>
+          <h3>Creators</h3>
           <span>Tap any clip for sound</span>
         </div>
         <div class="ad-grid">
           <article class="ad-card">
             <div class="ad-video-wrap">
-              <video src="assets/ad-gospel-trio.mp4" poster="assets/ad-gospel-trio.jpg" controls playsinline preload="metadata"></video>
+              <video src="assets/p2v-rapper.mp4" poster="assets/p2v-rapper.jpg" controls playsinline preload="metadata"></video>
             </div>
             <div class="ad-meta">
-              <strong>The trio</strong>
-              <span>Songs · First Paycheck Hallelujah</span>
+              <strong>Bedroom rapper</strong>
+              <span>Dreams Outbound · Mics and chains</span>
             </div>
           </article>
           <article class="ad-card">
             <div class="ad-video-wrap">
-              <video src="assets/ad-pink-wall.mp4" poster="assets/ad-pink-wall.jpg" controls playsinline preload="metadata"></video>
+              <video src="assets/p2v-roadtrip.mp4" poster="assets/p2v-roadtrip.jpg" controls playsinline preload="metadata"></video>
             </div>
             <div class="ad-meta">
-              <strong>Pink wall</strong>
-              <span>Videos · Sand and Radio</span>
+              <strong>Car singer</strong>
+              <span>Yellow Mile Markers · Sunflowers</span>
             </div>
           </article>
           <article class="ad-card">
             <div class="ad-video-wrap">
-              <video src="assets/ad-turtle-lift.mp4" poster="assets/ad-turtle-lift.jpg" controls playsinline preload="metadata"></video>
+              <video src="assets/p2v-dadband.mp4" poster="assets/p2v-dadband.jpg" controls playsinline preload="metadata"></video>
             </div>
             <div class="ad-meta">
-              <strong>Turtle lift</strong>
-              <span>Beats · Knuckleslap</span>
+              <strong>Garage band, 1989</strong>
+              <span>Ravenna · Picks and drums</span>
             </div>
           </article>
           <article class="ad-card">
             <div class="ad-video-wrap">
-              <video src="assets/ad-billboard-crew.mp4" poster="assets/ad-billboard-crew.jpg" controls playsinline preload="metadata"></video>
+              <video src="assets/p2v-covers.mp4" poster="assets/p2v-covers.jpg" controls playsinline preload="metadata"></video>
             </div>
             <div class="ad-meta">
-              <strong>Billboard crew</strong>
-              <span>Covers · Borrowed Door</span>
+              <strong>One selfie, five covers</strong>
+              <span>Exit 17 · Vinyl and roses</span>
             </div>
           </article>
         </div>
       </div>
 
-      <!-- Interactive Playable Splash Prototype -->
+      <!-- Pets & Holiday (4) -->
       <div>
         <div class="mh-subhead">
-          <h3>Interactive HTML playable concept</h3>
-          <span>Tap a prompt to swap the animated phone live</span>
+          <h3>Pets &amp; holiday</h3>
+          <span>Same HTML phone rig, swapped photo + world</span>
         </div>
-        <div class="playable-box">
-          <div class="playable-copy">
-            <p>Once the renders exist, turning them into a tappable HTML playable takes minutes. Tap any prompt below.</p>
-            <div class="prompt-grid" id="promptGrid"></div>
-          </div>
-          <div class="phone-stage">
-            <video id="stageVideo" src="assets/splash-0.mp4" poster="assets/splash-0.jpg" autoplay muted loop playsinline></video>
-            <div class="phone-overlay">
-              <div class="phone-top">
-                <span>Music House</span>
-                <span class="phone-pill" id="stageCat">Songs</span>
-              </div>
-              <div class="phone-bottom">
-                <div class="phone-prompt-card" id="stagePrompt">A birthday song for Grandma Rose. She owns every room</div>
-                <button class="phone-cta" id="stageCta" type="button">Make this in Music House</button>
-              </div>
+        <div class="ad-grid">
+          <article class="ad-card">
+            <div class="ad-video-wrap">
+              <video src="assets/p2v-catsings.mp4" poster="assets/p2v-catsings.jpg" controls playsinline preload="metadata"></video>
             </div>
-          </div>
+            <div class="ad-meta">
+              <strong>Cat, We Wish You</strong>
+              <span>Silver and ice</span>
+            </div>
+          </article>
+          <article class="ad-card">
+            <div class="ad-video-wrap">
+              <video src="assets/p2v-arlosings.mp4" poster="assets/p2v-arlosings.jpg" controls playsinline preload="metadata"></video>
+            </div>
+            <div class="ad-meta">
+              <strong>Arlo, Jingle Bells</strong>
+              <span>Candy canes</span>
+            </div>
+          </article>
+          <article class="ad-card">
+            <div class="ad-video-wrap">
+              <video src="assets/p2v-frenchiesings.mp4" poster="assets/p2v-frenchiesings.jpg" controls playsinline preload="metadata"></video>
+            </div>
+            <div class="ad-meta">
+              <strong>Frenchie, Joy to the World</strong>
+              <span>Pink ornaments</span>
+            </div>
+          </article>
+          <article class="ad-card">
+            <div class="ad-video-wrap">
+              <video src="assets/p2v-dinner.mp4" poster="assets/p2v-dinner.jpg" controls playsinline preload="metadata"></video>
+            </div>
+            <div class="ad-meta">
+              <strong>Grandma Rose</strong>
+              <span>Paper feast</span>
+            </div>
+          </article>
         </div>
       </div>
 
-      <!-- Splash Art Worlds -->
-      <div>
+      <!-- Real HTML Prototype & Ad Export Pipeline -->
+      <div id="html-export">
         <div class="mh-subhead">
-          <h3>Splash worlds &amp; cover renders</h3>
-          <span>Click any frame to zoom</span>
+          <h3>How these are built in HTML &amp; exported for ad networks</h3>
+          <span>Same HTML chrome works for both 1080×1920 MP4s and interactive playable ads</span>
         </div>
-        <div class="art-wall">
-          <button class="art-tile" type="button" data-zoom="assets/art-barragan-0.jpg"><img src="assets/art-barragan-0.jpg" alt="Barragan pink steps music video render" loading="lazy" /></button>
-          <button class="art-tile" type="button" data-zoom="assets/art-barragan-2.jpg"><img src="assets/art-barragan-2.jpg" alt="Barragan vinyl still life render" loading="lazy" /></button>
-          <button class="art-tile" type="button" data-zoom="assets/art-dogs-0.jpg"><img src="assets/art-dogs-0.jpg" alt="Dogs jazz trio cover art render" loading="lazy" /></button>
-          <button class="art-tile" type="button" data-zoom="assets/art-dogs-2.jpg"><img src="assets/art-dogs-2.jpg" alt="Renaissance hound portrait render" loading="lazy" /></button>
-          <button class="art-tile" type="button" data-zoom="assets/art-turtle-0.jpg"><img src="assets/art-turtle-0.jpg" alt="Singing turtle on clouds render" loading="lazy" /></button>
-          <button class="art-tile" type="button" data-zoom="assets/art-turtle-2.jpg"><img src="assets/art-turtle-2.jpg" alt="Painter turtle studio render" loading="lazy" /></button>
-          <button class="art-tile" type="button" data-zoom="assets/art-pixel-0.jpg"><img src="assets/art-pixel-0.jpg" alt="Rooftop sunset singing pixel art render" loading="lazy" /></button>
-          <button class="art-tile" type="button" data-zoom="assets/art-cloud-0.jpg"><img src="assets/art-cloud-0.jpg" alt="Piano stairs through clouds render" loading="lazy" /></button>
+        <div class="export-grid">
+          <div class="export-card">
+            <h4>1. Build the phone &amp; UI chrome in plain HTML/CSS</h4>
+            <p>Every UI element in the ads above (the bezel, the frosted dark-glass <code>musichouse.app</code> Dynamic Island, the Create button press, the player icons) is plain HTML/CSS rendered at <code>1080×1920</code> with transparent background via headless Chrome:</p>
+            <div class="code-wrap dark">
+              <div class="code-head">
+                <span>Headless Chrome transparent UI pass (from type.py / p2v.py)</span>
+                <button class="copy-btn" type="button" data-copy="chrome">Copy</button>
+              </div>
+              <pre><code id="code-chrome">"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless=new --hide-scrollbars \
+  --force-device-scale-factor=1 \
+  --window-size=1080,1920 \
+  --default-background-color=00000000 \
+  --screenshot=overlay.png file://phone-ui.html</code></pre>
+            </div>
+          </div>
+
+          <div class="export-card">
+            <h4>2. Export to MP4 or single-file Playable HTML</h4>
+            <ul class="export-list">
+              <li><b>For Meta / TikTok / Reels MP4s:</b> Composite those cached HTML PNG layers over the video clips in Python + OpenCV (<code>p2v.py</code>) or animate the whole HTML timeline in <a href="https://hyperframes.dev/" target="_blank" rel="noopener">HyperFrames</a> (<code>npx hyperframes render</code>), then pipe into <code>ffmpeg -c:v libx264 -pix_fmt yuv420p</code>.</li>
+              <li><b>For Playable Ads (AppLovin, Unity, ironSource, Meta):</b> Keep the exact same HTML prototype interactive in the browser, inline compressed images/audio as base64 into one single <code>index.html</code> (under 5 MB, zero external URLs), and wire the CTA tap to the network SDK hook:</li>
+            </ul>
+            <div class="code-wrap dark">
+              <div class="code-head">
+                <span>Standard playable CTA handoff</span>
+                <button class="copy-btn" type="button" data-copy="mraid">Copy</button>
+              </div>
+              <pre><code id="code-mraid">function openStore(url) {
+  if (window.FbPlayableAd) return FbPlayableAd.onCTAClick();
+  if (window.mraid && mraid.open) return mraid.open(url);
+  window.open(url, "_blank");
+}</code></pre>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <footer>
-      <span>Seth · ping me in Slack if you want to chat playable ads or wired device setups.</span>
+      <span>Seth · ping me in Slack if you want the Python/HTML compositor script or want to chat playable ads.</span>
       <span>Unlisted · pipedream.ventures</span>
     </footer>
   </main>
@@ -801,55 +771,6 @@ argent e2e run flow.yaml --device &lt;UDID&gt;</code></pre>
         v.addEventListener("play", () => {
           adVideos.forEach((o) => { if (o !== v && !o.paused) o.pause(); });
         });
-      });
-
-      const SPLASHES = [
-        { cat: "Songs", prompt: "A birthday song for Grandma Rose. She owns every room", video: "assets/splash-0.mp4", poster: "assets/splash-0.jpg" },
-        { cat: "Videos", prompt: "Turn this into our music video", video: "assets/splash-1.mp4", poster: "assets/splash-1.jpg" },
-        { cat: "Covers", prompt: "My face, but flowers everywhere", video: "assets/splash-2.mp4", poster: "assets/splash-2.jpg" },
-        { cat: "Beats", prompt: "A dusty hip hop beat, 88 bpm", video: "assets/splash-3.mp4", poster: "assets/splash-3.jpg" },
-        { cat: "Vocals", prompt: "Put my voice on a house beat", video: "assets/splash-4.mp4", poster: "assets/splash-4.jpg" },
-        { cat: "Lyrics", prompt: "A breakup song set in a diner", video: "assets/splash-5.mp4", poster: "assets/splash-5.jpg" },
-      ];
-
-      const promptGrid = document.getElementById("promptGrid");
-      const stageVideo = document.getElementById("stageVideo");
-      const stageCat = document.getElementById("stageCat");
-      const stagePrompt = document.getElementById("stagePrompt");
-      const stageCta = document.getElementById("stageCta");
-
-      function selectSplash(idx) {
-        const s = SPLASHES[idx];
-        if (!s) return;
-        promptGrid.querySelectorAll(".prompt-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
-        stageCat.textContent = s.cat;
-        stagePrompt.textContent = s.prompt;
-        stageCta.classList.remove("clicked");
-        stageCta.textContent = "Make this in Music House";
-        stageVideo.poster = s.poster;
-        stageVideo.src = s.video;
-        stageVideo.load();
-        stageVideo.play().catch(() => {});
-      }
-
-      promptGrid.innerHTML = SPLASHES.map((s, i) => `
-        <button class="prompt-btn ${i === 0 ? "active" : ""}" type="button" data-idx="${i}">
-          <span class="prompt-cat">${s.cat}</span>
-          <span class="prompt-text">${s.prompt}</span>
-        </button>
-      `).join("");
-
-      promptGrid.querySelectorAll(".prompt-btn").forEach((b) => {
-        b.addEventListener("click", () => selectSplash(Number(b.dataset.idx)));
-      });
-
-      stageCta.addEventListener("click", () => {
-        stageCta.classList.add("clicked");
-        stageCta.textContent = "Opens Music House on this slide";
-        setTimeout(() => {
-          stageCta.classList.remove("clicked");
-          stageCta.textContent = "Make this in Music House";
-        }, 1800);
       });
 
       const lb = document.getElementById("lightbox");
