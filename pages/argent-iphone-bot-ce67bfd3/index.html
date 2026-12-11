@@ -153,6 +153,7 @@
       border: 1px solid var(--border);
       border-radius: var(--r-card);
       padding: 24px 26px;
+      min-width: 0;
     }
     .card-tight { padding: 18px 20px; }
 
@@ -327,6 +328,8 @@
       overflow: hidden;
       background: #12141a;
       color: #eef1f6;
+      min-width: 0;
+      max-width: 100%;
     }
     .code-head {
       display: flex;
@@ -369,13 +372,16 @@
     }
 
     .mode-tabs {
-      display: inline-flex;
+      display: flex;
+      flex-wrap: wrap;
       gap: 4px;
       padding: 3px;
       background: var(--surface);
       border: 1px solid var(--hairline);
       border-radius: var(--r-control);
       margin-bottom: 14px;
+      width: fit-content;
+      max-width: 100%;
     }
     .mode-tab {
       border: 0;
@@ -387,6 +393,7 @@
       padding: 6px 12px;
       border-radius: var(--r-chip);
       cursor: pointer;
+      text-align: left;
     }
     .mode-tab.active {
       background: var(--bg);
@@ -709,7 +716,7 @@
     }
 
     @media (max-width: 860px) {
-      .hero-grid, .two-col, .limits-grid, .playable-box { grid-template-columns: 1fr; }
+      .hero-grid, .two-col, .limits-grid, .playable-box { grid-template-columns: minmax(0, 1fr); }
       .arch-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .art-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
