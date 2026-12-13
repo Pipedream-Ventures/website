@@ -192,16 +192,13 @@
     <div class="stage">
       <video
         id="film"
+        src="https://media.seth.space/treetops/treetops-2026-episode-1-v17-hq.mp4"
         controls
         playsinline
-        webkit-playsinline
         x-webkit-airplay="allow"
-        airplay="allow"
         preload="metadata"
         poster="https://pipedream.ventures/pages/treetops-2026-ep1-7a9c4e2b/poster.jpg"
-      >
-        <source src="https://media.seth.space/treetops/treetops-2026-episode-1-v17-hq.mp4" type="video/mp4" />
-      </video>
+      ></video>
     </div>
 
     <div class="bar">
@@ -225,15 +222,10 @@
     const copyBtn = document.getElementById("copy-link");
     const airplayBtn = document.getElementById("btn-airplay");
 
-    if (window.WebKitPlaybackTargetAvailabilityEvent && film) {
-      film.addEventListener("webkitplaybacktargetavailabilitychanged", (ev) => {
-        if (ev.availability === "available") airplayBtn.classList.add("is-ready");
-      });
-      airplayBtn.addEventListener("click", () => {
-        if (typeof film.webkitShowPlaybackTargetPicker === "function") {
-          film.webkitShowPlaybackTargetPicker();
-        }
-      });
+    // Show AirPlay whenever Safari supports it; don't wait on the availability event.
+    if (film && typeof film.webkitShowPlaybackTargetPicker === "function") {
+      airplayBtn.classList.add("is-ready");
+      airplayBtn.addEventListener("click", () => film.webkitShowPlaybackTargetPicker());
     }
 
     copyBtn.addEventListener("click", async () => {
