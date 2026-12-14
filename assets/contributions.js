@@ -8,7 +8,7 @@ const format = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric"
 counts.forEach((count, i) => {
   const cell = document.createElement("span");
   cell.className = "level" + levels[i];
-  cell.dataset.day = format.format(Date.UTC(2026, 0, i + 1)) + " · " + count + (count === 1 ? " contribution" : " contributions");
+  cell.dataset.day = format.format(Date.UTC(2026, 0, i + 1)) + " • " + count + (count === 1 ? " contribution" : " contributions");
   grid.append(cell);
 });
 grid.addEventListener("pointerover", event => {
