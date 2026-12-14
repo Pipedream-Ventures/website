@@ -1,19 +1,18 @@
 # Pipedream Ventures
 
-Seth Miller, founder and CEO of Rapchat, builds apps and helps teams use AI in their day-to-day work through Pipedream Ventures in Columbus, Ohio.
+Seth Miller, founder and CEO of Rapchat. Consulting in apps, product, growth, data, engineering and AI.
 
-## Products
+## Projects
 
-- Music House: https://musichouse.app
-- Rapchat: https://rapchat.com
-- AllTails: https://alltailsapp.com
-- Front Porch: https://frontporch.house
-- CancelPMI: https://cancelpmi.app
+- Rapchat: https://rapchat.com/
+- Music House: https://musichouse.app/
+- AllTails: https://alltailsapp.com/
+- Sonic: https://github.com/sethmills21/SONIC
+- Ratio Labs: https://ratiolabs.app/
 
 ## Contact
 
 - Website: https://pipedream.ventures
-- Contact page: https://pipedream.ventures/contact.html
+- GitHub: https://github.com/sethmills21
 - Email: seth@pipedream.ventures
-- Phone: +1 614 634 2357
 - Location: Columbus, Ohio

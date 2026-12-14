@@ -62,7 +62,7 @@
         var boost = 0;
 
         // Subtle cursor cobalt proximity glow
-        if (pointer.active) {
+        if (!reduced && pointer.active) {
           var dx = x - pointer.x;
           var dy = y - pointer.y;
           var d = Math.hypot(dx, dy);
@@ -124,7 +124,7 @@
       ctx.restore();
     }
 
-    if (!reduced) {
+    if (!reduced || strokes.length) {
       window.requestAnimationFrame(drawFrame);
     }
   }
@@ -149,29 +149,28 @@
 
   stage.addEventListener("pointerleave", function () {
     pointer.active = false;
-    if (activeStroke) {
-      activeStroke.drawing = false;
-      activeStroke.ended = performance.now();
-      activeStroke = null;
-    }
+    finishStroke();
   });
 
   stage.addEventListener("pointerdown", function (e) {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || !e.isPrimary || e.target.closest("dialog")) return;
     if (e.target.closest("a, button, input, textarea, .hero-seal-btn, h1, p, .hero-meta")) return;
     e.preventDefault();
     var pos = localPos(e);
     activeStroke = { points: [pos], drawing: true, ended: 0 };
     strokes.push(activeStroke);
+    if (reduced && strokes.length === 1) window.requestAnimationFrame(drawFrame);
   });
 
-  window.addEventListener("pointerup", function () {
+  function finishStroke() {
     if (activeStroke) {
       activeStroke.drawing = false;
       activeStroke.ended = performance.now();
       activeStroke = null;
     }
-  });
+  }
+  window.addEventListener("pointerup", finishStroke);
+  window.addEventListener("pointercancel", finishStroke);
 
   // Tactile turntable spin + cobalt ripple on clicking the vinyl seal
   var sealBtn = stage.querySelector(".hero-seal-btn");
@@ -180,12 +179,15 @@
     sealBtn.addEventListener("click", function () {
       spinCount += 1;
       sealBtn.style.setProperty("--seal-rot", (spinCount * 360) + "deg");
-      spawnPulse(performance.now());
+      if (!reduced) spawnPulse(performance.now());
     });
   }
 
   resize();
-  window.addEventListener("resize", resize);
+  window.addEventListener("resize", function () {
+    resize();
+    if (reduced && !strokes.length) drawFrame(performance.now());
+  });
 
   if (reduced) {
     drawFrame(performance.now());
