@@ -153,8 +153,8 @@
   });
 
   stage.addEventListener("pointerdown", function (e) {
-    if (e.button !== 0 || !e.isPrimary || e.target.closest("dialog")) return;
-    if (e.target.closest("a, button, input, textarea, .hero-seal-btn, h1, p, .hero-meta")) return;
+    if (e.button !== 0 || !e.isPrimary) return;
+    if (e.target.closest("a, button, input, textarea, h1, p")) return;
     e.preventDefault();
     var pos = localPos(e);
     activeStroke = { points: [pos], drawing: true, ended: 0 };
