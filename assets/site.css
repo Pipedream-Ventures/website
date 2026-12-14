@@ -288,12 +288,6 @@ h2 path { stroke-dasharray: 360; animation: sketch 1.3s var(--ease) both; }
   height: auto;
 }
 
-.wb-doodle--frame {
-  bottom: 40px;
-  left: max(24px, calc(50% - 620px));
-  width: 120px;
-  height: auto;
-}
 
 .wb-draw {
   stroke-dasharray: 420;
@@ -305,9 +299,6 @@ h2 path { stroke-dasharray: 360; animation: sketch 1.3s var(--ease) both; }
   animation-delay: -5s;
 }
 
-.wb-draw--delay2 {
-  animation-delay: -9s;
-}
 
 @keyframes wbSketch {
   0% { stroke-dashoffset: 420; opacity: 0; }
@@ -334,7 +325,6 @@ h2 path { stroke-dasharray: 360; animation: sketch 1.3s var(--ease) both; }
 @media (max-height: 680px), (max-width: 760px) { .landing main { touch-action: auto; } }
 .site-footer .bar span:last-child { font-family: var(--font-marker); }
 .wb-doodle--wave { top: 14%; }
-.wb-doodle--frame { bottom: 14%; left: auto; right: 6%; }
 .landing main {
   position: relative;
   z-index: 1;
@@ -363,7 +353,6 @@ h2 path { stroke-dasharray: 360; animation: sketch 1.3s var(--ease) both; }
   .tiles img { width: 39px; }
   .github { margin-top: 22px; }
   .github span { font-size: 16px; }
-  .wb-doodle--frame { display: none; }
   .wb-doodle--wave { width: 15vw; top: 9%; }
   .prose-card { padding: 20px; }
 }
