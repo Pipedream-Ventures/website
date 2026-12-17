@@ -4,17 +4,9 @@ Disallow: /pages/
 Disallow: /scratch/
 Allow: /scratch/groovfold/
 Disallow: /plans/
-Disallow: /background-inspo.html
-Disallow: /index-full.html
-Disallow: /logo-concepts.html
-Disallow: /logo-final.html
-Disallow: /logo-refined.html
 
 # Allow public company pages
 Allow: /index.html
-Allow: /about.html
-Allow: /products.html
-Allow: /contact.html
 Allow: /privacy.html
 Allow: /terms.html
 
