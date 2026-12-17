@@ -324,7 +324,7 @@
     }
     .play::before { content: ""; position: absolute; inset: 8px 50%; width: 1px; background: rgba(255, 255, 255, .28); }
     .play svg { width: 26px; height: 26px; fill: #fff; position: relative; }
-    .play.optical svg { transform: translateX(2.6px); }
+    .play.optical svg { transform: translateX(2px); }
 
     .radii { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .radii .tile { padding-top: 28px; }
@@ -340,7 +340,7 @@
     .concentric code { color: var(--ink); }
 
     /* 3. Interaction: phones */
-    .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 28px 20px 24px; border-radius: 16px; background: var(--surface); }
     .phone-fig { display: grid; gap: 12px; justify-items: center; }
     .phone-fig figcaption { font-size: 13px; color: var(--ink-2); text-align: center; text-wrap: balance; }
     .phone-fig figcaption b { display: block; font-weight: 600; color: var(--ink); }
@@ -431,7 +431,7 @@
     .gpu .no::before { background: var(--border); }
 
     /* 4. Flows */
-    .phones.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; }
+    .phones.two { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 28px 48px 24px; }
     .intent { padding: 22px 14px 0; display: grid; gap: 8px; }
     .intent h4 { font-size: 15px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; margin-bottom: 6px; }
     .opt { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--border); font-weight: 500; }
@@ -743,8 +743,8 @@
           <div class="block">
             <h3>Optical alignment</h3>
             <div class="pair">
-              <figure class="tile"><div class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.2-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg></div><figcaption>Box center<code>looks left</code></figcaption></figure>
-              <figure class="tile"><div class="play optical"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.2-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg></div><figcaption>Optical center<code>nudged 1/10 right</code></figcaption></figure>
+              <figure class="tile"><div class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 4.8v14.4a1 1 0 0 0 1.52.85l11.6-7.2a1 1 0 0 0 0-1.7L6.72 3.95A1 1 0 0 0 5.2 4.8Z"/></svg></div><figcaption>Box center<code>looks left</code></figcaption></figure>
+              <figure class="tile"><div class="play optical"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 4.8v14.4a1 1 0 0 0 1.52.85l11.6-7.2a1 1 0 0 0 0-1.7L6.72 3.95A1 1 0 0 0 5.2 4.8Z"/></svg></div><figcaption>Optical center<code>nudged 1/10 right</code></figcaption></figure>
             </div>
           </div>
 
