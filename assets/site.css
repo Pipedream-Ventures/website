@@ -137,9 +137,9 @@ body {
   letter-spacing: -.025em;
   font-size: 18px;
 }
-.socials { margin-left: auto; display: flex; align-items: center; gap: 14px; margin-right: 18px; color: var(--ink-2); }
+.socials { display: flex; align-items: center; gap: 12px; margin-top: 8px; color: var(--ink-2); }
 .socials a { display: flex; padding: 2px; }
-.socials svg { width: 17px; height: 17px; fill: currentColor; }
+.socials svg { width: 15px; height: 15px; fill: currentColor; }
 .socials a:hover { color: var(--accent-hover); }
 .email {
   font-size: 15px;
@@ -171,7 +171,7 @@ h1 { font: 600 42px/1.15 var(--font-marker); letter-spacing: -.04em; overflow-wr
 .founder { display: flex; align-items: center; gap: 12px; margin-top: clamp(40px, 8svh, 72px); text-align: left; font-size: 13px; color: var(--ink-2); }
 .founder img { width: 52px; height: auto; rotate: -3deg; }
 .founder b { display: block; font-weight: 600; color: var(--ink); font-size: 14px; }
-.founder:hover b { color: var(--accent-hover); }
+.founder span { display: block; }
 .projects .tiles { column-gap: 14px; width: min(100%, 520px); }
 .projects { margin-top: clamp(36px, 7svh, 60px); width: 100%; display: flex; flex-direction: column; align-items: center; }
 h2 { font: 500 24px/1.35 var(--font-marker); color: var(--accent-hover); position: relative; width: fit-content; }
@@ -346,8 +346,6 @@ h2 path { stroke-dasharray: 360; animation: sketch 1.3s var(--ease) both; }
   .email svg { display: block; width: 17px; height: 17px; fill: var(--ink-2); }
   .email:hover svg { fill: var(--accent-hover); }
   .email { font-size: 14px; }
-  .socials { gap: 14px; margin-right: 14px; }
-  .socials svg { width: 16px; height: 16px; }
   .site-footer .bar, .site-footer .bar span:last-child { font-size: 12px; min-height: 42px; display: flex; align-items: center; }
   .landing main { padding-block: 18px; }
   .studio .hero-seal-btn img { width: 108px; }
