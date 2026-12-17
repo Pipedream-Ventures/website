@@ -1,6 +1,6 @@
 # Pipedream Ventures
 
-Seth Miller, founder and CEO of Rapchat. Consulting in apps, product, growth, data, engineering and AI.
+A product studio building consumer apps. Founded by Seth Miller, founder and CEO of Rapchat.
 
 ## Projects
 
@@ -18,6 +18,5 @@ Seth Miller, founder and CEO of Rapchat. Consulting in apps, product, growth, da
 ## Contact
 
 - Website: https://pipedream.ventures
-- GitHub: https://github.com/sethmills21
 - Email: seth@pipedream.ventures
 - Location: Columbus, Ohio
