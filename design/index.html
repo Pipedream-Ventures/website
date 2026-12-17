@@ -430,6 +430,61 @@
     .gpu .no { color: var(--ink-3); text-decoration: line-through; text-decoration-color: rgba(104, 112, 130, .5); }
     .gpu .no::before { background: var(--border); }
 
+    /* 3. Interaction: navigation & views */
+    .phones.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 28px 16px 24px; }
+    .phones.four .phone-fig { align-content: start; }
+    .phones.four + .rules { margin-top: 24px; }
+    .phones.four .phone { container-type: inline-size; max-width: 200px; }
+    .phones.four .island { z-index: 3; top: 3.6cqi; width: 30cqi; height: 8.4cqi; margin-left: -15cqi; }
+    .view { position: absolute; inset: 0; display: flex; flex-direction: column; font-size: 5.6cqi; line-height: 1.3; color: var(--ink); }
+    .vstatus { flex: none; display: flex; justify-content: space-between; padding: 1.15em 2.1em 0; font-size: .82em; font-weight: 600; }
+    .vbody { flex: 1; min-height: 0; overflow: hidden; padding: 0 1.1em; -webkit-mask-image: linear-gradient(#000 calc(100% - 5.2em), transparent calc(100% - 3.4em)); mask-image: linear-gradient(#000 calc(100% - 5.2em), transparent calc(100% - 3.4em)); }
+    .view.vdetail .vbody { -webkit-mask-image: none; mask-image: none; }
+    .vtitle { margin: 1.1em 0 .45em; font-size: 1.9em; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+    .vimg { display: block; background: var(--surface) center / cover no-repeat; }
+    .vcard + .vcard { margin-top: 1.3em; }
+    .vcard .vimg { aspect-ratio: 4 / 3.3; border-radius: .9em; }
+    .vcard b, .vgrid b, .vrow b { display: block; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vcard b { margin-top: .6em; font-size: 1.05em; }
+    .vcard span, .vrow span, .vmeta { display: block; color: var(--ink-3); font-size: .86em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vcard span { margin-top: .15em; }
+    .vgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8em .55em; }
+    .vgrid .vimg { aspect-ratio: 3 / 4; border-radius: .6em; background-position: center top; }
+    .vgrid b { margin-top: .35em; font-size: .86em; font-weight: 500; }
+    .vrow { position: relative; display: grid; grid-template-columns: 2.9em minmax(0, 1fr) auto; align-items: center; gap: 0 .75em; padding: .55em 0; }
+    .vrow + .vrow::before { content: ""; position: absolute; top: 0; left: 3.65em; right: 0; height: 1px; background: var(--hairline); }
+    .vrow .vimg { width: 2.9em; height: 2.9em; border-radius: .55em; }
+    .vrow b { font-size: .98em; font-weight: 500; }
+    .vrow span { margin-top: .05em; }
+    .vrow .chev { color: var(--ink-3); opacity: .6; font-style: normal; font-size: 1.2em; line-height: 1; }
+    .vtabs {
+      position: absolute; left: 1em; right: 1em; bottom: 1.2em; z-index: 2;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: .3em; border-radius: 999px;
+      background: var(--glass); -webkit-backdrop-filter: blur(12px) saturate(1.6); backdrop-filter: blur(12px) saturate(1.6);
+      box-shadow: 0 0 0 .5px rgba(15, 17, 21, .08), 0 .4em 1.4em rgba(15, 17, 21, .12);
+    }
+    .vtabs span { display: grid; justify-items: center; gap: .1em; padding: .5em 0 .4em; border-radius: 999px; font-size: .64em; font-weight: 500; color: var(--ink-2); }
+    .vtabs .on { color: var(--accent); background: rgba(15, 17, 21, .05); }
+    .view svg { width: 2.3em; height: 2.3em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .view.vdetail .vstatus { position: absolute; top: 0; left: 0; right: 0; z-index: 2; color: #fff; }
+    .vhero { flex: none; height: 44%; background-image: url("/apps/alltails/img/card-photo.webp"); background-position: center 36%; }
+    .vnav { position: absolute; top: 3.3em; left: 1em; right: 1em; z-index: 2; display: flex; justify-content: space-between; }
+    .vnav > span { display: flex; align-items: center; height: 2.5em; min-width: 2.5em; justify-content: center; gap: .9em; padding: 0 .7em; border-radius: 999px; background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 0 0 .5px rgba(15, 17, 21, .08); }
+    .vnav > span:first-child { padding: 0; font-size: 1.5em; height: 1.67em; min-width: 1.67em; line-height: 1; font-weight: 500; padding-bottom: .08em; }
+    .vnav svg { width: 1.2em; height: 1.2em; stroke-width: 2; }
+    .view.vdetail .vbody { padding-top: .8em; }
+    .view.vdetail h4 { font-size: 1.4em; font-weight: 700; letter-spacing: -.025em; line-height: 1.15; }
+    .vmeta { margin-top: .35em; }
+    .vact { display: flex; gap: .5em; margin-top: .8em; }
+    .vact b { flex: 1; display: grid; place-items: center; height: 2.5em; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: .95em; }
+    .vact span { flex: none; display: grid; place-items: center; width: 2.4em; height: 2.4em; border-radius: 50%; background: var(--surface); color: var(--ink-2); }
+    .vact svg { width: 1.2em; height: 1.2em; stroke-width: 2; }
+    .vsec { margin-top: 1.2em; font-size: .9em; font-weight: 600; }
+    .vkv { position: relative; display: flex; justify-content: space-between; gap: .6em; padding: .5em 0; color: var(--ink-2); font-size: .9em; }
+    .vkv + .vkv::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--hairline); }
+    .vsec + .vkv { margin-top: .2em; }
+    .vkv b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+
     /* 4. Flows */
     .phones.two { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 28px 48px 24px; }
     .intent { padding: 14px 14px 0; display: grid; gap: 8px; }
@@ -534,6 +589,8 @@
       .phones.two .phone { border-radius: 26px; font-size: 10.5px; }
       .phones.two .island { width: 44px; height: 14px; margin-left: -22px; top: 8px; }
       .phones.two .status { padding: 9px 14px 0; font-size: 9px; }
+      .phones.four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; padding: 24px 12px 20px; }
+      .phones.four .phone { border-radius: 26px; }
       .demos { grid-template-columns: minmax(0, 1fr); }
       .states, .path { grid-template-columns: minmax(0, 1fr); }
       .md-preview { padding: 16px; font-size: 12px; max-height: 520px; }
@@ -777,6 +834,55 @@
           <a class="figma-link" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=18-18" target="_blank" rel="noopener">Open in Figma ↗</a>
         </div>
         <div>
+          <div class="block">
+            <h3>Navigation &amp; views</h3>
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+              <symbol id="vi-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/></symbol>
+              <symbol id="vi-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></symbol>
+              <symbol id="vi-saved" viewBox="0 0 24 24"><path d="M6.5 4h11v16.5L12 16.8l-5.5 3.7z"/></symbol>
+              <symbol id="vi-you" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.4-3.8 4.2-5.8 7.5-5.8s6.1 2 7.5 5.8"/></symbol>
+              <symbol id="vi-share" viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4M6 11v8.5h12V11"/></symbol>
+              <symbol id="vi-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r=".9"/><circle cx="12" cy="12" r=".9"/><circle cx="18.5" cy="12" r=".9"/></symbol>
+            </svg>
+            <div class="phones four">
+              <figure class="phone-fig">
+                <div class="phone" aria-hidden="true">
+                  <div class="island"></div>
+                  <div class="view"><div class="vstatus"><span>9:41</span><span>100%</span></div><div class="vbody"><div class="vtitle">Walks</div><div class="vcard"><i class="vimg" style="background-image:url(/apps/alltails/img/card-photo.webp);background-position:center 40%"></i><b>Morning loop with Ralph</b><span>2.4 mi · 48 min · Today</span></div><div class="vcard"><i class="vimg" style="background-image:url(/apps/alltails/img/card-dogs.webp);background-position:center 82%"></i><b>Arlo at the creek</b><span>1.1 mi · Yesterday</span></div></div><div class="vtabs"><span class="on"><svg><use href="#vi-home"/></svg>Home</span><span><svg><use href="#vi-grid"/></svg>Library</span><span><svg><use href="#vi-saved"/></svg>Saved</span><span><svg><use href="#vi-you"/></svg>You</span></div></div>
+                </div>
+                <figcaption><b>Home · Cards</b>Photo leads, one line of meta</figcaption>
+              </figure>
+              <figure class="phone-fig">
+                <div class="phone" aria-hidden="true">
+                  <div class="island"></div>
+                  <div class="view"><div class="vstatus"><span>9:41</span><span>100%</span></div><div class="vbody"><div class="vtitle">Library</div><div class="vgrid"><div><i class="vimg" style="background-image:url(/apps/alltails/img/card-dogs.webp)"></i><b>Ralph &amp; Arlo</b></div><div><i class="vimg" style="background-image:url(/apps/alltails/img/card-place.webp)"></i><b>German Village</b></div><div><i class="vimg" style="background-image:url(/apps/alltails/img/card-replay.webp)"></i><b>Lunch loop</b></div><div><i class="vimg" style="background-image:url(/apps/alltails/img/card-route.webp)"></i><b>Park circuit</b></div><div><i class="vimg" style="background-image:url(/apps/alltails/img/card-portrait.webp)"></i><b>Ralph</b></div><div><i class="vimg" style="background-image:url(/apps/alltails/img/card-split.webp)"></i><b>Creek day</b></div></div></div><div class="vtabs"><span><svg><use href="#vi-home"/></svg>Home</span><span class="on"><svg><use href="#vi-grid"/></svg>Library</span><span><svg><use href="#vi-saved"/></svg>Saved</span><span><svg><use href="#vi-you"/></svg>You</span></div></div>
+                </div>
+                <figcaption><b>Gallery · Grid</b>Artwork leads, minimal text</figcaption>
+              </figure>
+              <figure class="phone-fig">
+                <div class="phone" aria-hidden="true">
+                  <div class="island"></div>
+                  <div class="view"><div class="vstatus"><span>9:41</span><span>100%</span></div><div class="vbody"><div class="vtitle">Saved</div><div class="vrow"><i class="vimg" style="background-image:url(/apps/alltails/img/card-photo.webp);background-position:center 40%"></i><div><b>Morning loop</b><span>2.4 mi · Ralph</span></div><i class="chev">›</i></div><div class="vrow"><i class="vimg" style="background-image:url(/apps/alltails/img/card-place.webp);background-position:center 62%"></i><div><b>German Village</b><span>1.2 mi · Ralph, Arlo</span></div><i class="chev">›</i></div><div class="vrow"><i class="vimg" style="background-image:url(/apps/alltails/img/card-route.webp);background-position:center 50%"></i><div><b>Park circuit</b><span>1.24 mi · Arlo</span></div><i class="chev">›</i></div><div class="vrow"><i class="vimg" style="background-image:url(/apps/alltails/img/card-replay.webp);background-position:center 45%"></i><div><b>Lunch loop</b><span>1.06 mi · Ralph</span></div><i class="chev">›</i></div><div class="vrow"><i class="vimg" style="background-image:url(/apps/alltails/img/card-dogs.webp);background-position:22% 82%"></i><div><b>Riverfront</b><span>1.1 mi · Ralph, Arlo</span></div><i class="chev">›</i></div><div class="vrow"><i class="vimg" style="background-image:url(/apps/alltails/img/card-split.webp);background-position:center 96%"></i><div><b>Creek day</b><span>0.8 mi · Arlo</span></div><i class="chev">›</i></div><div class="vrow"><i class="vimg" style="background-image:url(/apps/alltails/img/card-portrait.webp);background-position:center 40%"></i><div><b>Short sniff</b><span>0.4 mi · Ralph</span></div><i class="chev">›</i></div></div><div class="vtabs"><span><svg><use href="#vi-home"/></svg>Home</span><span><svg><use href="#vi-grid"/></svg>Library</span><span class="on"><svg><use href="#vi-saved"/></svg>Saved</span><span><svg><use href="#vi-you"/></svg>You</span></div></div>
+                </div>
+                <figcaption><b>List</b>Dense rows, inset hairlines</figcaption>
+              </figure>
+              <figure class="phone-fig">
+                <div class="phone" aria-hidden="true">
+                  <div class="island"></div>
+                  <div class="view vdetail"><div class="vstatus"><span>9:41</span><span>100%</span></div><i class="vimg vhero"></i><div class="vnav"><span>‹</span><span><svg><use href="#vi-share"/></svg><svg><use href="#vi-more"/></svg></span></div><div class="vbody"><h4>Morning loop with Ralph</h4><span class="vmeta">2.4 mi · 48 min · Today</span><div class="vact"><b>Walk again</b><span><svg><use href="#vi-saved"/></svg></span></div><div class="vsec">Stops</div><div class="vkv">Goodale Park<b>0.6 mi</b></div><div class="vkv">Italian Village<b>1.4 mi</b></div><div class="vkv">Weather<b>52° clear</b></div></div></div>
+                </div>
+                <figcaption><b>Detail</b>Push in, tab bar hides</figcaption>
+              </figure>
+            </div>
+            <ul class="rules">
+              <li><b>Home / Cards</b><p>Rich items people browse and pick from. A photo leads, then a title and one quiet line of metadata, only what helps someone decide to tap. AllTails walks, Mangia recipes, the Music House home feed.</p></li>
+              <li><b>Gallery / Grid</b><p>When the artwork is the content. Two or three columns, covers lead and text stays to a short title. Music House covers and uploads, AllTails share cards.</p></li>
+              <li><b>List</b><p>Fast scanning of many similar items. Small rounded thumbnail, title, quiet subtitle and chevron, separated by 4% inset hairlines. Music House tracks, Mangia saved meals, settings.</p></li>
+              <li><b>Detail &amp; push nav</b><p>One item in full. Push with native ‹ back, keep share and more top-right, hide the tab bar. Hero, title, metadata, one primary action, then structured sections.</p></li>
+            </ul>
+            <p class="note">A native floating tab bar holds 3–5 top-level destinations. Everything deeper pushes.</p>
+          </div>
+
           <div class="block">
             <h3>Sheets and alerts</h3>
             <div class="phones">
