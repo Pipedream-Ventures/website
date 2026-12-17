@@ -47,13 +47,9 @@ body { line-height: 1.55; }
 .hero-media { display: grid; justify-items: end; gap: var(--space-md); width: min(100%, 580px); }
 .phones { position: relative; width: 100%; aspect-ratio: 540 / 740; }
 .phone { position: absolute; margin: 0; border-radius: var(--radius-phone); overflow: hidden; background: var(--color-ink); box-shadow: var(--shadow-phone); }
-.phone img, .phone video { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1564; object-fit: cover; }
+.phone img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1564; object-fit: cover; }
 .phones .back { width: 52%; left: 0; top: 12%; transform: rotate(-5deg); }
 .phones .front { width: 58%; right: 0; top: 0; transform: rotate(3deg); }
-.replay-toggle { position: relative; z-index: var(--z-raised); display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font-weight: 600; font-size: var(--text-sm); cursor: pointer; box-shadow: var(--shadow-card); transition: transform var(--dur-micro) var(--ease-out); }
-.replay-toggle:hover { background: var(--color-paper-3); }
-.replay-toggle:active { transform: scale(0.96); }
-.replay-toggle:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 
 /* Sections */
 .section { padding-block: clamp(48px, 5vw, 72px); }
@@ -74,7 +70,7 @@ body { line-height: 1.55; }
 .facts.stack { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); max-width: 30rem; }
 .facts.stack li { padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper-2); box-shadow: var(--shadow-card); }
 
-/* Cards: Explore and a dog's page, side by side, the second a step lower */
+/* Cards: Happy Tails and a public pack, side by side, the second a step lower */
 .duo { grid-column: 7 / span 6; grid-row: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); align-items: start; }
 .split.flip .duo .screen { grid-column: auto; grid-row: auto; width: 100%; }
 .split.flip .duo .screen:last-child { margin-top: var(--space-2xl); }
@@ -154,5 +150,5 @@ body { line-height: 1.55; }
   .nav-links a.nav-manual { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn, .replay-toggle { transition: none; }
+  .btn { transition: none; }
 }
