@@ -661,7 +661,7 @@
       <p class="lede">The baseline for Pipedream Ventures products and new prototypes. When a product has its own DESIGN.md and tokens, that system wins.</p>
       <a class="raw" href="/design/DESIGN.md"><span>pipedream.ventures</span><b>/design/DESIGN.md</b></a>
       <nav class="tocnav" aria-label="Sections">
-        <a href="#bar">The bar</a>
+        <a href="#overview">Overview</a>
         <a href="#foundations">Foundations</a>
         <a href="#interaction">Interaction &amp; motion</a>
         <a href="#flows">Onboarding, paywalls &amp; sharing</a>
@@ -670,26 +670,23 @@
       </nav>
     </section>
 
-    <!-- 01 The bar -->
-    <section class="section" id="bar" aria-labelledby="bar-title">
+    <!-- Overview -->
+    <section class="section" id="overview" aria-labelledby="overview-title">
       <div class="container section-grid">
         <div class="section-head">
-          <h2 id="bar-title">The bar</h2>
+          <h2 id="overview-title">Overview</h2>
           <a class="figma-link" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=56-2" target="_blank" rel="noopener">Open in Figma ↗</a>
         </div>
         <div>
           <div class="block">
-            <p class="question">Who is the user, what is the main object, and what is the next action?</p>
-          </div>
-          <div class="block">
-            <h3>Principles</h3>
+            <h3>Baseline rules</h3>
             <ul class="rules">
-              <li><b>One screen, one task</b><p>Give every screen one primary job and strip away chrome so the content is the interface. <span class="by">Nick Babich</span></p></li>
-              <li><b>Polish bar</b><p>Airbnb and Luma for polish, Linear for focused product UI, Apple for platform feel, Wabi and [untitled] for neutral canvases where content carries the color.</p></li>
-              <li><b>Hierarchy before decoration</b><p>Solve type roles, spacing, alignment and contrast before adding borders, cards or color.</p></li>
-              <li><b>One of each</b><p>One hero, one left edge, one primary color per screen.</p></li>
-              <li><b>Every element earns its place</b><p>If no one would miss a title, label, border or accent, cut it.</p></li>
-              <li><b>Real content</b><p>Real photos, data and copy. Great art runs full bleed, behind the status bar and Dynamic Island too.</p></li>
+              <li><b>Single task per screen</b><p>One primary action per view. Keep chrome out of the way so content leads. <span class="by">Nick Babich</span></p></li>
+              <li><b>Reference level</b><p>Airbnb and Luma for consumer polish, Linear for dense product UI, Apple for iOS and macOS conventions, Wabi and [untitled] for neutral canvases.</p></li>
+              <li><b>Layout before styling</b><p>Set type hierarchy, spacing, alignment and contrast before adding borders, cards or color.</p></li>
+              <li><b>Consistent structure</b><p>One hero, one left edge and one primary accent color per screen.</p></li>
+              <li><b>Minimal chrome</b><p>Remove titles, labels, dividers or accents that do not help the user act.</p></li>
+              <li><b>Real content</b><p>Use real photos, data and copy. Run hero media full bleed behind the status bar and Dynamic Island.</p></li>
             </ul>
           </div>
           <div class="block">
@@ -920,7 +917,7 @@
                 <figcaption><b>Destructive</b>Native centered alert that names the action</figcaption>
               </figure>
             </div>
-            <p class="note">No grabber handles on sheets. Close with ✕ or a swipe.</p>
+            <p class="note">No grabber handles on sheets. Titleless compact half-sheets omit the nav bar and ✕ (tap outside or swipe down). Titled sheets put ✕ top-right, or top-left when Save/Done owns top-right.</p>
           </div>
 
           <div class="block">
@@ -963,14 +960,14 @@
           </div>
 
           <div class="block">
-            <h3>Native mobile</h3>
+            <h3>Platforms</h3>
             <ul class="rules">
-              <li><b>Native components and heights</b><p>Native navigation, tab bars, sheets, alerts and pickers on iOS and Android. Segments, buttons and inputs keep native height.</p></li>
-              <li><b>Liquid Glass</b><p>Only on floating navigation and controls. Content stays solid. Never glass on glass.</p></li>
-              <li><b>Semantic colors</b><p>Bind to system roles so Dark Mode and elevated sheets adapt.</p></li>
-              <li><b>Dynamic Type</b><p>Reflow rows into stacks at large sizes. Check VoiceOver order and Reduce Transparency.</p></li>
-              <li><b>44pt targets</b><p>Every tap target is at least 44×44. Inputs are 16px or larger so iOS Safari never zooms.</p></li>
-              <li><b>Subtle haptics</b><p>On meaningful state changes only.</p></li>
+              <li><b>Native primitives first</b><p>SwiftUI / UIKit on iOS, Material 3 on Android, and shadcn/ui on web. Keep native control heights (44pt minimum touch target).</p></li>
+              <li><b>Errors</b><p>Use native centered alerts or full-screen error states with a clear explanation and Retry. Avoid inline field errors.</p></li>
+              <li><b>No vertical scroll bars</b><p>Hide vertical scroll indicators on scroll views and mobile web screens.</p></li>
+              <li><b>Liquid Glass (iOS 26+)</b><p>Only on floating navigation and controls. Keep content solid. Never stack glass on glass.</p></li>
+              <li><b>Semantic colors &amp; Dynamic Type</b><p>Bind to system color roles for Dark Mode. Reflow rows into stacks at large text sizes and check VoiceOver order.</p></li>
+              <li><b>Subtle haptics</b><p>Use system haptics on meaningful state changes only.</p></li>
             </ul>
           </div>
         </div>
@@ -1019,7 +1016,7 @@
             </div>
             <ul class="rules" style="margin-top:24px">
               <li><b>Canonical flow</b><p>Landing, sign-in, quiz, paywall with trial, then the app.</p></li>
-              <li><b>Quiz questions earn their place</b><p>Ask only what personalizes or improves the experience. Skip filler explainers.</p></li>
+              <li><b>Useful questions only</b><p>Ask only what changes the user’s result. Skip filler steps.</p></li>
               <li><b>Honest pricing</b><p>Clear price hierarchy, plain trial terms and one primary action. Yearly and monthly, never weekly-only.</p></li>
             </ul>
           </div>
@@ -1066,9 +1063,14 @@
         <div>
           <ul class="inspo">
             <li><a class="row-link" href="https://babich.biz" target="_blank" rel="noopener"><span class="inspo-name">Nick Babich</span><p>One screen, one task. Invisible UI, active negative space, frictionless mobile flows.</p><span class="host">babich.biz ↗</span></a></li>
-            <li><a class="row-link" href="https://emilkowal.ski" target="_blank" rel="noopener"><span class="inspo-name">Emil Kowalski</span><p>Purposeful motion, immediate feedback, component polish.</p><span class="host">emilkowal.ski ↗</span></a></li>
-            <li><a class="row-link" href="https://rauno.me" target="_blank" rel="noopener"><span class="inspo-name">Rauno Freiberg</span><p>Interaction details, gestures, interruptible feedback.</p><span class="host">rauno.me ↗</span></a></li>
-            <li><a class="row-link" href="https://www.interfacecraft.dev" target="_blank" rel="noopener"><span class="inspo-name">Josh Puckett · Interface Craft</span><p>Motion as proof of care, compound motion, live-tuned values.</p><span class="host">interfacecraft.dev ↗</span></a></li>
+            <li>
+              <a class="row-link" href="https://emilkowal.ski" target="_blank" rel="noopener"><span class="inspo-name">Emil Kowalski</span><p>Motion curves, press feedback, drawers, toasts and component craft.</p><span class="host">emilkowal.ski ↗</span></a>
+              <div class="samples">
+                <a href="https://animations.dev" target="_blank" rel="noopener">animations.dev</a>
+              </div>
+            </li>
+            <li><a class="row-link" href="https://rauno.me" target="_blank" rel="noopener"><span class="inspo-name">Rauno Freiberg</span><p>Interaction details, gestures and interruptible transitions.</p><span class="host">rauno.me ↗</span></a></li>
+            <li><a class="row-link" href="https://www.interfacecraft.dev" target="_blank" rel="noopener"><span class="inspo-name">Josh Puckett · Interface Craft</span><p>Compound motion, card physics and live-tuned values with DialKit.</p><span class="host">interfacecraft.dev ↗</span></a></li>
             <li><a class="row-link" href="https://designcode.io" target="_blank" rel="noopener"><span class="inspo-name">Meng To</span><p>Visual systems, reusable components, adaptive layouts, native UI.</p><span class="host">designcode.io ↗</span></a></li>
             <li>
               <a class="row-link" href="https://developer.apple.com/design/human-interface-guidelines/" target="_blank" rel="noopener"><span class="inspo-name">Apple HIG &amp; SwiftUI samples</span><p>Platform conventions, spacing, large text, tabs, menus and motion.</p><span class="host">developer.apple.com ↗</span></a>
