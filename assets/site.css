@@ -137,13 +137,16 @@ body {
   letter-spacing: -.025em;
   font-size: 18px;
 }
+.socials { margin-left: auto; display: flex; align-items: center; gap: 14px; margin-right: 18px; color: var(--ink-2); }
+.socials a { display: flex; padding: 2px; }
+.socials svg { width: 17px; height: 17px; fill: currentColor; }
+.socials a:hover { color: var(--accent-hover); }
 .email {
-  margin-left: auto;
   font-size: 15px;
   font-weight: 500;
   letter-spacing: -.01em;
 }
-.email b { display: none; }
+.email b, .email svg { display: none; }
 .email:hover, .home:hover, .github:hover, .tiles a:hover { color: var(--accent-hover); }
 .site-footer .bar {
   justify-content: space-between;
@@ -164,7 +167,6 @@ body {
 h1 { font: 600 38px/1.2 var(--font-marker); letter-spacing: -.04em; overflow-wrap: break-word; min-width: 0; }
 .founder p { margin-top: 4px; }
 .expertise { margin: 10px 0 14px; font-size: 15px; color: var(--ink-2); text-wrap: pretty; }
-.profile nav { display: flex; gap: 18px; font-size: 14px; font-weight: 500; color: var(--accent-hover); }
 .profile a:hover { text-decoration: underline; text-underline-offset: 4px; }
 h2 { font: 500 24px/1.35 var(--font-marker); color: var(--accent-hover); position: relative; width: fit-content; }
 h2 svg { position: absolute; top: 100%; width: 100%; stroke: currentColor; stroke-width: 1.5; fill: none; }
@@ -200,9 +202,8 @@ h2 path { stroke-dasharray: 360; animation: sketch 1.3s var(--ease) both; }
 .tiles a:is(:hover, :focus-visible) img { transform: translateY(-4px) rotate(-6deg); }
 .tiles a:nth-child(even):is(:hover, :focus-visible) img { transform: translateY(-4px) rotate(6deg); }
 .github { display: block; margin-top: clamp(32px, 7svh, 64px); }
-.github span { display: flex; align-items: center; gap: 8px; font: 500 18px var(--font-marker); }
 .github svg { width: 19px; height: 19px; fill: currentColor; }
-.github img { width: 100%; height: auto; margin-top: 12px; }
+.github img { width: 100%; height: auto; }
 .github:hover { transform: translateY(-2px); }
 
 /* Prose / Legal Document Layout */
@@ -336,8 +337,11 @@ h2 path { stroke-dasharray: 360; animation: sketch 1.3s var(--ease) both; }
   .bar { font-size: 15px; gap: 6px; min-height: 56px; }
   .topbar img { width: 34px; height: 34px; }
   .email span { display: none; }
-  .email b { display: block; font-weight: 500; }
+  .email svg { display: block; width: 17px; height: 17px; fill: var(--ink-2); }
+  .email:hover svg { fill: var(--accent-hover); }
   .email { font-size: 14px; }
+  .socials { gap: 14px; margin-right: 14px; }
+  .socials svg { width: 16px; height: 16px; }
   .site-footer .bar, .site-footer .bar span:last-child { font-size: 12px; min-height: 42px; display: flex; align-items: center; }
   .landing main { padding-block: 18px; }
   .intro { display: block; }
@@ -352,7 +356,6 @@ h2 path { stroke-dasharray: 360; animation: sketch 1.3s var(--ease) both; }
   .tiles a { font-size: 11px; line-height: 1.2; }
   .tiles img { width: 39px; }
   .github { margin-top: 22px; }
-  .github span { font-size: 16px; }
   .wb-doodle--wave { width: 15vw; top: 9%; }
   .prose-card { padding: 20px; }
 }
