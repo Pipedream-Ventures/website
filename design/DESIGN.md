@@ -14,7 +14,7 @@ Start every screen with one sentence: **who is the user, what is the main object
 - **Polish bar:** Airbnb and Luma for polish, Linear for focused product UI, Apple for platform feel, Wabi and [untitled] for neutral canvases where content carries the color.
 - **Hierarchy before decoration:** Solve type roles, spacing, alignment, and contrast before adding borders, cards, or color.
 - **One hero, one left edge, one primary color per screen.**
-- **Zero AI slop:** Every element and line of copy must earn its place. No filler titles, redundant subtitles, tracked all-caps eyebrows, one-sided accent bars, border rings, or yellow washes.
+- **Every element earns its place:** Skip filler titles, redundant subtitles, tracked all-caps eyebrows, one-sided accent bars, border rings, and yellow washes.
 - **Real content:** Real photos, real data, real copy. Let great art run full bleed, including behind the status bar and Dynamic Island on iPhone.
 
 ---
@@ -27,7 +27,7 @@ Keep the palette calm and neutral so artwork, photography, and user content do t
 | --- | --- | --- | --- |
 | Ground | `--bg` | `#FFFFFF` | True bright white canvas (dark only when the activity calls for it) |
 | Surface | `--surface` | `#F5F5F7` | Subtle fills, segmented tracks, inputs, quiet chips |
-| Hairline | `--hairline` | `#E5E7EB` | Internal dividers only where spacing alone cannot separate |
+| Hairline | `--hairline` | `#F0F1F3` / `rgba(15,17,21,0.06)` | Very, very faint internal dividers only where spacing alone cannot separate |
 | Border | `--border` | `#D4D8E0` | Crisp 1px card and control edges |
 | Primary Ink | `--ink` | `#0F1115` | Titles, primary copy, active icons |
 | Secondary Ink | `--ink-2` | `#525866` | Supporting copy, secondary labels |
@@ -67,6 +67,14 @@ If a screen feels off, check **spacing first, then weight**.
 | `--space-4` | `16px` | Screen edge inset, inside cards, title to content |
 | `--space-6` | `24px` | Between sections, sheet/modal title to content, bottom safe area / above keyboard |
 
+### Canonical Post / Recipe Detail Vertical Spacing
+- **Hero image → Title:** `16px`
+- **Title → Metadata row (author, time, tags):** `8px`
+- **Metadata → Action / segmented bar:** `16px`
+- **Between major sections:** `24px` (with an ultra-faint inset divider only when spacing alone isn't enough)
+- **Section header → First row & sibling rows:** `12px` (`4px` label-to-value inside one group)
+- **Last item → Bottom safe area:** `24–32px`
+
 Rules:
 - **Measure visible gaps, not code padding.** A 44pt tap target or avatar box adds hidden slack; verify the actual distance between baselines in the screenshot.
 - **Proximity:** Gap between groups must be at least 2× the gap inside a group. When unsure, go up one token step.
@@ -80,11 +88,11 @@ Rules:
 - **Matched & concentric shapes:** Use capsules (`999px`) for true pills, circles for round icon buttons, and a consistent rounded-rect scale (`6px` chips/badges, `8px` buttons/inputs, `12px` cards/sheets). Nested corners follow `outerRadius = innerRadius + padding` so cards and inner controls look concentric instead of pinched.
 - **Touch, pointer & inputs:** Every interactive target is at least `44×44 pt` (use invisible hit-area expansion on compact inline controls). Mobile inputs are at least `16px` font size so iOS Safari never auto-zooms on focus. Gate hover effects to `@media (hover: hover) and (pointer: fine)`. On desktop web, every clickable element shows `cursor: pointer`.
 - **Responsive composition:** Verify both `320×568` and `390×844` on mobile with zero clipping or horizontal overflow. Give desktop its own composition rather than stretching a phone layout.
-- **Dividers and edges:** Use proximity and hierarchy before adding boxes. Favor crisp `1px` low-contrast borders or tight micro-shadows over muddy drop shadows. When a divider is needed, use a thin, inset hairline aligned to the content.
+- **Dividers and edges:** Use proximity and hierarchy before adding boxes. Favor crisp `1px` low-contrast borders or tight micro-shadows over muddy drop shadows. Horizontal dividers must be **very, very faint** (`rgba(15,17,21,0.06)` / `#F0F1F3` inset hairline, aligned to content) — never strong or dark gray rules.
 - **Apple platform references:** Study live SwiftUI patterns in [Food Truck (Spacing & Large Text)](https://developer.apple.com/documentation/swiftui/food-truck-building-a-swiftui-multiplatform-app), [Backyard Birds (Tabs & Sidebars)](https://developer.apple.com/documentation/swiftui/backyard-birds-sample), and [Landmarks (Menus & Motion)](https://developer.apple.com/documentation/swiftui/landmarks-building-a-swiftui-multiplatform-app).
 
 ### Native Mobile (iOS & Android)
-- **Native components first:** Lean on native platform build systems on both iOS and Android: native navigation, tab bars, sheets, alerts, and pickers instead of hand-rolling custom web-style controls.
+- **Native components & heights first:** Lean on native platform build systems on both iOS and Android: native navigation, tab bars, sheets, alerts, and pickers instead of hand-rolling custom web-style controls. Respect native iOS minimum heights on controls and segmented controls — never squash segments, buttons, or inputs below standard native proportions (`44pt` minimum touch target).
 - **No grabber handles on sheets:** Never show grabber pills on sheets; close with `✕` or a swipe.
 - **Modal `✕` button placement (Apple HIG):** Put `✕` **top-right** on dismiss-only sheets and modals; put `✕` (or `Cancel`) **top-left** whenever a primary confirm action (`✓` / `Save` / `Done`) owns top-right.
 - **Confirm destructive or important actions:** Use a native alert or centered alert modal that names the action (e.g., `"Delete this song?"` with `Cancel` and `Delete`).
@@ -123,8 +131,8 @@ Before laying out a screen, write down the 3–5 non-negotiable invariants of th
 ## 7. Onboarding, Paywalls & Sharing
 
 ### Onboarding & Paywalls
-- **No login before paywall:** Let people reach value or intent selection before asking for an account.
-- **Ask only what changes the experience:** Open with a fast, intent-first Screen 1; skip setup wizards and filler explainers.
+- **Canonical flow:** `Landing / Splash → Auth → Quiz → Paywall with trial → App`.
+- **Quiz questions must earn their place:** Ask only questions whose answers actually personalize or improve the experience; skip filler explainers.
 - **One primary offer & CTA:** Show clear price hierarchy, honest trial copy, one primary action, and quiet secondary links (Restore, Terms). Never copy weekly-only dark patterns.
 
 ### Sharing & Growth

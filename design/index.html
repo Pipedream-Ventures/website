@@ -34,12 +34,12 @@
   <style>
     :root {
       --bg: #ffffff;
-      --surface: #f4f5f7;
+      --surface: #f5f5f7;
       --surface-hover: #ebedf1;
-      --hairline: #e6e8ee;
-      --border: #d5d9e2;
-      --ink: #0e1015;
-      --ink-2: #4e5564;
+      --hairline: rgba(15, 17, 21, 0.04);
+      --border: #d4d8e0;
+      --ink: #0f1115;
+      --ink-2: #525866;
       --ink-3: #687082;
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
@@ -160,7 +160,7 @@
     }
     .lede { margin-top: 20px; max-width: 620px; font-size: 19px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
     .raw {
-      display: inline-flex; align-items: center; gap: 8px;
+      display: inline-flex; align-items: center;
       margin-top: 24px; min-height: 44px; padding: 0 14px;
       border-radius: var(--r-control); background: var(--surface);
       font-family: var(--font-mono); font-size: 13.5px; color: var(--ink-2);
@@ -168,30 +168,30 @@
     }
     .raw b { font-weight: 500; color: var(--ink); }
     .tocnav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 48px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
-    .tocnav a { display: inline-flex; align-items: center; min-height: 32px; gap: 8px; }
-    .tocnav span { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); font-weight: 400; }
+    .tocnav a { display: inline-flex; align-items: center; min-height: 32px; }
 
     /* Sections */
     .section { padding-block: 72px; border-top: 1px solid var(--hairline); }
     .section-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; }
     .section-head { position: sticky; top: 96px; align-self: start; }
-    .idx { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
-    h2 { margin-top: 6px; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+    h2 { font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
     .figma-link { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; margin-top: 8px; font-size: 13px; font-weight: 500; color: var(--ink-3); }
     .figma-link:hover { color: var(--accent-hover); }
     .block + .block { margin-top: 64px; }
-    h3 { font-size: 17px; font-weight: 600; letter-spacing: -.015em; }
-    .block > h3 + * { margin-top: 16px; }
+    h3 { font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -.02em; }
+    .block > h3 + * { margin-top: 20px; }
     .note { margin-top: 16px; font-size: 14px; color: var(--ink-3); text-wrap: pretty; }
     .link { color: var(--accent); font-weight: 500; }
 
     /* 1. The bar */
     .question { font-size: 32px; line-height: 1.22; font-weight: 500; letter-spacing: -.03em; text-wrap: balance; max-width: 760px; }
-    .rules { list-style: none; border-top: 1px solid var(--hairline); }
+    .rules { list-style: none; }
     .rules li {
       display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 4px 24px;
-      padding-block: 16px; border-bottom: 1px solid var(--hairline);
+      padding-block: 16px;
     }
+    .rules li + li, .ruler-row + .ruler-row, .checks li + li, .inspo > li + li, .dspec div + div { border-top: 1px solid var(--hairline); }
+    .rules li:first-child, .checks li:first-child, .inspo > li:first-child .row-link { padding-top: 0; }
     .rules b { font-weight: 600; letter-spacing: -.01em; }
     .rules p { color: var(--ink-2); text-wrap: pretty; }
     .rules .by { color: var(--ink-3); }
@@ -246,10 +246,11 @@
     .strip { display: grid; grid-template-columns: 3fr 3fr 3fr 1.4fr; height: 56px; border-radius: var(--r-card); overflow: hidden; border: 1px solid rgba(14, 16, 21, .1); }
     .strip span {
       display: flex; align-items: flex-end; padding: 8px 10px;
-      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0;
+      font-family: var(--font-mono); font-size: 12px; letter-spacing: 0;
     }
-    .strip .on-dark { color: rgba(255, 255, 255, .72); }
-    .strip .on-light { color: rgba(14, 16, 21, .55); }
+    .strip .on-dark { color: #fff; }
+    .strip .on-light { color: rgba(15, 17, 21, .72); }
+    .strip .on-ink { color: var(--ink); }
     .strip .art { background: url("/apps/alltails/img/card-photo.webp") center 34% / cover; }
 
     /* Type */
@@ -269,17 +270,50 @@
     .timer.good span { color: var(--accent); }
 
     /* Spacing */
-    .ruler { display: grid; border-top: 1px solid var(--hairline); }
+    .ruler { display: grid; }
     .ruler-row {
       display: grid; grid-template-columns: 6.5rem 9.5rem minmax(0, 1fr); gap: 16px; align-items: center;
-      padding-block: 14px; border-bottom: 1px solid var(--hairline);
+      padding-block: 14px;
     }
+    .ruler-row:first-child { padding-top: 0; }
     .ruler-row code { color: var(--ink-2); font-size: 12.5px; }
     .ruler-row .bar-wrap { display: flex; align-items: center; gap: 10px; }
     .ruler-row .bar-wrap i { display: block; height: 20px; border-radius: 3px; background: var(--accent); opacity: .9; }
     .ruler-row .bar-wrap span { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
     .ruler-row p { font-size: 14px; color: var(--ink-2); }
 
+    .detail { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 40px; align-items: start; }
+    .dphone {
+      position: relative; width: 100%; border-radius: 34px; background: var(--bg); overflow: hidden;
+      box-shadow: 0 0 0 1px var(--border), 0 0 0 7px var(--surface), 0 0 0 8px var(--border);
+      margin: 8px; font-size: 16px; line-height: 1.35;
+    }
+    .dphone .island { position: absolute; top: 10px; left: 50%; width: 72px; height: 20px; margin-left: -36px; border-radius: 999px; background: var(--ink); }
+    .dhero { height: 168px; background: url("/apps/alltails/img/card-photo.webp") center 34% / cover; }
+    .dbody { padding: 0 16px 28px; }
+    .dtitle { font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+    .dtitle, .dmeta, .dhead, .drow, .dlabel { text-box: trim-both cap alphabetic; }
+    .dmeta, .dlabel { font-size: 14px; color: var(--ink-3); }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; height: 32px; padding: 2px; border-radius: 9px; background: var(--surface); }
+    .seg span { display: grid; place-items: center; border-radius: 7px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+    .seg .on { background: var(--bg); color: var(--ink); box-shadow: 0 1px 3px rgba(9, 33, 68, .12), 0 0 0 .5px rgba(15, 17, 21, .06); }
+    .dhead { font-weight: 600; }
+    .drow { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-2); }
+    .drow b { font-weight: 500; color: var(--ink); }
+    .gap { position: relative; display: block; background: rgba(37, 99, 235, .1); }
+    .gap::after {
+      content: attr(data-v); position: absolute; right: -15px; top: 50%; transform: translateY(-50%);
+      min-width: 14px; padding: 2px; border-radius: 4px; text-align: center;
+      background: var(--accent); color: var(--on-accent);
+      font: 500 8px/1 var(--font-mono);
+    }
+    .gap.end::after { right: 1px; }
+    .gap.rule { background: linear-gradient(var(--hairline), var(--hairline)) center / 100% 1px no-repeat; }
+    .gap.end { position: absolute; left: 16px; right: 16px; bottom: 0; }
+    .dspec div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 12px; }
+    .dspec div:first-child { padding-top: 0; }
+    .dspec dt { color: var(--ink-2); }
+    .dspec dd { font-family: var(--font-mono); font-size: 13px; color: var(--ink); white-space: nowrap; }
     .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .tile { border-radius: var(--r-card); background: var(--surface); padding: 24px 16px 16px; display: grid; justify-items: center; gap: 14px; text-align: center; }
     .tile figcaption { font-size: 13px; color: var(--ink-2); }
@@ -290,7 +324,7 @@
     }
     .play::before { content: ""; position: absolute; inset: 8px 50%; width: 1px; background: rgba(255, 255, 255, .28); }
     .play svg { width: 26px; height: 26px; fill: #fff; position: relative; }
-    .play.optical svg { transform: translateX(2.6px); }
+    .play.optical svg { transform: translateX(2px); }
 
     .radii { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .radii .tile { padding-top: 28px; }
@@ -306,12 +340,12 @@
     .concentric code { color: var(--ink); }
 
     /* 3. Interaction: phones */
-    .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 28px 20px 24px; border-radius: 16px; background: var(--surface); }
     .phone-fig { display: grid; gap: 12px; justify-items: center; }
     .phone-fig figcaption { font-size: 13px; color: var(--ink-2); text-align: center; text-wrap: balance; }
     .phone-fig figcaption b { display: block; font-weight: 600; color: var(--ink); }
     .phone {
-      position: relative; width: 100%; max-width: 220px; aspect-ratio: 9 / 18.5;
+      position: relative; width: 100%; max-width: 220px; aspect-ratio: 9 / 19.5;
       border-radius: 34px; background: var(--bg); overflow: hidden;
       box-shadow: 0 0 0 1px var(--border), 0 0 0 7px var(--surface), 0 0 0 8px var(--border);
       margin: 8px;
@@ -336,7 +370,8 @@
     .xbtn svg { width: 11px; height: 11px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; }
     .xbtn.ok { background: var(--accent); color: #fff; }
     .sheet .rows { margin-top: 14px; display: grid; }
-    .sheet .rows div { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--hairline); color: var(--ink-2); }
+    .sheet .rows div { display: flex; justify-content: space-between; padding: 9px 0; color: var(--ink-2); }
+    .sheet .rows div + div { border-top: 1px solid var(--hairline); }
     .sheet .rows div b { color: var(--ink); font-weight: 500; }
     .field { margin-top: 14px; padding: 10px 12px; border-radius: 8px; background: var(--surface); font-weight: 500; }
     .field i { display: inline-block; width: 1.5px; height: 13px; margin-left: 1px; vertical-align: -2px; background: var(--accent); }
@@ -348,9 +383,9 @@
     .alert .msg { padding: 16px 14px 14px; }
     .alert .msg b { display: block; font-size: 13px; font-weight: 600; }
     .alert .msg span { display: block; margin-top: 2px; font-size: 11px; color: var(--ink-2); }
-    .alert .acts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(14, 16, 21, .12); }
+    .alert .acts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(15, 17, 21, .08); }
     .alert .acts span { padding: 10px 0; font-size: 13px; color: var(--accent); }
-    .alert .acts span + span { border-left: 1px solid rgba(14, 16, 21, .12); color: var(--destructive); font-weight: 600; }
+    .alert .acts span + span { border-left: 1px solid rgba(15, 17, 21, .08); color: var(--destructive); font-weight: 600; }
 
     .demos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .demo { position: relative; border-radius: var(--r-card); background: var(--surface); padding: 20px; display: grid; gap: 16px; align-content: space-between; min-height: 196px; }
@@ -396,18 +431,24 @@
     .gpu .no::before { background: var(--border); }
 
     /* 4. Flows */
-    .phones.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; }
-    .intent { padding: 22px 14px 0; display: grid; gap: 8px; }
+    .phones.two { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 28px 48px 24px; }
+    .intent { padding: 14px 14px 0; display: grid; gap: 8px; }
+    .quiz-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .quiz-back { font-size: 16px; line-height: 1; color: var(--ink-2); font-weight: 500; }
+    .quiz-track { flex: 1; height: 3px; border-radius: 999px; background: var(--surface); overflow: hidden; }
+    .quiz-fill { width: 45%; height: 100%; border-radius: 999px; background: var(--accent); }
     .intent h4 { font-size: 15px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; margin-bottom: 6px; }
-    .opt { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--border); font-weight: 500; }
+    .opt { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--border); font-weight: 500; }
     .opt.on { box-shadow: inset 0 0 0 1.5px var(--accent); }
     .opt .dot { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--border); }
     .opt.on .dot { box-shadow: inset 0 0 0 4px var(--accent); }
-    .cta { position: absolute; left: 14px; right: 14px; bottom: 30px; padding: 11px 0; border-radius: 999px; background: var(--accent); color: #fff; text-align: center; font-weight: 600; }
-    .quiet { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 10px; color: var(--ink-3); }
-    .plan small { display: block; font-size: 10.5px; color: var(--ink-3); font-weight: 400; }
+    .phones.two .phone { display: flex; flex-direction: column; }
+    .cta { margin: auto 14px 0; padding: 11px 0; border-radius: 999px; background: var(--accent); color: #fff; text-align: center; font-weight: 600; }
+    .cta:last-child { margin-bottom: 30px; }
+    .quiet { padding: 8px 0 12px; text-align: center; font-size: .84em; color: var(--ink-3); }
+    .plan small { display: block; font-size: .88em; color: var(--ink-3); font-weight: 400; }
     .plan .price { text-align: right; font-variant-numeric: tabular-nums; }
-    .trial { font-size: 10.5px; color: var(--ink-2); text-align: center; margin-top: 2px; }
+    .trial { font-size: .88em; color: var(--ink-2); text-align: center; margin-top: 2px; }
 
     .states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .state { border: 1px solid var(--border); border-radius: var(--r-card); padding: 16px; }
@@ -422,15 +463,14 @@
     .path li::before { content: counter(step); display: block; font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--ink-3); margin-bottom: 2px; }
     .path li span { display: block; font-size: 13px; font-weight: 400; color: var(--ink-2); }
 
-    .checks { list-style: none; counter-reset: chk; border-top: 1px solid var(--hairline); }
-    .checks li { counter-increment: chk; display: grid; grid-template-columns: 2rem minmax(0, 1fr); padding-block: 16px; border-bottom: 1px solid var(--hairline); }
-    .checks li::before { content: counter(chk); font-family: var(--font-mono); font-size: 13px; color: var(--accent); padding-top: 2px; }
+    .checks { list-style: none; counter-reset: chk; }
+    .checks li { counter-increment: chk; display: grid; grid-template-columns: 2rem minmax(0, 1fr); padding-block: 16px; }
+    .checks li::before { content: counter(chk); font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); padding-top: 2px; }
     .checks b { font-weight: 600; }
     .checks p { margin-top: 2px; color: var(--ink-2); font-size: 15px; text-wrap: pretty; }
 
     /* 5. Inspo */
-    .inspo { list-style: none; border-top: 1px solid var(--hairline); }
-    .inspo > li { border-bottom: 1px solid var(--hairline); }
+    .inspo { list-style: none; }
     .inspo a.row-link {
       display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline;
       padding-block: 16px;
@@ -443,12 +483,10 @@
     .samples a:hover { background: var(--surface-hover); }
 
     /* 6. DESIGN.md */
-    .md-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-    .md-head h2 { margin: 0; font-family: var(--font-mono); font-size: 22px; letter-spacing: -.02em; }
-    .md-head .actions { flex-wrap: wrap; }
+    .md-actions { flex-wrap: wrap; }
     .md-meta { margin-top: 6px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
     .md-preview {
-      margin-top: 24px; max-height: 640px; overflow: auto; overscroll-behavior: contain;
+      margin-top: 16px; max-height: 640px; overflow: auto; overscroll-behavior: contain;
       padding: 24px; border-radius: var(--r-card); background: var(--surface);
       font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7; color: var(--ink-2);
       white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2;
@@ -482,22 +520,24 @@
       .block + .block { margin-top: 48px; }
       .question { font-size: 24px; }
       .rules li, .inspo a.row-link { grid-template-columns: minmax(0, 1fr); }
-      .inspo .host { order: -1; }
       .apps { grid-template-columns: minmax(0, 1fr); }
       .palette { grid-template-columns: minmax(0, 1fr); gap: 8px; }
       .ruler-row { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 4px 12px; }
       .ruler-row p { grid-column: 1 / -1; }
+      .detail { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .dphone { max-width: 300px; margin-inline: auto; }
       .phones { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-      .phones.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .phones.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      .phone, .dphone { margin: 5px; box-shadow: 0 0 0 1px var(--border), 0 0 0 4px var(--surface), 0 0 0 5px var(--border); }
+      .dphone { margin-inline: auto; }
       .phone { max-width: 240px; }
-      .phones.two .phone { margin: 6px; border-radius: 26px; font-size: 10.5px; }
+      .phones.two .phone { border-radius: 26px; font-size: 10.5px; }
       .phones.two .island { width: 44px; height: 14px; margin-left: -22px; top: 8px; }
       .phones.two .status { padding: 9px 14px 0; font-size: 9px; }
       .demos { grid-template-columns: minmax(0, 1fr); }
       .states, .path { grid-template-columns: minmax(0, 1fr); }
       .md-preview { padding: 16px; font-size: 12px; max-height: 520px; }
-      .md-head .actions { width: 100%; }
-      .md-head .actions .btn { flex: 1 1 auto; }
+      .md-actions .btn { flex: 1 1 auto; }
     }
 
     @media (max-width: 400px) {
@@ -516,11 +556,17 @@
       .timer output { font-size: 26px; }
       .phones.two .phone { font-size: 9.5px; }
       .phones.two .intent h4 { font-size: 12.5px; }
+      .phones.two .intent { padding-top: 18px; gap: 6px; }
+      .phones.two .opt { padding: 8px 10px; }
       .concentric { flex-direction: column; align-items: flex-start; }
     }
 
     @media (max-width: 370px) {
       .raw span { display: none; }
+    }
+
+    @media (pointer: coarse) {
+      .tocnav a, .figma-link, .samples a, .menu button { min-height: 44px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -545,7 +591,7 @@
         </button>
         <a class="btn btn-download" href="/design/DESIGN.md" download="DESIGN.md" aria-label="Download DESIGN.md">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-          <span class="lbl">Download .md</span>
+          <span class="lbl">Download</span>
         </a>
         <a class="btn" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=56-2" target="_blank" rel="noopener">Figma <span class="arrow-out" aria-hidden="true">↗</span></a>
       </div>
@@ -558,12 +604,12 @@
       <p class="lede">The baseline for Pipedream Ventures products and new prototypes. When a product has its own DESIGN.md and tokens, that system wins.</p>
       <a class="raw" href="/design/DESIGN.md"><span>pipedream.ventures</span><b>/design/DESIGN.md</b></a>
       <nav class="tocnav" aria-label="Sections">
-        <a href="#bar"><span>01</span>The bar</a>
-        <a href="#foundations"><span>02</span>Foundations</a>
-        <a href="#interaction"><span>03</span>Interaction &amp; motion</a>
-        <a href="#flows"><span>04</span>Flows &amp; growth</a>
-        <a href="#inspo"><span>05</span>Inspo</a>
-        <a href="#markdown"><span>06</span>DESIGN.md</a>
+        <a href="#bar">The bar</a>
+        <a href="#foundations">Foundations</a>
+        <a href="#interaction">Interaction &amp; motion</a>
+        <a href="#flows">Onboarding, paywalls &amp; sharing</a>
+        <a href="#inspo">References</a>
+        <a href="#markdown">DESIGN.md</a>
       </nav>
     </section>
 
@@ -571,9 +617,8 @@
     <section class="section" id="bar" aria-labelledby="bar-title">
       <div class="container section-grid">
         <div class="section-head">
-          <div class="idx">01</div>
           <h2 id="bar-title">The bar</h2>
-          <a class="figma-link" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=56-2" target="_blank" rel="noopener">Overview in Figma ↗</a>
+          <a class="figma-link" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=56-2" target="_blank" rel="noopener">Open in Figma ↗</a>
         </div>
         <div>
           <div class="block">
@@ -586,7 +631,7 @@
               <li><b>Polish bar</b><p>Airbnb and Luma for polish, Linear for focused product UI, Apple for platform feel, Wabi and [untitled] for neutral canvases where content carries the color.</p></li>
               <li><b>Hierarchy before decoration</b><p>Solve type roles, spacing, alignment and contrast before adding borders, cards or color.</p></li>
               <li><b>One of each</b><p>One hero, one left edge, one primary color per screen.</p></li>
-              <li><b>Zero AI slop</b><p>Every element and line of copy earns its place. No filler titles, redundant subtitles, tracked all-caps eyebrows, one-sided accent bars, border rings or yellow washes.</p></li>
+              <li><b>Every element earns its place</b><p>If no one would miss a title, label, border or accent, cut it.</p></li>
               <li><b>Real content</b><p>Real photos, data and copy. Great art runs full bleed, behind the status bar and Dynamic Island too.</p></li>
             </ul>
           </div>
@@ -606,9 +651,8 @@
     <section class="section" id="foundations" aria-labelledby="foundations-title">
       <div class="container section-grid">
         <div class="section-head">
-          <div class="idx">02</div>
           <h2 id="foundations-title">Foundations</h2>
-          <a class="figma-link" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=18-2" target="_blank" rel="noopener">Foundations in Figma ↗</a>
+          <a class="figma-link" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=18-2" target="_blank" rel="noopener">Open in Figma ↗</a>
         </div>
         <div>
           <div class="block">
@@ -616,7 +660,7 @@
             <div class="swatches">
               <button class="swatch" type="button" data-copy="#FFFFFF"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><span class="role">Ground</span><span class="row"><code>--bg</code><span class="swap"><span>#FFFFFF</span><span class="is-done-label">Copied</span></span></span></div></button>
               <button class="swatch" type="button" data-copy="#F5F5F7"><div class="chip" style="background:#F5F5F7"></div><div class="meta"><span class="role">Surface</span><span class="row"><code>--surface</code><span class="swap"><span>#F5F5F7</span><span class="is-done-label">Copied</span></span></span></div></button>
-              <button class="swatch" type="button" data-copy="#E5E7EB"><div class="chip" style="background:#E5E7EB"></div><div class="meta"><span class="role">Hairline</span><span class="row"><code>--hairline</code><span class="swap"><span>#E5E7EB</span><span class="is-done-label">Copied</span></span></span></div></button>
+              <button class="swatch" type="button" data-copy="rgba(15,17,21,0.06)"><div class="chip" style="background:#F0F1F3"></div><div class="meta"><span class="role">Hairline</span><span class="row"><code>--hairline</code><span class="swap"><span>ink 6%</span><span class="is-done-label">Copied</span></span></span></div></button>
               <button class="swatch" type="button" data-copy="#D4D8E0"><div class="chip" style="background:#D4D8E0"></div><div class="meta"><span class="role">Border</span><span class="row"><code>--border</code><span class="swap"><span>#D4D8E0</span><span class="is-done-label">Copied</span></span></span></div></button>
               <button class="swatch" type="button" data-copy="#0F1115"><div class="chip" style="background:#0F1115"></div><div class="meta"><span class="role">Primary ink</span><span class="row"><code>--ink</code><span class="swap"><span>#0F1115</span><span class="is-done-label">Copied</span></span></span></div></button>
               <button class="swatch" type="button" data-copy="#525866"><div class="chip" style="background:#525866"></div><div class="meta"><span class="role">Secondary ink</span><span class="row"><code>--ink-2</code><span class="swap"><span>#525866</span><span class="is-done-label">Copied</span></span></span></div></button>
@@ -632,7 +676,7 @@
             <div class="palettes">
               <div class="palette"><b>Apple</b><div class="strip"><span class="on-light" style="background:#FFFFFF">#FFFFFF</span><span class="on-light" style="background:#F5F5F7">#F5F5F7</span><span class="on-dark" style="background:#1D1D1F">#1D1D1F</span><span class="on-dark" style="background:#0071E3">#0071E3</span></div></div>
               <div class="palette"><b>Linear</b><div class="strip"><span class="on-dark" style="background:#08090A">#08090A</span><span class="on-dark" style="background:#1C1C1F">#1C1C1F</span><span class="on-light" style="background:#F7F8F8">#F7F8F8</span><span class="on-dark" style="background:#5E6AD2">#5E6AD2</span></div></div>
-              <div class="palette"><b>Airbnb</b><div class="strip"><span class="on-light" style="background:#FFFFFF">#FFFFFF</span><span class="on-light" style="background:#F7F7F7">#F7F7F7</span><span class="on-dark" style="background:#222222">#222222</span><span class="on-dark" style="background:#FF385C">#FF385C</span></div></div>
+              <div class="palette"><b>Airbnb</b><div class="strip"><span class="on-light" style="background:#FFFFFF">#FFFFFF</span><span class="on-light" style="background:#F7F7F7">#F7F7F7</span><span class="on-dark" style="background:#222222">#222222</span><span class="on-ink" style="background:#FF385C">#FF385C</span></div></div>
               <div class="palette"><b>Wabi · [untitled]<span>Content is the color</span></b><div class="strip"><span class="on-light" style="background:#FFFFFF">#FFFFFF</span><span class="on-light" style="background:#F2F2F2">#F2F2F2</span><span class="on-dark" style="background:#111111">#111111</span><span class="art" role="img" aria-label="Photo"></span></div></div>
             </div>
           </div>
@@ -663,10 +707,48 @@
           </div>
 
           <div class="block">
+            <h3>Detail screen rhythm</h3>
+            <div class="detail">
+              <div class="dphone" role="img" aria-label="A post detail screen with each vertical gap marked: 16 hero to title, 8 title to metadata, 16 to the segmented control, 24 between sections, 12 between header and rows, 4 label to value and 28 to the bottom">
+                <div class="dhero"></div><div class="island"></div>
+                <div class="dbody">
+                  <i class="gap" style="height:16px" data-v="16"></i>
+                  <div class="dtitle">Morning loop with Ralph</div>
+                  <i class="gap" style="height:8px" data-v="8"></i>
+                  <div class="dmeta"><span class="tnum">2.4 mi · 48 min</span> · Today</div>
+                  <i class="gap" style="height:16px" data-v="16"></i>
+                  <div class="seg"><span class="on">Route</span><span>Photos</span></div>
+                  <i class="gap" style="height:24px" data-v="24"></i>
+                  <div class="dhead">Stops</div>
+                  <i class="gap" style="height:12px" data-v="12"></i>
+                  <div class="drow">Goodale Park<b class="tnum">0.6 mi</b></div>
+                  <i class="gap" style="height:12px" data-v="12"></i>
+                  <div class="drow">Italian Village<b class="tnum">1.4 mi</b></div>
+                  <i class="gap rule" style="height:24px" data-v="24"></i>
+                  <div class="dlabel">Weather</div>
+                  <i class="gap" style="height:4px" data-v="4"></i>
+                  <div class="drow"><b>52° and clear</b></div>
+                </div>
+                <i class="gap end" style="height:28px" data-v="28"></i>
+              </div>
+              <dl class="dspec">
+                <div><dt>Hero to title</dt><dd>16px</dd></div>
+                <div><dt>Title to metadata</dt><dd>8px</dd></div>
+                <div><dt>Metadata to actions</dt><dd>16px</dd></div>
+                <div><dt>Between sections</dt><dd>24px</dd></div>
+                <div><dt>Section header and sibling rows</dt><dd>12px</dd></div>
+                <div><dt>Label to value</dt><dd>4px</dd></div>
+                <div><dt>Last item to bottom safe area</dt><dd>24–32px</dd></div>
+              </dl>
+            </div>
+            <p class="note">Segmented controls and buttons keep native height. When spacing alone can’t separate two sections, add one faint inset hairline.</p>
+          </div>
+
+          <div class="block">
             <h3>Optical alignment</h3>
             <div class="pair">
-              <figure class="tile"><div class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.2-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg></div><figcaption>Box center<code>looks left</code></figcaption></figure>
-              <figure class="tile"><div class="play optical"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.2-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg></div><figcaption>Optical center<code>+1/10 right</code></figcaption></figure>
+              <figure class="tile"><div class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 4.8v14.4a1 1 0 0 0 1.52.85l11.6-7.2a1 1 0 0 0 0-1.7L6.72 3.95A1 1 0 0 0 5.2 4.8Z"/></svg></div><figcaption>Box center<code>looks left</code></figcaption></figure>
+              <figure class="tile"><div class="play optical"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 4.8v14.4a1 1 0 0 0 1.52.85l11.6-7.2a1 1 0 0 0 0-1.7L6.72 3.95A1 1 0 0 0 5.2 4.8Z"/></svg></div><figcaption>Optical center<code>nudged 1/10 right</code></figcaption></figure>
             </div>
           </div>
 
@@ -691,9 +773,8 @@
     <section class="section" id="interaction" aria-labelledby="interaction-title">
       <div class="container section-grid">
         <div class="section-head">
-          <div class="idx">03</div>
-          <h2 id="interaction-title">Interaction, motion &amp; native mobile</h2>
-          <a class="figma-link" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=18-18" target="_blank" rel="noopener">Components in Figma ↗</a>
+          <h2 id="interaction-title">Interaction &amp; motion</h2>
+          <a class="figma-link" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=18-18" target="_blank" rel="noopener">Open in Figma ↗</a>
         </div>
         <div>
           <div class="block">
@@ -769,7 +850,7 @@
                 <div class="demo-stage">
                   <div class="gpu"><span class="yes">transform</span><span class="no">height</span><span class="yes">opacity</span><span class="no">width</span><span></span><span class="no">top / left</span></div>
                 </div>
-                <div class="demo-cap"><b>GPU only, interruptible</b><code>prefers-reduced-motion</code></div>
+                <div class="demo-cap"><b>GPU only, interruptible</b><code>transform · opacity</code></div>
               </div>
             </div>
             <p class="note">Native platform motion first. Rapid toggles and tab switches stay instant or under 100ms. Never <code>scale(0)</code>, default <code>ease</code> or <code>linear</code>.</p>
@@ -778,7 +859,7 @@
           <div class="block">
             <h3>Native mobile</h3>
             <ul class="rules">
-              <li><b>Native components first</b><p>Native navigation, tab bars, sheets, alerts and pickers on iOS and Android, not hand-rolled web controls.</p></li>
+              <li><b>Native components and heights</b><p>Native navigation, tab bars, sheets, alerts and pickers on iOS and Android. Segments, buttons and inputs keep native height.</p></li>
               <li><b>Liquid Glass</b><p>Only on floating navigation and controls. Content stays solid. Never glass on glass.</p></li>
               <li><b>Semantic colors</b><p>Bind to system roles so Dark Mode and elevated sheets adapt.</p></li>
               <li><b>Dynamic Type</b><p>Reflow rows into stacks at large sizes. Check VoiceOver order and Reduce Transparency.</p></li>
@@ -794,9 +875,8 @@
     <section class="section" id="flows" aria-labelledby="flows-title">
       <div class="container section-grid">
         <div class="section-head">
-          <div class="idx">04</div>
           <h2 id="flows-title">Onboarding, paywalls &amp; sharing</h2>
-          <a class="figma-link" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=21-2" target="_blank" rel="noopener">Flows &amp; Growth in Figma ↗</a>
+          <a class="figma-link" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=21-2" target="_blank" rel="noopener">Open in Figma ↗</a>
         </div>
         <div>
           <div class="block">
@@ -806,6 +886,7 @@
                 <div class="phone" aria-hidden="true">
                   <div class="island"></div><div class="status"><span>9:41</span><span>100%</span></div>
                   <div class="intent">
+                    <div class="quiz-bar"><span class="quiz-back">‹</span><span class="quiz-track"><span class="quiz-fill"></span></span></div>
                     <h4>What do you want to make?</h4>
                     <div class="opt on">Song<span class="dot"></span></div>
                     <div class="opt">Beat<span class="dot"></span></div>
@@ -813,7 +894,7 @@
                   </div>
                   <div class="cta">Continue</div>
                 </div>
-                <figcaption><b>Screen 1: intent</b>No login, no wizard</figcaption>
+                <figcaption><b>Quiz</b>Only questions that change the result</figcaption>
               </figure>
               <figure class="phone-fig">
                 <div class="phone" aria-hidden="true">
@@ -831,9 +912,9 @@
               </figure>
             </div>
             <ul class="rules" style="margin-top:24px">
-              <li><b>No login before paywall</b><p>Reach value or pick an intent before an account.</p></li>
-              <li><b>Ask what changes the result</b><p>Fast, intent-first Screen 1. Skip setup wizards and filler explainers.</p></li>
-              <li><b>Never weekly billing</b><p>Clear price hierarchy and honest trial copy. No weekly-only dark patterns.</p></li>
+              <li><b>Canonical flow</b><p>Landing, sign-in, quiz, paywall with trial, then the app.</p></li>
+              <li><b>Quiz questions earn their place</b><p>Ask only what personalizes or improves the experience. Skip filler explainers.</p></li>
+              <li><b>Honest pricing</b><p>Clear price hierarchy, plain trial terms and one primary action. Yearly and monthly, never weekly-only.</p></li>
             </ul>
           </div>
 
@@ -849,7 +930,7 @@
           <div class="block">
             <h3>Recipient path</h3>
             <ol class="path">
-              <li>Link preview<span>The og image and title</span></li>
+              <li>Link preview<span>Preview image and title</span></li>
               <li>Signed-out landing<span>Works without the app</span></li>
               <li>First action<span>Play, open or reply</span></li>
             </ol>
@@ -859,7 +940,7 @@
           <div class="block">
             <h3>Pre-ship checks</h3>
             <ol class="checks">
-              <li><div><b>Unseen real-world input</b><p>Feed messy content you didn’t write. Predict the right answer first, then verify every line.</p></div></li>
+              <li><div><b>Real input</b><p>Test with content you didn’t write: long names, odd dates, rotated photos. Know the right answer before you look.</p></div></li>
               <li><div><b>State, undo and reload</b><p>Two edits, undo the second, edit an earlier item, reload. Nothing drifts. Failed storage never says Saved.</p></div></li>
               <li><div><b>Export fidelity</b><p>The downloaded, copied or shared output matches the live screen after an edit.</p></div></li>
               <li><div><b>Two widths and a 4× crop</b><p>First use, mid-interaction and result at 320×568 and 390×844. Crop in on icon buttons and tight rows.</p></div></li>
@@ -873,9 +954,8 @@
     <section class="section" id="inspo" aria-labelledby="inspo-title">
       <div class="container section-grid">
         <div class="section-head">
-          <div class="idx">05</div>
-          <h2 id="inspo-title">Inspo &amp; references</h2>
-          <a class="figma-link" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=14-2" target="_blank" rel="noopener">Inspo in Figma ↗</a>
+          <h2 id="inspo-title">References</h2>
+          <a class="figma-link" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=14-2" target="_blank" rel="noopener">Open in Figma ↗</a>
         </div>
         <div>
           <ul class="inspo">
@@ -892,6 +972,12 @@
                 <a href="https://developer.apple.com/documentation/swiftui/landmarks-building-a-swiftui-multiplatform-app" target="_blank" rel="noopener">Landmarks</a>
               </div>
             </li>
+            <li>
+              <a class="row-link" href="https://m3.material.io/" target="_blank" rel="noopener"><span class="inspo-name">Material 3 (Android)</span><p>Native Android components, navigation, sheets, motion and adaptive layouts.</p><span class="host">m3.material.io ↗</span></a>
+              <div class="samples">
+                <a href="https://github.com/android/nowinandroid" target="_blank" rel="noopener">Now in Android</a>
+              </div>
+            </li>
             <li><a class="row-link" href="https://www.useronboard.com" target="_blank" rel="noopener"><span class="inspo-name">Samuel Hulick</span><p>Value Paths: what brought someone in, their first useful result, and why they came back or shared.</p><span class="host">useronboard.com ↗</span></a></li>
           </ul>
         </div>
@@ -900,22 +986,22 @@
 
     <!-- 06 DESIGN.md -->
     <section class="section" id="markdown" aria-labelledby="markdown-title">
-      <div class="container">
-        <div class="md-head">
-          <div>
-            <h2 id="markdown-title">DESIGN.md</h2>
-            <p class="md-meta" id="md-meta">pipedream.ventures/design/DESIGN.md</p>
-          </div>
-          <div class="actions">
+      <div class="container section-grid">
+        <div class="section-head">
+          <h2 id="markdown-title">DESIGN.md</h2>
+          <p class="md-meta" id="md-meta">pipedream.ventures/design/DESIGN.md</p>
+        </div>
+        <div>
+          <div class="actions md-actions">
             <button class="btn btn-primary" type="button" data-copy-md>
-              <span class="swap" aria-live="polite"><span>Copy Markdown</span><span class="is-done-label" aria-hidden="true">Copied</span><span class="is-error-label" aria-hidden="true">Copy failed</span></span>
+              <span class="swap" aria-live="polite"><span>Copy DESIGN.md</span><span class="is-done-label" aria-hidden="true">Copied</span><span class="is-error-label" aria-hidden="true">Copy failed</span></span>
             </button>
             <a class="btn" href="/design/DESIGN.md" download="DESIGN.md">Download</a>
             <a class="btn" href="/design/DESIGN.md">Open raw <span class="arrow-out" aria-hidden="true">↗</span></a>
           </div>
+          <pre class="md-preview" id="md-preview" tabindex="0" aria-label="DESIGN.md contents">Loading DESIGN.md…</pre>
+          <noscript><p class="note">Open <a class="link" href="/design/DESIGN.md">/design/DESIGN.md</a> for the Markdown.</p></noscript>
         </div>
-        <pre class="md-preview" id="md-preview" tabindex="0" aria-label="DESIGN.md contents">Loading DESIGN.md…</pre>
-        <noscript><p class="note">Open <a class="link" href="/design/DESIGN.md">/design/DESIGN.md</a> for the Markdown.</p></noscript>
       </div>
     </section>
   </main>
@@ -986,6 +1072,8 @@
         clearTimeout(el._t);
         el._t = setTimeout(() => el.classList.remove("is-done", "is-error"), 1600);
       }
+
+      document.querySelectorAll("[data-copy]").forEach((el) => { el.title = "Copy " + el.dataset.copy; });
 
       document.addEventListener("click", (e) => {
         const mdBtn = e.target.closest("[data-copy-md]");
