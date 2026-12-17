@@ -157,17 +157,23 @@ body {
   font-weight: 500;
 }
 .intro {
-  display: grid;
-  grid-template-columns: minmax(0, .87fr) minmax(0, 1.45fr);
-  max-width: 890px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 9%;
+  max-width: 560px;
+  text-align: center;
 }
-.founder img { width: 215px; height: auto; rotate: -3deg; margin-bottom: 12px; }
-h1 { font: 600 38px/1.2 var(--font-marker); letter-spacing: -.04em; overflow-wrap: break-word; min-width: 0; }
-.founder p { margin-top: 4px; }
-.expertise { margin: 10px 0 14px; font-size: 15px; color: var(--ink-2); text-wrap: pretty; }
-.profile a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.studio { display: flex; flex-direction: column; align-items: center; }
+.studio .hero-seal-btn { margin-bottom: 18px; }
+.studio .hero-seal-btn img { width: 132px; height: auto; display: block; }
+h1 { font: 600 42px/1.15 var(--font-marker); letter-spacing: -.04em; overflow-wrap: break-word; min-width: 0; }
+.studio p { margin-top: 10px; font-size: 16px; color: var(--ink-2); text-wrap: balance; }
+.founder { display: flex; align-items: center; gap: 12px; margin-top: clamp(40px, 8svh, 72px); text-align: left; font-size: 13px; color: var(--ink-2); }
+.founder img { width: 52px; height: auto; rotate: -3deg; }
+.founder b { display: block; font-weight: 600; color: var(--ink); font-size: 14px; }
+.founder:hover b { color: var(--accent-hover); }
+.projects .tiles { column-gap: 14px; width: min(100%, 520px); }
+.projects { margin-top: clamp(36px, 7svh, 60px); width: 100%; display: flex; flex-direction: column; align-items: center; }
 h2 { font: 500 24px/1.35 var(--font-marker); color: var(--accent-hover); position: relative; width: fit-content; }
 h2 svg { position: absolute; top: 100%; width: 100%; stroke: currentColor; stroke-width: 1.5; fill: none; }
 h2 path { stroke-dasharray: 360; animation: sketch 1.3s var(--ease) both; }
@@ -344,15 +350,14 @@ h2 path { stroke-dasharray: 360; animation: sketch 1.3s var(--ease) both; }
   .socials svg { width: 16px; height: 16px; }
   .site-footer .bar, .site-footer .bar span:last-child { font-size: 12px; min-height: 42px; display: flex; align-items: center; }
   .landing main { padding-block: 18px; }
-  .intro { display: block; }
-  .founder { display: flex; align-items: center; gap: 16px; }
-  .founder img { width: 28%; margin: 0; }
-  h1 { font-size: 27px; }
-  .founder p { font-size: 14px; }
+  .studio .hero-seal-btn img { width: 108px; }
+  h1 { font-size: 32px; }
+  .studio p { font-size: 15px; }
   .expertise { margin: 14px 0 8px; font-size: 14px; }
-  .projects { margin-top: 28px; }
+  .projects { margin-top: 34px; }
   h2 { font-size: 20px; }
   .tiles { margin: 14px -6px 0; }
+  .projects .tiles { column-gap: 4px; width: calc(100% + 12px); }
   .tiles a { font-size: 11px; line-height: 1.2; }
   .tiles img { width: 39px; }
   .github { margin-top: 22px; }
@@ -361,7 +366,6 @@ h2 path { stroke-dasharray: 360; animation: sketch 1.3s var(--ease) both; }
 }
 @media (max-width: 370px) {
   .bar, .email { font-size: 13px; }
-  .founder p { font-size: 12px; }
   .tiles a { font-size: 10px; }
 }
 @media (max-height: 680px) {
