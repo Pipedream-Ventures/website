@@ -10,6 +10,11 @@ Seth Miller, founder and CEO of Rapchat. Consulting in apps, product, growth, da
 - AllTails: https://alltailsapp.com/
 - Mangia: https://mangia.love/
 
+## Design
+
+- Pipedream Design System: https://pipedream.ventures/design/
+- DESIGN.md (Markdown for agents): https://pipedream.ventures/design/DESIGN.md
+
 ## Contact
 
 - Website: https://pipedream.ventures
