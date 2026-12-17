@@ -39,8 +39,8 @@
       --hairline: rgba(15, 17, 21, 0.04);
       --border: #d4d8e0;
       --ink: #0f1115;
-      --ink-2: #525866;
-      --ink-3: #687082;
+      --ink-2: #4d4d4d;
+      --ink-3: #737373;
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
       --on-accent: #ffffff;
@@ -57,7 +57,7 @@
       --font-marker: "Shantell Sans", cursive;
 
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-      --container: 780px;
+      --container: 680px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -75,8 +75,9 @@
     body {
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.55;
+      font-size: 15.5px;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
     }
@@ -153,61 +154,58 @@
     }
 
     /* Hero */
-    .hero { padding-block: 88px 64px; }
+    .hero { padding-block: 56px 40px; }
     h1 {
-      font-size: 56px; line-height: 1.04; font-weight: 600; letter-spacing: -.045em;
+      font-size: 38px; line-height: 1.1; font-weight: 600; letter-spacing: -.035em;
       text-wrap: balance;
     }
-    .lede { margin-top: 20px; max-width: 620px; font-size: 19px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+    .lede { margin-top: 14px; max-width: 580px; font-size: 16.5px; line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
     .raw {
       display: inline-flex; align-items: center;
-      margin-top: 24px; min-height: 44px; padding: 0 14px;
+      margin-top: 20px; min-height: 40px; padding: 0 12px;
       border-radius: var(--r-control); background: var(--surface);
-      font-family: var(--font-mono); font-size: 13.5px; color: var(--ink-2);
+      font-family: var(--font-mono); font-size: 13px; color: var(--ink-2);
       overflow-wrap: anywhere;
     }
     .raw b { font-weight: 500; color: var(--ink); }
-    .tocnav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 48px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+    .tocnav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 28px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
     .tocnav a { display: inline-flex; align-items: center; min-height: 32px; }
 
     /* Sections */
-    .section { padding-block: 64px; border-top: 1px solid var(--hairline); }
-    .section-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .section { padding-block: 48px; border-top: 1px solid var(--hairline); }
+    .section-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; }
-    h2 { font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+    h2 { font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
     .figma-link { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: 13px; font-weight: 500; color: var(--ink-3); }
     .figma-link:hover { color: var(--accent-hover); }
-    .block + .block { margin-top: 56px; }
-    h3 { font-size: 18px; line-height: 1.3; font-weight: 600; letter-spacing: -.02em; }
-    .block > h3 + * { margin-top: 18px; }
-    .note { margin-top: 16px; font-size: 14px; color: var(--ink-3); text-wrap: pretty; }
+    .block + .block { margin-top: 40px; }
+    h3 { font-size: 15px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+    .block > h3 + * { margin-top: 14px; }
+    .note { margin-top: 14px; font-size: 14px; color: var(--ink-3); text-wrap: pretty; }
     .link { color: var(--accent); font-weight: 500; }
 
     /* Overview */
-    .rules { list-style: none; }
-    .rules li {
-      display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 4px 24px;
-      padding-block: 16px;
-    }
-    .rules li + li, .ruler-row + .ruler-row, .checks li + li, .inspo > li + li, .dspec div + div { border-top: 1px solid var(--hairline); }
-    .rules li:first-child, .checks li:first-child, .inspo > li:first-child .row-link { padding-top: 0; }
-    .rules b { font-weight: 600; letter-spacing: -.01em; }
-    .rules p { color: var(--ink-2); text-wrap: pretty; }
+    .rules { list-style: none; display: grid; gap: 16px; }
+    .rules li { display: block; padding: 0; }
+    .ruler-row + .ruler-row, .checks li + li, .inspo > li + li, .dspec div + div { border-top: 1px solid var(--hairline); }
+    .checks li:first-child, .inspo > li:first-child .row-link { padding-top: 0; }
+    .rules b { display: block; font-size: 15px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); margin-bottom: 2px; }
+    .rules p { font-size: 15px; line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
     .rules .by { color: var(--ink-3); }
-    .apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .apps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .app {
-      display: flex; align-items: center; gap: 14px; padding: 16px;
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px;
       border: 1px solid var(--border); border-radius: var(--r-card);
       transition: transform .16s var(--ease-out), border-color .16s ease;
     }
     .app:active { transform: scale(0.97); }
     .app img {
-      width: 48px; height: 48px; border-radius: 23%; flex: none;
-      box-shadow: 0 3px 8px #09214419, 0 0 0 1px #14264c0d;
+      width: 40px; height: 40px; border-radius: 23%; flex: none;
+      box-shadow: 0 2px 6px #09214414, 0 0 0 1px #14264c0d;
       transition: transform .25s var(--ease-out);
     }
-    .app b { display: block; font-weight: 600; letter-spacing: -.015em; }
-    .app span { display: block; font-size: 13px; color: var(--ink-3); }
+    .app b { display: block; font-size: 15px; font-weight: 600; letter-spacing: -.015em; }
+    .app span { display: block; font-size: 13.5px; color: var(--ink-3); }
 
     /* 2. Foundations: swatches */
     .swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -526,11 +524,11 @@
     /* 5. Inspo */
     .inspo { list-style: none; }
     .inspo a.row-link {
-      display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline;
-      padding-block: 16px;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 16px; align-items: baseline;
+      padding-block: 14px;
     }
-    .inspo-name { font-weight: 600; letter-spacing: -.01em; transition: color .16s ease; }
-    .inspo p { color: var(--ink-2); text-wrap: pretty; }
+    .inspo-name { font-size: 15px; font-weight: 600; letter-spacing: -.01em; transition: color .16s ease; }
+    .inspo p { grid-column: 1 / -1; font-size: 14.5px; color: var(--ink-2); text-wrap: pretty; }
     .inspo .host { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); white-space: nowrap; }
     .samples { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 16px; }
     .samples a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--surface); font-size: 13px; font-weight: 500; }
@@ -663,7 +661,7 @@
         <a href="#overview">Overview</a>
         <a href="#foundations">Foundations</a>
         <a href="#interaction">Interaction &amp; motion</a>
-        <a href="#flows">Onboarding, paywalls &amp; sharing</a>
+        <a href="#flows">Flows</a>
         <a href="#inspo">References</a>
         <a href="#markdown">DESIGN.md</a>
       </nav>
@@ -678,7 +676,6 @@
         </div>
         <div>
           <div class="block">
-            <h3>Baseline rules</h3>
             <ul class="rules">
               <li><b>Single task per screen</b><p>One primary action per view. Keep chrome out of the way so content leads. <span class="by">Nick Babich</span></p></li>
               <li><b>Reference level</b><p>Airbnb and Luma for consumer polish, Linear for dense product UI, Apple for iOS and macOS conventions, Wabi and [untitled] for neutral canvases.</p></li>
