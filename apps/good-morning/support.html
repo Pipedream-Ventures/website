@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Good Morning Help</title>
+  <meta name="description" content="Answers about Good Morning's alarms: volume, sound, Snooze and your morning page.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    :root { --page: #FFFFFF; --ink: #15151A; --secondary: #6B6B73; --hairline: #E4E4E8; }
+    @media (prefers-color-scheme: dark) { :root { --page: #0F0F12; --ink: #F5F5F2; --secondary: #A0A0A8; --hairline: #2A2A30; } }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; background: var(--page); color: var(--ink); font-family: -apple-system, system-ui, sans-serif; line-height: 1.6; }
+    main { max-width: 680px; margin: 0 auto; padding: 4rem 1rem; }
+    a { color: var(--ink); text-underline-offset: 2px; }
+    h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.125rem; font-weight: 600; margin: 2rem 0 0.5rem; }
+    p, li { color: var(--secondary); }
+    p { margin-bottom: 1rem; }
+    ol { margin: 0 0 1rem 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    strong { color: var(--ink); font-weight: 600; }
+    .updated { margin-bottom: 2.5rem; }
+    section { border-top: 1px solid var(--hairline); }
+    section:first-of-type { border-top: 0; }
+    footer { margin-top: 3rem; font-size: 0.875rem; color: var(--secondary); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Good Morning Help</h1>
+    <p class="updated">Last updated December 17, 2026</p>
+
+    <section id="no-sound">
+      <h2>My alarm showed up but I didn't hear it.</h2>
+      <p>Update to the latest version first. Earlier test builds started their sounds very softly. Since build 55, every sound can be heard from its first second.</p>
+      <p>Next, check your alarm volume. In Good Morning, tap <strong>Alarm volume</strong> under the sounds, then <strong>Ring a test alarm</strong>. It rings three seconds later at the same volume your alarm will use.</p>
+      <p>If it still doesn't ring, email <a href="mailto:seth@pipedream.ventures">seth@pipedream.ventures</a>. Tell us your iOS version and whether an Apple Watch is paired with your iPhone.</p>
+    </section>
+
+    <section id="volume">
+      <h2>How do I make the alarm louder or quieter?</h2>
+      <p>Good Morning rings at your iPhone's alarm volume, like the Clock app. An app can't play an alarm louder than that setting, so the volume is set in iOS.</p>
+      <ol>
+        <li>Open <strong>Settings</strong>, then <strong>Sounds &amp; Haptics</strong>.</li>
+        <li>On iOS 27, find <strong>Alarms and Timers</strong>, turn off <strong>Match Ringtone Volume</strong> and move its slider.</li>
+        <li>On iOS 26, move the <strong>Ringtone and Alerts</strong> slider. This also changes your ringtone.</li>
+      </ol>
+      <p>Then ring a test alarm from <strong>Alarm volume</strong> to hear the new level.</p>
+    </section>
+
+    <section id="silent">
+      <h2>Will it ring on Silent, in a Focus or while I'm using another app?</h2>
+      <p>Yes. Alarms ring through Silent and every Focus, on a locked phone, and after the app is closed or the phone restarts. If you're using another app, the alarm appears as a banner at the top of the screen with Snooze and Stop.</p>
+    </section>
+
+    <section id="fade-in">
+      <h2>What does fade-in do?</h2>
+      <p>Each sound starts soft and rises to full volume over 8, 16 or 24 seconds. Choose the length when you edit an alarm. It never starts silent.</p>
+    </section>
+
+    <section id="snooze">
+      <h2>I keep hitting Snooze by accident.</h2>
+      <p>Set Snooze to <strong>Off</strong> when you edit the alarm. The alarm then shows only Stop. To change it for new alarms, go to <strong>Settings</strong>, then <strong>New alarms</strong>, then <strong>Snooze</strong>.</p>
+    </section>
+
+    <section id="after-snooze">
+      <h2>How do I get to my morning page after Snooze?</h2>
+      <p>Stop the alarm when it rings again, or tap <strong>Rise and shine</strong> on the Lock Screen card while it's snoozed. Either one opens Good Morning on your horoscope and today's good news.</p>
+    </section>
+
+    <section id="cut-off">
+      <h2>Why is my alarm's message cut off?</h2>
+      <p>The iPhone's alarm banner fits about 22 characters. A longer line you write shows in full inside Good Morning, and the banner says "Good morning." instead.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Still need help?</h2>
+      <p>Email <a href="mailto:seth@pipedream.ventures">seth@pipedream.ventures</a>. Our <a href="privacy.html">privacy policy</a> explains what the app does with your data.</p>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Pipedream Ventures LLC</p>
+    </footer>
+  </main>
+</body>
+</html>
