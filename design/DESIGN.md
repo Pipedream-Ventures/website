@@ -101,6 +101,9 @@ Rules:
 - **Content vs. Liquid Glass (iOS 26+):** Keep content solid and quiet; reserve Liquid Glass strictly for floating navigation and controls above content (tab bars, toolbars, action pills). Never put glass on content cards or stack glass on glass.
 - **Semantic colors & Dark Mode:** Bind to semantic system roles (`primary`/`secondary`/`tertiary` labels, `systemBackground`, `groupedBackground`) rather than hardcoded hex so Dark Mode and elevated sheets adapt cleanly.
 - **Dynamic Type & accessibility:** Reflow horizontal rows into vertical stacks at larger text sizes instead of truncating inside fixed-height boxes; verify VoiceOver order and `Reduce Transparency` fallbacks.
+- **Safe areas, keyboard & floating-bar clearance:** Never let the Dynamic Island, home indicator, or soft keyboard clip a control; keep primary CTAs reachable above the keyboard while typing (`keyboardLayoutGuide` / `imePadding`) and add bottom scroll padding so the last row clears floating tab bars.
+- **Async & long-running jobs:** For AI renders, uploads, or exports, keep the user unblocked, show clear status, survive app backgrounding, and never lose the draft or double-submit.
+- **Real Android platform feel (Material 3):** Respect Android edge-to-edge system bars, predictive system back gesture (never trap Back inside custom modals), and native touch ripples instead of faking iOS chrome on Android.
 - **Subtle haptics:** Pair native controls with subtle system haptics on meaningful state changes.
 
 ---
