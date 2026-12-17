@@ -91,11 +91,15 @@ Rules:
 - **Dividers and edges:** Use proximity and hierarchy before adding boxes. Favor crisp `1px` low-contrast borders or tight micro-shadows over muddy drop shadows. Horizontal dividers must be **very, very faint** (`rgba(15,17,21,0.06)` / `#F0F1F3` inset hairline, aligned to content) — never strong or dark gray rules.
 - **Apple platform references:** Study live SwiftUI patterns in [Food Truck (Spacing & Large Text)](https://developer.apple.com/documentation/swiftui/food-truck-building-a-swiftui-multiplatform-app), [Backyard Birds (Tabs & Sidebars)](https://developer.apple.com/documentation/swiftui/backyard-birds-sample), and [Landmarks (Menus & Motion)](https://developer.apple.com/documentation/swiftui/landmarks-building-a-swiftui-multiplatform-app).
 
-### Native Mobile (iOS & Android)
-- **Native components & heights first:** Lean on native platform build systems on both iOS and Android: native navigation, tab bars, sheets, alerts, and pickers instead of hand-rolling custom web-style controls. Respect native iOS minimum heights on controls and segmented controls — never squash segments, buttons, or inputs below standard native proportions (`44pt` minimum touch target).
+### Native Platforms & Web Foundations (iOS · Android · Web)
+- **Lean on real primitives first:**
+  - **iOS:** Native SwiftUI / UIKit (Apple HIG) — native navigation, tab bars, sheets, alerts, and pickers. Respect native iOS minimum heights on controls and segmented controls (`44pt` minimum touch target).
+  - **Android:** Native Jetpack Compose / Material 3 — edge-to-edge system bars, predictive system back gesture (never trap Back inside custom modals), and native touch ripples instead of faking iOS chrome.
+  - **Web:** Lean on **shadcn/ui** (Radix / Base UI primitives + Tailwind) for accessible dialogs, popovers, menus, sheets, focus traps, and keyboard support — styled with the product's own tokens rather than hand-rolling custom primitives.
 - **Navigation & views (Home · Gallery · List · Detail):** Use a native tab bar (3–5 destinations) for top-level views and native push navigation (`‹` back) for detail screens. Pick **Cards / Home** for browsing rich items (photo + title + quiet meta), **Gallery / Grid** when artwork leads (2–3 columns, minimal chrome), **List** for fast scanning of dense items (thumbnail + title + subtitle, ultra-faint `4%` inset hairlines), and **Detail** for full-bleed hero + actions + structured sections.
 - **No grabber handles on sheets:** Never show grabber pills on sheets; simple modal sheets that dismiss by tapping outside, swiping, or tapping `✕` are enough. Keep one consistent `✕` button size (`32pt` visual circle, `44pt` hit target) and consistent sheet padding (`16px` edge, `24px` title-to-content) across every screen.
-- **Modal `✕` button placement (Apple HIG):** Put `✕` **top-right** on dismiss-only sheets and modals; put `✕` (or `Cancel`) **top-left** whenever a primary confirm action (`✓` / `Save` / `Done`) owns top-right.
+- **No vertical scroll bars:** Always hide vertical scroll indicators on scroll views (`.scrollIndicators(.hidden)` / `showsIndicators: false` in SwiftUI; hide scrollbars on mobile web).
+- **Modal `✕` button placement (Apple HIG):** Titleless compact half-sheets (like Create pickers) omit the empty nav bar and floating `✕` so content sits tight to the top edge (tap the dimmed scrim or swipe down to dismiss). Titled and full-height sheets put `✕` **top-right** when dismiss-only, or **top-left** (or `Cancel`) whenever a primary confirm action (`✓` / `Save` / `Done`) owns top-right.
 - **Errors — native alerts or full-screen states (no inline errors):** Avoid inline field errors and validate-as-you-type red text. Use a native centered alert (`UIAlertController` style) to explain simple errors clearly, and a calm full-screen error state with explanation and Retry for bigger failures.
 - **Confirm destructive or important actions:** Use a native alert or centered alert modal that names the action (e.g., `"Delete this song?"` with `Cancel` and `Delete`).
 - **Content vs. Liquid Glass (iOS 26+):** Keep content solid and quiet; reserve Liquid Glass strictly for floating navigation and controls above content (tab bars, toolbars, action pills). Never put glass on content cards or stack glass on glass.
@@ -103,7 +107,6 @@ Rules:
 - **Dynamic Type & accessibility:** Reflow horizontal rows into vertical stacks at larger text sizes instead of truncating inside fixed-height boxes; verify VoiceOver order and `Reduce Transparency` fallbacks.
 - **Safe areas, keyboard & floating-bar clearance:** Never let the Dynamic Island, home indicator, or soft keyboard clip a control; keep primary CTAs reachable above the keyboard while typing (`keyboardLayoutGuide` / `imePadding`) and add bottom scroll padding so the last row clears floating tab bars.
 - **Async & long-running jobs:** For AI renders, uploads, or exports, keep the user unblocked, show clear status, survive app backgrounding, and never lose the draft or double-submit.
-- **Real Android platform feel (Material 3):** Respect Android edge-to-edge system bars, predictive system back gesture (never trap Back inside custom modals), and native touch ripples instead of faking iOS chrome on Android.
 - **Subtle haptics:** Pair native controls with subtle system haptics on meaningful state changes.
 
 ---
