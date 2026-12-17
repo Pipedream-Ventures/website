@@ -1,0 +1,144 @@
+# Pipedream Ventures — Design System & Craft Guide
+
+**Canonical Figma (`Pipedream Design System`):** [Overview](https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=56-2) · [Foundations](https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=18-2) · [Components](https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=18-18) · [Flows & Growth](https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=21-2) · [Inspo](https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=14-2)
+
+Scope: Baseline design standard for Pipedream Ventures products and new prototypes. When an existing product has its own `DESIGN.md` and tokens, that product's system wins; flag conflicts instead of silently overriding them.
+
+---
+
+## 1. The Bar
+
+Start every screen with one sentence: **who is the user, what is the main object, and what is the next action?**
+
+- **One screen, one task (Nick Babich):** Give every screen one clear primary job and strip away chrome so the content itself is the interface ("Invisible UI").
+- **Polish bar:** Airbnb and Luma for polish, Linear for focused product UI, Apple for platform feel, Wabi and [untitled] for neutral canvases where content carries the color.
+- **Hierarchy before decoration:** Solve type roles, spacing, alignment, and contrast before adding borders, cards, or color.
+- **One hero, one left edge, one primary color per screen.**
+- **Zero AI slop:** Every element and line of copy must earn its place. No filler titles, redundant subtitles, tracked all-caps eyebrows, one-sided accent bars, border rings, or yellow washes.
+- **Real content:** Real photos, real data, real copy. Let great art run full bleed, including behind the status bar and Dynamic Island on iPhone.
+
+---
+
+## 2. Color & Surfaces (Baseline Defaults)
+
+Keep the palette calm and neutral so artwork, photography, and user content do the work of making the screen feel alive.
+
+| Role | Token | Value | Usage |
+| --- | --- | --- | --- |
+| Ground | `--bg` | `#FFFFFF` | True bright white canvas (dark only when the activity calls for it) |
+| Surface | `--surface` | `#F5F5F7` | Subtle fills, segmented tracks, inputs, quiet chips |
+| Hairline | `--hairline` | `#E5E7EB` | Internal dividers only where spacing alone cannot separate |
+| Border | `--border` | `#D4D8E0` | Crisp 1px card and control edges |
+| Primary Ink | `--ink` | `#0F1115` | Titles, primary copy, active icons |
+| Secondary Ink | `--ink-2` | `#525866` | Supporting copy, secondary labels |
+| Muted Ink | `--ink-3` | `#6E7687` | Timestamps, metadata, hints |
+| Primary Accent | `--accent` | `#2563EB` | Sole action color per product (replace with the product's brand accent) |
+| Frosted Glass | `--glass` | `rgba(255,255,255,0.84)` | Floating nav and controls only (`blur(20px) saturate(180%)`) |
+
+Rules:
+- One primary accent color per product. Never assign per-feature accent colors.
+- No tinted pill washes on repeated list values (quantities, tags, inline numbers). Use crisp ink weight contrast (`600` next to `400`) and subtle underline or hover feedback instead.
+- No decorative gradients, neon glows, or muddy gray-on-gray contrast.
+- Show selection with a clear mark, weight, or crisp border rather than graying out everything else.
+
+---
+
+## 3. Typography
+
+- **System fonts** at default tracking unless the product's `DESIGN.md` specifies otherwise (SF Pro on iOS/macOS, Geist or clean sans on web).
+- **Three clear roles per screen:** Screen Title, Primary Content / Values, Quiet Metadata.
+- **Weights a step apart:** Pair Regular (`400`) next to Semibold (`600`). Two semibolds side by side compete.
+- **Tabular numerals:** Always apply `font-variant-numeric: tabular-nums` to live counters, prices, timers, and measurements so digits never jitter. Format numbers for humans (clean fractions, sensible rounding), never raw floats.
+- **Sentence case everywhere.** Never oversize body copy, prompts, captions, or CTAs.
+- **Consistency:** Same kind of thing gets the same style everywhere (all list rows, all chips, all section headers).
+
+---
+
+## 4. Spacing, Grid & Optical Alignment
+
+If a screen feels off, check **spacing first, then weight**.
+
+### 4/8 Spacing Scale (Measured by Visible Baseline)
+
+| Token | Value | Where to use |
+| --- | --- | --- |
+| `--space-1` | `4px` | Label to the value directly underneath (tight group) |
+| `--space-3` | `12px` | Sibling rows and side-by-side controls |
+| `--space-4` | `16px` | Screen edge inset, inside cards, title to content |
+| `--space-6` | `24px` | Between sections, sheet/modal title to content, bottom safe area / above keyboard |
+
+Rules:
+- **Measure visible gaps, not code padding.** A 44pt tap target or avatar box adds hidden slack; verify the actual distance between baselines in the screenshot.
+- **Proximity:** Gap between groups must be at least 2× the gap inside a group. When unsure, go up one token step.
+- **One left edge:** Every section shares the same left and right inset. Never center a block over left-aligned content.
+- **Optical alignment:** Center glyphs, icons, and labels on both axes inside buttons and rows (verify on a 4× crop). Nudge asymmetric glyphs like play triangles ~1/10 right. Icons never touch their container edge. Close `X` sits top-right in line with the title.
+
+---
+
+## 5. Geometry, Controls & Platform Feel
+
+- **Matched & concentric shapes:** Use capsules (`999px`) for true pills, circles for round icon buttons, and a consistent rounded-rect scale (`6px` chips/badges, `8px` buttons/inputs, `12px` cards/sheets). Nested corners follow `outerRadius = innerRadius + padding` so cards and inner controls look concentric instead of pinched.
+- **Touch, pointer & inputs:** Every interactive target is at least `44×44 pt` (use invisible hit-area expansion on compact inline controls). Mobile inputs are at least `16px` font size so iOS Safari never auto-zooms on focus. Gate hover effects to `@media (hover: hover) and (pointer: fine)`. On desktop web, every clickable element shows `cursor: pointer`.
+- **Responsive composition:** Verify both `320×568` and `390×844` on mobile with zero clipping or horizontal overflow. Give desktop its own composition rather than stretching a phone layout.
+- **Dividers and edges:** Use proximity and hierarchy before adding boxes. Favor crisp `1px` low-contrast borders or tight micro-shadows over muddy drop shadows. When a divider is needed, use a thin, inset hairline aligned to the content.
+- **Apple platform references:** Study live SwiftUI patterns in [Food Truck (Spacing & Large Text)](https://developer.apple.com/documentation/swiftui/food-truck-building-a-swiftui-multiplatform-app), [Backyard Birds (Tabs & Sidebars)](https://developer.apple.com/documentation/swiftui/backyard-birds-sample), and [Landmarks (Menus & Motion)](https://developer.apple.com/documentation/swiftui/landmarks-building-a-swiftui-multiplatform-app).
+
+### Native Mobile (iOS & Android)
+- **Native components first:** Lean on native platform build systems on both iOS and Android: native navigation, tab bars, sheets, alerts, and pickers instead of hand-rolling custom web-style controls.
+- **No grabber handles on sheets:** Never show grabber pills on sheets; close with `✕` or a swipe.
+- **Modal `✕` button placement (Apple HIG):** Put `✕` **top-right** on dismiss-only sheets and modals; put `✕` (or `Cancel`) **top-left** whenever a primary confirm action (`✓` / `Save` / `Done`) owns top-right.
+- **Confirm destructive or important actions:** Use a native alert or centered alert modal that names the action (e.g., `"Delete this song?"` with `Cancel` and `Delete`).
+- **Content vs. Liquid Glass (iOS 26+):** Keep content solid and quiet; reserve Liquid Glass strictly for floating navigation and controls above content (tab bars, toolbars, action pills). Never put glass on content cards or stack glass on glass.
+- **Semantic colors & Dark Mode:** Bind to semantic system roles (`primary`/`secondary`/`tertiary` labels, `systemBackground`, `groupedBackground`) rather than hardcoded hex so Dark Mode and elevated sheets adapt cleanly.
+- **Dynamic Type & accessibility:** Reflow horizontal rows into vertical stacks at larger text sizes instead of truncating inside fixed-height boxes; verify VoiceOver order and `Reduce Transparency` fallbacks.
+- **Subtle haptics:** Pair native controls with subtle system haptics on meaningful state changes.
+
+---
+
+## 6. Domain Model, First Use & Motion
+
+### Domain Model First (Before UI)
+Before laying out a screen, write down the 3–5 non-negotiable invariants of the job:
+1. What messy, real-world inputs will people actually paste, upload, or enter?
+2. What values must transform together, and what values must **never** be transformed blindly (temperatures, times, labels, IDs, setup steps)?
+3. What stays invariant under reordering, undo, reload, or screen-size changes?
+4. **Single source of truth:** Live preview, saved state, and exported output must derive from the exact same data model and math.
+
+### First Use & Direct Manipulation
+- **Open on something worth touching:** Give a beginner a realistic starting point they can manipulate immediately — no empty form wall, no setup wizard unless the answer changes the result.
+- **Separate demo from user work:** Keep the starter example cleanly separate so the user's first paste, upload, or edit never mixes into the demo.
+- **Edit the result directly:** Let people tap or drag the artifact itself and watch dependent values update live (see [Opal](https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=40-2) and [\[untitled\]](https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=37-2)).
+- **Save automatically:** Every change persists immediately; reopening restores exact state, selection, and progress.
+
+### Motion & Interaction Craft
+- **Native platform motion first:** On iOS and Android, default to native platform motion (navigation, sheets, transitions) — add custom animation only when it earns its keep.
+- **Physical press feedback:** Scale buttons and interactive cards slightly on press (`scale(0.97)`) so taps feel immediate; keep button widths fixed during loading or state swaps so nothing shifts horizontally.
+- **Anchored entrances:** Popovers, sheets, and menus enter from `scale(0.95)` + `opacity: 0` (never `scale(0)`) with `transform-origin` anchored to the trigger.
+- **Real easing & speed:** Track drags directly under the finger; use a strong custom ease-out (`cubic-bezier(0.23, 1, 0.32, 1)`, ~200ms) for entrances/exits — never default CSS `ease` or `linear`. High-frequency actions (keyboard nav, rapid toggles, tab switches) stay instant or ≤100ms.
+- **GPU-only & interruptible:** Animate only `transform` and `opacity` (never `height`/`width`/`top`/`left`), stay interruptible mid-flight, respect `prefers-reduced-motion`, and skip redundant confirmation banners when the updated UI already proves the action worked.
+- Primary actions respond immediately and prevent duplicate effects.
+
+---
+
+## 7. Onboarding, Paywalls & Sharing
+
+### Onboarding & Paywalls
+- **No login before paywall:** Let people reach value or intent selection before asking for an account.
+- **Ask only what changes the experience:** Open with a fast, intent-first Screen 1; skip setup wizards and filler explainers.
+- **One primary offer & CTA:** Show clear price hierarchy, honest trial copy, one primary action, and quiet secondary links (Restore, Terms). Never copy weekly-only dark patterns.
+
+### Sharing & Growth
+Follow the full Value Path from creator to recipient ([Flows & Growth in Figma](https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=21-2)):
+- **Distinguish Save, Share, and Sent:** Downloading a file or copying a link is never "Sent".
+- **Self-contained exports:** An exported file, image, or text note must let someone finish their job without the app.
+- **Recipient flow:** Check the link preview (`og`), the signed-out landing screen, and the recipient's first action.
+
+---
+
+## 8. Pre-Ship Verification (Look Before You Show)
+
+Run these four checks before showing any screen or build:
+1. **Unseen real-world input:** Feed in messy content you did not write for your parser (headers, fractions, ranges, edge dates, rotated photos). Predict the exact right answer first and verify every line.
+2. **State, undo, and reload:** Make two edits, undo the second, edit an earlier item while active/paused, reload, and verify nothing drifted. Handle failed storage cleanly without claiming "Saved".
+3. **Export fidelity:** Verify the downloaded, copied, or shared output matches the live screen 1:1 after an edit. Invalidate stale exports immediately on change.
+4. **Two-width visual & 4× crop check:** Screenshot first use, mid-interaction, and result at `320×568` and `390×844` (touch + keyboard). Crop in on icon buttons and tight rows to verify optical centering, 44pt targets, focus traps, and clean wrapping.

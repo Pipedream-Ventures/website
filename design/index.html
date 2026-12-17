@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Pipedream Design System</title>
+  <meta name="description" content="The design baseline for Pipedream Ventures products: color, type, spacing, motion, native mobile, onboarding, paywalls and sharing. Fetch it as Markdown at /design/DESIGN.md.">
+  <link rel="canonical" href="https://pipedream.ventures/design/">
+  <link rel="alternate" type="text/markdown" href="https://pipedream.ventures/design/DESIGN.md" title="DESIGN.md">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pipedream Ventures">
+  <meta property="og:title" content="Pipedream Design System">
+  <meta property="og:description" content="Color, type, spacing, motion, native mobile, onboarding, paywalls and sharing. One DESIGN.md for people and agents.">
+  <meta property="og:image" content="https://pipedream.ventures/assets/brand/pipedream-og-1200x630.png?v=11">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://pipedream.ventures/design/">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pipedream Design System">
+  <meta name="twitter:description" content="Color, type, spacing, motion, native mobile, onboarding, paywalls and sharing. One DESIGN.md for people and agents.">
+  <meta name="twitter:image" content="https://pipedream.ventures/assets/brand/pipedream-og-1200x630.png?v=11">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Shantell+Sans:wght@500&display=swap" rel="stylesheet">
+  <link rel="preload" href="/design/DESIGN.md" as="fetch" type="text/markdown" crossorigin="anonymous">
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f4f5f7;
+      --surface-hover: #ebedf1;
+      --hairline: #e6e8ee;
+      --border: #d5d9e2;
+      --ink: #0e1015;
+      --ink-2: #4e5564;
+      --ink-3: #687082;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --on-accent: #ffffff;
+      --sel-bg: rgba(37, 99, 235, 0.14);
+      --glass: rgba(255, 255, 255, 0.84);
+      --destructive: #e5342b;
+
+      --r-chip: 6px;
+      --r-control: 8px;
+      --r-card: 12px;
+
+      --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-marker: "Shantell Sans", cursive;
+
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --container: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      min-width: 320px;
+      background: var(--bg);
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+      color-scheme: light;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    ::selection { background: var(--sel-bg); color: var(--ink); }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    code, .mono { font-family: var(--font-mono); font-size: .92em; }
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    .skip-link {
+      position: fixed; z-index: 100; top: 12px; left: 12px;
+      padding: 12px 16px; border-radius: var(--r-control);
+      background: var(--ink); color: var(--on-accent);
+      font-size: 14px; font-weight: 500;
+      transform: translateY(-200%);
+    }
+    .skip-link:focus { transform: none; }
+
+    .container { width: min(100% - 48px, var(--container)); margin-inline: auto; }
+
+    /* Top bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .bar { display: flex; align-items: center; gap: 12px; min-height: 64px; }
+    .back {
+      display: flex; align-items: center; gap: 8px;
+      min-height: 44px; margin-right: auto;
+      font-size: 15px; font-weight: 600; letter-spacing: -.02em;
+      white-space: nowrap;
+    }
+    .back img { width: 30px; height: 30px; }
+    .back .arrow { color: var(--ink-3); font-weight: 500; transition: transform .2s var(--ease-out); }
+    .actions { display: flex; align-items: center; gap: 8px; }
+
+    .btn {
+      position: relative;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 36px; padding: 0 14px;
+      border: 1px solid var(--border); border-radius: var(--r-control);
+      background: var(--bg); color: var(--ink);
+      font-size: 14px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap;
+      transition: transform .16s var(--ease-out), background-color .16s ease, border-color .16s ease;
+    }
+    .btn::before { content: ""; position: absolute; inset: -4px; }
+    .btn:active { transform: scale(0.97); }
+    .btn svg { width: 16px; height: 16px; flex: none; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .btn .arrow-out { color: var(--ink-3); }
+
+    /* Fixed-width label swap: every state shares one grid cell */
+    .swap { display: inline-grid; }
+    .swap > span { grid-area: 1 / 1; text-align: center; transition: opacity .16s ease, transform .2s var(--ease-out); }
+    .swap > .is-done-label, .swap > .is-error-label { opacity: 0; transform: translateY(4px); }
+    .is-done .swap > span:first-child, .is-error .swap > span:first-child { opacity: 0; transform: translateY(-4px); }
+    .is-done .swap > .is-done-label { opacity: 1; transform: none; }
+    .is-error .swap > .is-error-label { opacity: 1; transform: none; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .back:hover .arrow { transform: translateX(-3px); }
+      .back:hover { color: var(--accent-hover); }
+      .btn:hover { background: var(--surface); }
+      .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+      .link:hover, .inspo a:hover .inspo-name, .tocnav a:hover { color: var(--accent-hover); }
+      .swatch:hover .chip { transform: translateY(-2px); }
+      .app:hover img { transform: translateY(-3px) rotate(-4deg); }
+    }
+
+    /* Hero */
+    .hero { padding-block: 88px 64px; }
+    h1 {
+      font-size: 56px; line-height: 1.04; font-weight: 600; letter-spacing: -.045em;
+      text-wrap: balance;
+    }
+    .lede { margin-top: 20px; max-width: 620px; font-size: 19px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+    .raw {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 24px; min-height: 44px; padding: 0 14px;
+      border-radius: var(--r-control); background: var(--surface);
+      font-family: var(--font-mono); font-size: 13.5px; color: var(--ink-2);
+      overflow-wrap: anywhere;
+    }
+    .raw b { font-weight: 500; color: var(--ink); }
+    .tocnav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 48px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+    .tocnav a { display: inline-flex; align-items: center; min-height: 32px; gap: 8px; }
+    .tocnav span { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); font-weight: 400; }
+
+    /* Sections */
+    .section { padding-block: 72px; border-top: 1px solid var(--hairline); }
+    .section-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; }
+    .section-head { position: sticky; top: 96px; align-self: start; }
+    .idx { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+    h2 { margin-top: 6px; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+    .figma-link { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; margin-top: 8px; font-size: 13px; font-weight: 500; color: var(--ink-3); }
+    .figma-link:hover { color: var(--accent-hover); }
+    .block + .block { margin-top: 64px; }
+    h3 { font-size: 17px; font-weight: 600; letter-spacing: -.015em; }
+    .block > h3 + * { margin-top: 16px; }
+    .note { margin-top: 16px; font-size: 14px; color: var(--ink-3); text-wrap: pretty; }
+    .link { color: var(--accent); font-weight: 500; }
+
+    /* 1. The bar */
+    .question { font-size: 32px; line-height: 1.22; font-weight: 500; letter-spacing: -.03em; text-wrap: balance; max-width: 760px; }
+    .rules { list-style: none; border-top: 1px solid var(--hairline); }
+    .rules li {
+      display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 4px 24px;
+      padding-block: 16px; border-bottom: 1px solid var(--hairline);
+    }
+    .rules b { font-weight: 600; letter-spacing: -.01em; }
+    .rules p { color: var(--ink-2); text-wrap: pretty; }
+    .rules .by { color: var(--ink-3); }
+    .apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .app {
+      display: flex; align-items: center; gap: 14px; padding: 16px;
+      border: 1px solid var(--border); border-radius: var(--r-card);
+      transition: transform .16s var(--ease-out), border-color .16s ease;
+    }
+    .app:active { transform: scale(0.97); }
+    .app img {
+      width: 48px; height: 48px; border-radius: 23%; flex: none;
+      box-shadow: 0 3px 8px #09214419, 0 0 0 1px #14264c0d;
+      transition: transform .25s var(--ease-out);
+    }
+    .app b { display: block; font-weight: 600; letter-spacing: -.015em; }
+    .app span { display: block; font-size: 13px; color: var(--ink-3); }
+
+    /* 2. Foundations: swatches */
+    .swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .swatch {
+      display: block; width: 100%; padding: 8px 8px 12px; text-align: left;
+      border: 1px solid var(--border); border-radius: var(--r-card); background: var(--bg);
+      transition: transform .16s var(--ease-out), border-color .16s ease;
+    }
+    .swatch:active { transform: scale(0.97); }
+    .swatch .chip {
+      position: relative; height: 72px; border-radius: 6px; overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(14, 16, 21, .08);
+      transition: transform .2s var(--ease-out);
+    }
+    .swatch .meta { display: grid; gap: 2px; padding: 10px 4px 0; }
+    .swatch .role { font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+    .swatch .row { display: flex; justify-content: space-between; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+    .swatch .row .swap { color: var(--ink-2); }
+    .swatch .row .swap > span { text-align: right; }
+    .swatch.is-done { border-color: var(--accent); }
+    .swatch .is-done-label { color: var(--accent); }
+    .glass-chip { background: url("/apps/alltails/img/card-photo.webp") center 34% / cover; }
+    .glass-chip::after {
+      content: ""; position: absolute; inset: 22px 14px 14px;
+      border-radius: 999px; background: var(--glass);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 4px 12px rgba(9, 33, 68, .12);
+    }
+
+    .palettes { display: grid; gap: 16px; }
+    .palette { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 16px; align-items: center; }
+    .palette b { font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+    .palette b span { display: block; font-size: 12px; font-weight: 400; color: var(--ink-3); }
+    .strip { display: grid; grid-template-columns: 3fr 3fr 3fr 1.4fr; height: 56px; border-radius: var(--r-card); overflow: hidden; border: 1px solid rgba(14, 16, 21, .1); }
+    .strip span {
+      display: flex; align-items: flex-end; padding: 8px 10px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0;
+    }
+    .strip .on-dark { color: rgba(255, 255, 255, .72); }
+    .strip .on-light { color: rgba(14, 16, 21, .55); }
+    .strip .art { background: url("/apps/alltails/img/card-photo.webp") center 34% / cover; }
+
+    /* Type */
+    .specimen { border-radius: var(--r-card); background: var(--surface); padding: 24px; }
+    .spec-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 12px; }
+    .spec-row + .spec-row { border-top: 1px solid var(--hairline); }
+    .spec-row .tag { flex: none; font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+    .t-title { font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -.03em; }
+    .t-content { font-size: 16px; }
+    .t-content b { font-weight: 600; }
+    .t-meta { font-size: 13px; color: var(--ink-3); }
+    .timers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .timer { border: 1px solid var(--border); border-radius: var(--r-card); padding: 16px; }
+    .timer output { display: block; font-size: 32px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+    .timer .prop { font-variant-numeric: proportional-nums; }
+    .timer span { display: block; margin-top: 6px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+    .timer.good span { color: var(--accent); }
+
+    /* Spacing */
+    .ruler { display: grid; border-top: 1px solid var(--hairline); }
+    .ruler-row {
+      display: grid; grid-template-columns: 6.5rem 9.5rem minmax(0, 1fr); gap: 16px; align-items: center;
+      padding-block: 14px; border-bottom: 1px solid var(--hairline);
+    }
+    .ruler-row code { color: var(--ink-2); font-size: 12.5px; }
+    .ruler-row .bar-wrap { display: flex; align-items: center; gap: 10px; }
+    .ruler-row .bar-wrap i { display: block; height: 20px; border-radius: 3px; background: var(--accent); opacity: .9; }
+    .ruler-row .bar-wrap span { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+    .ruler-row p { font-size: 14px; color: var(--ink-2); }
+
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .tile { border-radius: var(--r-card); background: var(--surface); padding: 24px 16px 16px; display: grid; justify-items: center; gap: 14px; text-align: center; }
+    .tile figcaption { font-size: 13px; color: var(--ink-2); }
+    .tile figcaption code { display: block; color: var(--ink-3); font-size: 12px; }
+    .play {
+      position: relative; width: 72px; height: 72px; border-radius: 50%;
+      background: var(--ink); display: grid; place-items: center;
+    }
+    .play::before { content: ""; position: absolute; inset: 8px 50%; width: 1px; background: rgba(255, 255, 255, .28); }
+    .play svg { width: 26px; height: 26px; fill: #fff; position: relative; }
+    .play.optical svg { transform: translateX(2.6px); }
+
+    .radii { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .radii .tile { padding-top: 28px; }
+    .r-demo { display: grid; place-items: center; height: 56px; }
+    .r-chip { padding: 4px 10px; border-radius: 6px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--border); font-size: 12px; font-weight: 500; }
+    .r-btn { padding: 10px 16px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 500; }
+    .r-card { width: 84px; height: 56px; border-radius: 12px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--border); }
+    .r-pill { padding: 8px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 500; }
+    .concentric { margin-top: 12px; display: flex; align-items: center; gap: 20px; padding: 16px; border-radius: var(--r-card); border: 1px solid var(--border); }
+    .nest { flex: none; padding: 4px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+    .nest span { display: block; padding: 10px 18px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 500; }
+    .concentric p { font-size: 14px; color: var(--ink-2); }
+    .concentric code { color: var(--ink); }
+
+    /* 3. Interaction: phones */
+    .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .phone-fig { display: grid; gap: 12px; justify-items: center; }
+    .phone-fig figcaption { font-size: 13px; color: var(--ink-2); text-align: center; text-wrap: balance; }
+    .phone-fig figcaption b { display: block; font-weight: 600; color: var(--ink); }
+    .phone {
+      position: relative; width: 100%; max-width: 220px; aspect-ratio: 9 / 18.5;
+      border-radius: 34px; background: var(--bg); overflow: hidden;
+      box-shadow: 0 0 0 1px var(--border), 0 0 0 7px var(--surface), 0 0 0 8px var(--border);
+      margin: 8px;
+      font-size: 12px;
+    }
+    .phone .status { display: flex; justify-content: space-between; padding: 12px 22px 0; font-size: 11px; font-weight: 600; }
+    .phone .island { position: absolute; top: 9px; left: 50%; width: 62px; height: 18px; margin-left: -31px; border-radius: 999px; background: var(--ink); }
+    .phone .content { padding: 18px 16px 0; display: grid; gap: 8px; }
+    .phone .ph { height: 10px; border-radius: 4px; background: var(--surface); }
+    .phone .ph.art { height: 92px; border-radius: 12px; background: url("/apps/alltails/img/card-photo.webp") center 36% / cover; }
+    .phone .ph.w60 { width: 60%; }
+    .scrim { position: absolute; inset: 0; background: rgba(14, 16, 21, .32); }
+    .sheet {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 62%;
+      background: var(--bg); border-radius: 22px 22px 0 0; padding: 14px 14px 0;
+    }
+    .sheet-bar { display: grid; grid-template-columns: 28px minmax(0, 1fr) 28px; align-items: center; gap: 6px; }
+    .sheet-bar .t { grid-column: 2; text-align: center; font-weight: 600; font-size: 12.5px; }
+    .sheet-bar.left-title { grid-template-columns: minmax(0, 1fr) 28px; }
+    .sheet-bar.left-title .t { grid-column: 1; text-align: left; font-size: 15px; letter-spacing: -.02em; }
+    .xbtn { width: 28px; height: 28px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; color: var(--ink-2); }
+    .xbtn svg { width: 11px; height: 11px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; }
+    .xbtn.ok { background: var(--accent); color: #fff; }
+    .sheet .rows { margin-top: 14px; display: grid; }
+    .sheet .rows div { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--hairline); color: var(--ink-2); }
+    .sheet .rows div b { color: var(--ink); font-weight: 500; }
+    .field { margin-top: 14px; padding: 10px 12px; border-radius: 8px; background: var(--surface); font-weight: 500; }
+    .field i { display: inline-block; width: 1.5px; height: 13px; margin-left: 1px; vertical-align: -2px; background: var(--accent); }
+    .alert {
+      position: absolute; left: 50%; top: 50%; width: 76%; transform: translate(-50%, -50%);
+      border-radius: 16px; background: rgba(246, 246, 248, .96); text-align: center; overflow: hidden;
+      box-shadow: 0 12px 32px rgba(9, 33, 68, .18);
+    }
+    .alert .msg { padding: 16px 14px 14px; }
+    .alert .msg b { display: block; font-size: 13px; font-weight: 600; }
+    .alert .msg span { display: block; margin-top: 2px; font-size: 11px; color: var(--ink-2); }
+    .alert .acts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(14, 16, 21, .12); }
+    .alert .acts span { padding: 10px 0; font-size: 13px; color: var(--accent); }
+    .alert .acts span + span { border-left: 1px solid rgba(14, 16, 21, .12); color: var(--destructive); font-weight: 600; }
+
+    .demos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .demo { position: relative; border-radius: var(--r-card); background: var(--surface); padding: 20px; display: grid; gap: 16px; align-content: space-between; min-height: 196px; }
+    .demo-stage { display: grid; place-items: center; min-height: 92px; }
+    .demo-cap { display: grid; gap: 2px; font-size: 13px; color: var(--ink-2); }
+    .demo-cap b { font-weight: 600; color: var(--ink); }
+    .demo-cap code { font-size: 12px; color: var(--ink-3); }
+    .press { height: 44px; padding: 0 22px; border-radius: var(--r-control); background: var(--ink); color: #fff; font-weight: 500; font-size: 14px; transition: transform .16s var(--ease-out); }
+    .press:active { transform: scale(0.97); }
+
+    .ease-stage { display: grid; gap: 14px; width: 100%; }
+    .curve { width: 100%; height: 64px; }
+    .curve path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+    .curve line { stroke: var(--border); stroke-width: 1; }
+    .track-row { display: flex; align-items: center; gap: 12px; }
+    .track { position: relative; flex: 1; height: 20px; border-radius: 999px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
+    .runner { position: absolute; top: 2px; left: 2px; width: calc(100% - 20px); height: 16px; transition: transform 200ms var(--ease-out); }
+    .runner::before { content: ""; position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); }
+    .track.is-end .runner { transform: translateX(100%); }
+    .mini-btn { height: 32px; padding: 0 12px; border-radius: var(--r-control); background: var(--bg); box-shadow: inset 0 0 0 1px var(--border); font-size: 13px; font-weight: 500; transition: transform .16s var(--ease-out); position: relative; }
+    .mini-btn::before { content: ""; position: absolute; inset: -6px; }
+    .mini-btn:active { transform: scale(0.97); }
+
+    .pop-wrap { position: relative; }
+    .menu {
+      position: absolute; top: 0; left: calc(100% + 8px); width: 148px; z-index: 3;
+      padding: 4px; border-radius: 12px; background: var(--bg);
+      box-shadow: 0 0 0 1px var(--border), 0 10px 28px rgba(9, 33, 68, .14);
+      transform-origin: left top;
+      opacity: 0; transform: scale(0.95); visibility: hidden;
+      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s linear 200ms;
+    }
+    .menu.is-open { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+    .menu button { display: flex; width: 100%; align-items: center; min-height: 32px; padding: 0 10px; border-radius: 8px; font-size: 13.5px; font-weight: 500; text-align: left; }
+    .menu button:hover, .menu button:focus-visible { background: var(--surface); outline: none; }
+    .demo.pop .demo-stage { place-items: start; }
+
+    .gpu { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; font-family: var(--font-mono); font-size: 13px; }
+    .gpu span { display: flex; align-items: center; gap: 8px; }
+    .gpu .yes::before, .gpu .no::before { content: ""; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .gpu .yes::before { background: var(--accent); }
+    .gpu .no { color: var(--ink-3); text-decoration: line-through; text-decoration-color: rgba(104, 112, 130, .5); }
+    .gpu .no::before { background: var(--border); }
+
+    /* 4. Flows */
+    .phones.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; }
+    .intent { padding: 22px 14px 0; display: grid; gap: 8px; }
+    .intent h4 { font-size: 15px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; margin-bottom: 6px; }
+    .opt { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--border); font-weight: 500; }
+    .opt.on { box-shadow: inset 0 0 0 1.5px var(--accent); }
+    .opt .dot { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--border); }
+    .opt.on .dot { box-shadow: inset 0 0 0 4px var(--accent); }
+    .cta { position: absolute; left: 14px; right: 14px; bottom: 30px; padding: 11px 0; border-radius: 999px; background: var(--accent); color: #fff; text-align: center; font-weight: 600; }
+    .quiet { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 10px; color: var(--ink-3); }
+    .plan small { display: block; font-size: 10.5px; color: var(--ink-3); font-weight: 400; }
+    .plan .price { text-align: right; font-variant-numeric: tabular-nums; }
+    .trial { font-size: 10.5px; color: var(--ink-2); text-align: center; margin-top: 2px; }
+
+    .states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .state { border: 1px solid var(--border); border-radius: var(--r-card); padding: 16px; }
+    .state b { display: flex; align-items: center; gap: 8px; font-weight: 600; letter-spacing: -.01em; }
+    .state b svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .state p { margin-top: 6px; font-size: 14px; color: var(--ink-2); text-wrap: pretty; }
+    .state.sent { border-color: var(--accent); }
+    .state.sent b { color: var(--accent); }
+
+    .path { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: step; }
+    .path li { counter-increment: step; padding: 14px 16px; border-radius: var(--r-card); background: var(--surface); font-weight: 500; font-size: 15px; }
+    .path li::before { content: counter(step); display: block; font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--ink-3); margin-bottom: 2px; }
+    .path li span { display: block; font-size: 13px; font-weight: 400; color: var(--ink-2); }
+
+    .checks { list-style: none; counter-reset: chk; border-top: 1px solid var(--hairline); }
+    .checks li { counter-increment: chk; display: grid; grid-template-columns: 2rem minmax(0, 1fr); padding-block: 16px; border-bottom: 1px solid var(--hairline); }
+    .checks li::before { content: counter(chk); font-family: var(--font-mono); font-size: 13px; color: var(--accent); padding-top: 2px; }
+    .checks b { font-weight: 600; }
+    .checks p { margin-top: 2px; color: var(--ink-2); font-size: 15px; text-wrap: pretty; }
+
+    /* 5. Inspo */
+    .inspo { list-style: none; border-top: 1px solid var(--hairline); }
+    .inspo > li { border-bottom: 1px solid var(--hairline); }
+    .inspo a.row-link {
+      display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline;
+      padding-block: 16px;
+    }
+    .inspo-name { font-weight: 600; letter-spacing: -.01em; transition: color .16s ease; }
+    .inspo p { color: var(--ink-2); text-wrap: pretty; }
+    .inspo .host { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+    .samples { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 16px; }
+    .samples a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--surface); font-size: 13px; font-weight: 500; }
+    .samples a:hover { background: var(--surface-hover); }
+
+    /* 6. DESIGN.md */
+    .md-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .md-head h2 { margin: 0; font-family: var(--font-mono); font-size: 22px; letter-spacing: -.02em; }
+    .md-head .actions { flex-wrap: wrap; }
+    .md-meta { margin-top: 6px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+    .md-preview {
+      margin-top: 24px; max-height: 640px; overflow: auto; overscroll-behavior: contain;
+      padding: 24px; border-radius: var(--r-card); background: var(--surface);
+      font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7; color: var(--ink-2);
+      white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2;
+    }
+    .md-preview .h { color: var(--ink); font-weight: 500; }
+
+    .site-footer { border-top: 1px solid var(--hairline); margin-top: 24px; }
+    .site-footer .bar { justify-content: space-between; min-height: 64px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+    .site-footer .bar span:last-child { font-family: var(--font-marker); }
+
+    @media (max-width: 960px) {
+      .section-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .section-head { position: static; }
+      .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .radii { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .container { width: min(100% - 32px, 560px); }
+      .bar { gap: 8px; min-height: 56px; }
+      .back-label { display: none; }
+      .back img { width: 28px; height: 28px; }
+      .btn { height: 36px; padding: 0 11px; font-size: 13px; }
+      .btn-download .lbl { display: none; }
+      .btn-download { width: 36px; padding: 0; }
+      .hero { padding-block: 48px 40px; }
+      h1 { font-size: 38px; }
+      .lede { font-size: 17px; }
+      .tocnav { margin-top: 32px; gap: 0 16px; }
+      .section { padding-block: 48px; }
+      .block + .block { margin-top: 48px; }
+      .question { font-size: 24px; }
+      .rules li, .inspo a.row-link { grid-template-columns: minmax(0, 1fr); }
+      .inspo .host { order: -1; }
+      .apps { grid-template-columns: minmax(0, 1fr); }
+      .palette { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .ruler-row { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 4px 12px; }
+      .ruler-row p { grid-column: 1 / -1; }
+      .phones { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .phones.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .phone { max-width: 240px; }
+      .phones.two .phone { margin: 6px; border-radius: 26px; font-size: 10.5px; }
+      .phones.two .island { width: 44px; height: 14px; margin-left: -22px; top: 8px; }
+      .phones.two .status { padding: 9px 14px 0; font-size: 9px; }
+      .demos { grid-template-columns: minmax(0, 1fr); }
+      .states, .path { grid-template-columns: minmax(0, 1fr); }
+      .md-preview { padding: 16px; font-size: 12px; max-height: 520px; }
+      .md-head .actions { width: 100%; }
+      .md-head .actions .btn { flex: 1 1 auto; }
+    }
+
+    @media (max-width: 400px) {
+      .container { width: min(100% - 28px, 560px); }
+      .bar { gap: 6px; }
+      .actions { gap: 6px; }
+      .btn { padding: 0 10px; }
+      .btn-download { padding: 0; }
+      .back .arrow { display: none; }
+      h1 { font-size: 34px; }
+      .swatches { gap: 8px; }
+      .swatch .row { flex-direction: column; gap: 0; }
+      .swatch .row .swap > span { text-align: left; }
+      .specimen { padding: 16px; }
+      .spec-row { flex-direction: column; gap: 2px; }
+      .timer output { font-size: 26px; }
+      .phones.two .phone { font-size: 9.5px; }
+      .phones.two .intent h4 { font-size: 12.5px; }
+      .concentric { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 370px) {
+      .raw span { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container bar">
+      <a class="back" href="/" aria-label="Pipedream Ventures home">
+        <span class="arrow" aria-hidden="true">←</span>
+        <img src="/assets/brand/pipedream-mark-128.png?v=4" width="30" height="30" alt="">
+        <span class="back-label">Pipedream Ventures</span>
+      </a>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" data-copy-md>
+          <span class="swap" aria-live="polite"><span>Copy DESIGN.md</span><span class="is-done-label" aria-hidden="true">Copied</span><span class="is-error-label" aria-hidden="true">Copy failed</span></span>
+        </button>
+        <a class="btn btn-download" href="/design/DESIGN.md" download="DESIGN.md" aria-label="Download DESIGN.md">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
+          <span class="lbl">Download .md</span>
+        </a>
+        <a class="btn" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=56-2" target="_blank" rel="noopener">Figma <span class="arrow-out" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" aria-labelledby="title">
+      <h1 id="title">Pipedream Design System</h1>
+      <p class="lede">The baseline for Pipedream Ventures products and new prototypes. When a product has its own DESIGN.md and tokens, that system wins.</p>
+      <a class="raw" href="/design/DESIGN.md"><span>pipedream.ventures</span><b>/design/DESIGN.md</b></a>
+      <nav class="tocnav" aria-label="Sections">
+        <a href="#bar"><span>01</span>The bar</a>
+        <a href="#foundations"><span>02</span>Foundations</a>
+        <a href="#interaction"><span>03</span>Interaction &amp; motion</a>
+        <a href="#flows"><span>04</span>Flows &amp; growth</a>
+        <a href="#inspo"><span>05</span>Inspo</a>
+        <a href="#markdown"><span>06</span>DESIGN.md</a>
+      </nav>
+    </section>
+
+    <!-- 01 The bar -->
+    <section class="section" id="bar" aria-labelledby="bar-title">
+      <div class="container section-grid">
+        <div class="section-head">
+          <div class="idx">01</div>
+          <h2 id="bar-title">The bar</h2>
+          <a class="figma-link" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=56-2" target="_blank" rel="noopener">Overview in Figma ↗</a>
+        </div>
+        <div>
+          <div class="block">
+            <p class="question">Who is the user, what is the main object, and what is the next action?</p>
+          </div>
+          <div class="block">
+            <h3>Principles</h3>
+            <ul class="rules">
+              <li><b>One screen, one task</b><p>Give every screen one primary job and strip away chrome so the content is the interface. <span class="by">Nick Babich</span></p></li>
+              <li><b>Polish bar</b><p>Airbnb and Luma for polish, Linear for focused product UI, Apple for platform feel, Wabi and [untitled] for neutral canvases where content carries the color.</p></li>
+              <li><b>Hierarchy before decoration</b><p>Solve type roles, spacing, alignment and contrast before adding borders, cards or color.</p></li>
+              <li><b>One of each</b><p>One hero, one left edge, one primary color per screen.</p></li>
+              <li><b>Zero AI slop</b><p>Every element and line of copy earns its place. No filler titles, redundant subtitles, tracked all-caps eyebrows, one-sided accent bars, border rings or yellow washes.</p></li>
+              <li><b>Real content</b><p>Real photos, data and copy. Great art runs full bleed, behind the status bar and Dynamic Island too.</p></li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>Flagship apps</h3>
+            <div class="apps">
+              <a class="app" href="https://rapchat.com/"><img src="/assets/icons/rapchat.png" width="48" height="48" alt=""><div><b>Rapchat</b><span>Record and share music</span></div></a>
+              <a class="app" href="https://musichouse.app/"><img src="/assets/icons/music-house.png" width="48" height="48" alt=""><div><b>Music House</b><span>AI music and video</span></div></a>
+              <a class="app" href="https://mangia.love/"><img src="/assets/icons/mangia.webp" width="48" height="48" alt=""><div><b>Mangia</b><span>Save your favorite meals</span></div></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Foundations -->
+    <section class="section" id="foundations" aria-labelledby="foundations-title">
+      <div class="container section-grid">
+        <div class="section-head">
+          <div class="idx">02</div>
+          <h2 id="foundations-title">Foundations</h2>
+          <a class="figma-link" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=18-2" target="_blank" rel="noopener">Foundations in Figma ↗</a>
+        </div>
+        <div>
+          <div class="block">
+            <h3>Color &amp; surfaces</h3>
+            <div class="swatches">
+              <button class="swatch" type="button" data-copy="#FFFFFF"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><span class="role">Ground</span><span class="row"><code>--bg</code><span class="swap"><span>#FFFFFF</span><span class="is-done-label">Copied</span></span></span></div></button>
+              <button class="swatch" type="button" data-copy="#F5F5F7"><div class="chip" style="background:#F5F5F7"></div><div class="meta"><span class="role">Surface</span><span class="row"><code>--surface</code><span class="swap"><span>#F5F5F7</span><span class="is-done-label">Copied</span></span></span></div></button>
+              <button class="swatch" type="button" data-copy="#E5E7EB"><div class="chip" style="background:#E5E7EB"></div><div class="meta"><span class="role">Hairline</span><span class="row"><code>--hairline</code><span class="swap"><span>#E5E7EB</span><span class="is-done-label">Copied</span></span></span></div></button>
+              <button class="swatch" type="button" data-copy="#D4D8E0"><div class="chip" style="background:#D4D8E0"></div><div class="meta"><span class="role">Border</span><span class="row"><code>--border</code><span class="swap"><span>#D4D8E0</span><span class="is-done-label">Copied</span></span></span></div></button>
+              <button class="swatch" type="button" data-copy="#0F1115"><div class="chip" style="background:#0F1115"></div><div class="meta"><span class="role">Primary ink</span><span class="row"><code>--ink</code><span class="swap"><span>#0F1115</span><span class="is-done-label">Copied</span></span></span></div></button>
+              <button class="swatch" type="button" data-copy="#525866"><div class="chip" style="background:#525866"></div><div class="meta"><span class="role">Secondary ink</span><span class="row"><code>--ink-2</code><span class="swap"><span>#525866</span><span class="is-done-label">Copied</span></span></span></div></button>
+              <button class="swatch" type="button" data-copy="#6E7687"><div class="chip" style="background:#6E7687"></div><div class="meta"><span class="role">Muted ink</span><span class="row"><code>--ink-3</code><span class="swap"><span>#6E7687</span><span class="is-done-label">Copied</span></span></span></div></button>
+              <button class="swatch" type="button" data-copy="#2563EB"><div class="chip" style="background:#2563EB"></div><div class="meta"><span class="role">Primary accent</span><span class="row"><code>--accent</code><span class="swap"><span>#2563EB</span><span class="is-done-label">Copied</span></span></span></div></button>
+              <button class="swatch" type="button" data-copy="rgba(255,255,255,0.84)"><div class="chip glass-chip"></div><div class="meta"><span class="role">Frosted glass</span><span class="row"><code>--glass</code><span class="swap"><span>white 84%</span><span class="is-done-label">Copied</span></span></span></div></button>
+            </div>
+            <p class="note">One accent per product. Glass only on floating nav and controls, with <code>blur(20px) saturate(180%)</code>.</p>
+          </div>
+
+          <div class="block">
+            <h3>Neutral plus one accent</h3>
+            <div class="palettes">
+              <div class="palette"><b>Apple</b><div class="strip"><span class="on-light" style="background:#FFFFFF">#FFFFFF</span><span class="on-light" style="background:#F5F5F7">#F5F5F7</span><span class="on-dark" style="background:#1D1D1F">#1D1D1F</span><span class="on-dark" style="background:#0071E3">#0071E3</span></div></div>
+              <div class="palette"><b>Linear</b><div class="strip"><span class="on-dark" style="background:#08090A">#08090A</span><span class="on-dark" style="background:#1C1C1F">#1C1C1F</span><span class="on-light" style="background:#F7F8F8">#F7F8F8</span><span class="on-dark" style="background:#5E6AD2">#5E6AD2</span></div></div>
+              <div class="palette"><b>Airbnb</b><div class="strip"><span class="on-light" style="background:#FFFFFF">#FFFFFF</span><span class="on-light" style="background:#F7F7F7">#F7F7F7</span><span class="on-dark" style="background:#222222">#222222</span><span class="on-dark" style="background:#FF385C">#FF385C</span></div></div>
+              <div class="palette"><b>Wabi · [untitled]<span>Content is the color</span></b><div class="strip"><span class="on-light" style="background:#FFFFFF">#FFFFFF</span><span class="on-light" style="background:#F2F2F2">#F2F2F2</span><span class="on-dark" style="background:#111111">#111111</span><span class="art" role="img" aria-label="Photo"></span></div></div>
+            </div>
+          </div>
+
+          <div class="block">
+            <h3>Type</h3>
+            <div class="specimen">
+              <div class="spec-row"><span class="t-title">Late night session</span><span class="tag">Title · 600</span></div>
+              <div class="spec-row"><span class="t-content">Verse 2, take 3 · <b class="tnum">2:14</b></span><span class="tag">Content · 400 / 600</span></div>
+              <div class="spec-row"><span class="t-meta">Edited 4 min ago</span><span class="tag">Metadata · 400</span></div>
+            </div>
+            <div class="timers" id="timers">
+              <div class="timer good"><output class="tnum" data-timer>0:00.00</output><span>tabular-nums</span></div>
+              <div class="timer"><output class="prop" data-timer>0:00.00</output><span>proportional</span></div>
+            </div>
+            <p class="note">Three roles per screen. Weights a step apart. Sentence case everywhere.</p>
+          </div>
+
+          <div class="block">
+            <h3>Spacing</h3>
+            <div class="ruler">
+              <div class="ruler-row"><code>--space-1</code><div class="bar-wrap"><i style="width:16px"></i><span>4px</span></div><p>Label to the value directly underneath</p></div>
+              <div class="ruler-row"><code>--space-3</code><div class="bar-wrap"><i style="width:48px"></i><span>12px</span></div><p>Sibling rows and side-by-side controls</p></div>
+              <div class="ruler-row"><code>--space-4</code><div class="bar-wrap"><i style="width:64px"></i><span>16px</span></div><p>Screen edge inset, inside cards, title to content</p></div>
+              <div class="ruler-row"><code>--space-6</code><div class="bar-wrap"><i style="width:96px"></i><span>24px</span></div><p>Between sections, sheet title to content, above the keyboard</p></div>
+            </div>
+            <p class="note">Measure visible gaps, not code padding. The gap between groups is at least twice the gap inside one.</p>
+          </div>
+
+          <div class="block">
+            <h3>Optical alignment</h3>
+            <div class="pair">
+              <figure class="tile"><div class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.2-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg></div><figcaption>Box center<code>looks left</code></figcaption></figure>
+              <figure class="tile"><div class="play optical"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.2-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg></div><figcaption>Optical center<code>+1/10 right</code></figcaption></figure>
+            </div>
+          </div>
+
+          <div class="block">
+            <h3>Radius</h3>
+            <div class="radii">
+              <figure class="tile"><div class="r-demo"><span class="r-chip">Chip</span></div><figcaption>Chips, badges<code>6px</code></figcaption></figure>
+              <figure class="tile"><div class="r-demo"><span class="r-btn">Button</span></div><figcaption>Buttons, inputs<code>8px</code></figcaption></figure>
+              <figure class="tile"><div class="r-demo"><span class="r-card"></span></div><figcaption>Cards, sheets<code>12px</code></figcaption></figure>
+              <figure class="tile"><div class="r-demo"><span class="r-pill">Pill</span></div><figcaption>True pills<code>999px</code></figcaption></figure>
+            </div>
+            <div class="concentric">
+              <div class="nest"><span>Continue</span></div>
+              <p>Nested corners stay concentric: <code>outer = inner + padding</code>, so <code>12 = 8 + 4</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Interaction -->
+    <section class="section" id="interaction" aria-labelledby="interaction-title">
+      <div class="container section-grid">
+        <div class="section-head">
+          <div class="idx">03</div>
+          <h2 id="interaction-title">Interaction, motion &amp; native mobile</h2>
+          <a class="figma-link" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=18-18" target="_blank" rel="noopener">Components in Figma ↗</a>
+        </div>
+        <div>
+          <div class="block">
+            <h3>Sheets and alerts</h3>
+            <div class="phones">
+              <figure class="phone-fig">
+                <div class="phone" aria-hidden="true">
+                  <div class="island"></div><div class="status"><span>9:41</span><span>100%</span></div>
+                  <div class="content"><div class="ph art"></div><div class="ph"></div><div class="ph w60"></div></div>
+                  <div class="scrim"></div>
+                  <div class="sheet">
+                    <div class="sheet-bar left-title"><span class="t">Song details</span><span class="xbtn"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg></span></div>
+                    <div class="rows"><div>Length<b class="tnum">2:14</b></div><div>Key<b>A minor</b></div><div>Tempo<b class="tnum">92 bpm</b></div></div>
+                  </div>
+                </div>
+                <figcaption><b>Dismiss only</b>✕ top-right, in line with the title</figcaption>
+              </figure>
+              <figure class="phone-fig">
+                <div class="phone" aria-hidden="true">
+                  <div class="island"></div><div class="status"><span>9:41</span><span>100%</span></div>
+                  <div class="content"><div class="ph art"></div><div class="ph"></div><div class="ph w60"></div></div>
+                  <div class="scrim"></div>
+                  <div class="sheet">
+                    <div class="sheet-bar"><span class="xbtn"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg></span><span class="t">Rename</span><span class="xbtn ok"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.6L10 3.5"/></svg></span></div>
+                    <div class="field">Late night session<i></i></div>
+                  </div>
+                </div>
+                <figcaption><b>Confirm owns top-right</b>✕ moves top-left</figcaption>
+              </figure>
+              <figure class="phone-fig">
+                <div class="phone" aria-hidden="true">
+                  <div class="island"></div><div class="status"><span>9:41</span><span>100%</span></div>
+                  <div class="content"><div class="ph art"></div><div class="ph"></div><div class="ph w60"></div></div>
+                  <div class="scrim"></div>
+                  <div class="alert"><div class="msg"><b>Delete this song?</b><span>This can’t be undone.</span></div><div class="acts"><span>Cancel</span><span>Delete</span></div></div>
+                </div>
+                <figcaption><b>Destructive</b>Native centered alert that names the action</figcaption>
+              </figure>
+            </div>
+            <p class="note">No grabber handles on sheets. Close with ✕ or a swipe.</p>
+          </div>
+
+          <div class="block">
+            <h3>Motion</h3>
+            <div class="demos">
+              <div class="demo">
+                <div class="demo-stage"><button class="press" type="button">Press</button></div>
+                <div class="demo-cap"><b>Press feedback</b><code>scale(0.97)</code></div>
+              </div>
+              <div class="demo">
+                <div class="demo-stage">
+                  <div class="ease-stage">
+                    <svg class="curve" viewBox="0 0 200 64" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="63.5" x2="200" y2="63.5"/><path d="M0 63 C46 0 64 0 200 1" vector-effect="non-scaling-stroke"/></svg>
+                    <div class="track-row"><div class="track" id="ease-track"><div class="runner"></div></div><button class="mini-btn" type="button" id="ease-play">Play</button></div>
+                  </div>
+                </div>
+                <div class="demo-cap"><b>Strong ease-out</b><code>cubic-bezier(0.23, 1, 0.32, 1) · 200ms</code></div>
+              </div>
+              <div class="demo pop">
+                <div class="demo-stage">
+                  <div class="pop-wrap">
+                    <button class="press" type="button" id="pop-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="pop-menu">Share</button>
+                    <div class="menu" id="pop-menu" role="menu" aria-labelledby="pop-trigger">
+                      <button type="button" role="menuitem">Copy link</button>
+                      <button type="button" role="menuitem">Save video</button>
+                      <button type="button" role="menuitem">More…</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="demo-cap"><b>Anchored popover</b><code>scale(0.95) + opacity</code></div>
+              </div>
+              <div class="demo">
+                <div class="demo-stage">
+                  <div class="gpu"><span class="yes">transform</span><span class="no">height</span><span class="yes">opacity</span><span class="no">width</span><span></span><span class="no">top / left</span></div>
+                </div>
+                <div class="demo-cap"><b>GPU only, interruptible</b><code>prefers-reduced-motion</code></div>
+              </div>
+            </div>
+            <p class="note">Native platform motion first. Rapid toggles and tab switches stay instant or under 100ms. Never <code>scale(0)</code>, default <code>ease</code> or <code>linear</code>.</p>
+          </div>
+
+          <div class="block">
+            <h3>Native mobile</h3>
+            <ul class="rules">
+              <li><b>Native components first</b><p>Native navigation, tab bars, sheets, alerts and pickers on iOS and Android, not hand-rolled web controls.</p></li>
+              <li><b>Liquid Glass</b><p>Only on floating navigation and controls. Content stays solid. Never glass on glass.</p></li>
+              <li><b>Semantic colors</b><p>Bind to system roles so Dark Mode and elevated sheets adapt.</p></li>
+              <li><b>Dynamic Type</b><p>Reflow rows into stacks at large sizes. Check VoiceOver order and Reduce Transparency.</p></li>
+              <li><b>44pt targets</b><p>Every tap target is at least 44×44. Inputs are 16px or larger so iOS Safari never zooms.</p></li>
+              <li><b>Subtle haptics</b><p>On meaningful state changes only.</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Flows -->
+    <section class="section" id="flows" aria-labelledby="flows-title">
+      <div class="container section-grid">
+        <div class="section-head">
+          <div class="idx">04</div>
+          <h2 id="flows-title">Onboarding, paywalls &amp; sharing</h2>
+          <a class="figma-link" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=21-2" target="_blank" rel="noopener">Flows &amp; Growth in Figma ↗</a>
+        </div>
+        <div>
+          <div class="block">
+            <h3>Onboarding &amp; paywalls</h3>
+            <div class="phones two">
+              <figure class="phone-fig">
+                <div class="phone" aria-hidden="true">
+                  <div class="island"></div><div class="status"><span>9:41</span><span>100%</span></div>
+                  <div class="intent">
+                    <h4>What do you want to make?</h4>
+                    <div class="opt on">Song<span class="dot"></span></div>
+                    <div class="opt">Beat<span class="dot"></span></div>
+                    <div class="opt">Music video<span class="dot"></span></div>
+                  </div>
+                  <div class="cta">Continue</div>
+                </div>
+                <figcaption><b>Screen 1: intent</b>No login, no wizard</figcaption>
+              </figure>
+              <figure class="phone-fig">
+                <div class="phone" aria-hidden="true">
+                  <div class="island"></div><div class="status"><span>9:41</span><span>100%</span></div>
+                  <div class="intent">
+                    <h4>Unlimited songs</h4>
+                    <div class="opt on plan"><span>Yearly<small>$3.33/mo</small></span><span class="price">$39.99</span></div>
+                    <div class="opt plan"><span>Monthly<small>Cancel anytime</small></span><span class="price">$6.99</span></div>
+                    <p class="trial">3 days free, then $39.99/year</p>
+                  </div>
+                  <div class="cta">Start free trial</div>
+                  <div class="quiet">Restore · Terms</div>
+                </div>
+                <figcaption><b>One offer, one CTA</b>Honest trial, quiet links</figcaption>
+              </figure>
+            </div>
+            <ul class="rules" style="margin-top:24px">
+              <li><b>No login before paywall</b><p>Reach value or pick an intent before an account.</p></li>
+              <li><b>Ask what changes the result</b><p>Fast, intent-first Screen 1. Skip setup wizards and filler explainers.</p></li>
+              <li><b>Never weekly billing</b><p>Clear price hierarchy and honest trial copy. No weekly-only dark patterns.</p></li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <h3>Save, share, sent</h3>
+            <div class="states">
+              <div class="state"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Saved</b><p>The file is on this device.</p></div>
+              <div class="state"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M6 12v6.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>Shared</b><p>A link was copied or the share sheet opened.</p></div>
+              <div class="state sent"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Sent</b><p>The recipient has it. Downloading or copying a link is never Sent.</p></div>
+            </div>
+          </div>
+
+          <div class="block">
+            <h3>Recipient path</h3>
+            <ol class="path">
+              <li>Link preview<span>The og image and title</span></li>
+              <li>Signed-out landing<span>Works without the app</span></li>
+              <li>First action<span>Play, open or reply</span></li>
+            </ol>
+            <p class="note">Exports are self-contained: the file, image or note finishes the job without the app.</p>
+          </div>
+
+          <div class="block">
+            <h3>Pre-ship checks</h3>
+            <ol class="checks">
+              <li><div><b>Unseen real-world input</b><p>Feed messy content you didn’t write. Predict the right answer first, then verify every line.</p></div></li>
+              <li><div><b>State, undo and reload</b><p>Two edits, undo the second, edit an earlier item, reload. Nothing drifts. Failed storage never says Saved.</p></div></li>
+              <li><div><b>Export fidelity</b><p>The downloaded, copied or shared output matches the live screen after an edit.</p></div></li>
+              <li><div><b>Two widths and a 4× crop</b><p>First use, mid-interaction and result at 320×568 and 390×844. Crop in on icon buttons and tight rows.</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Inspo -->
+    <section class="section" id="inspo" aria-labelledby="inspo-title">
+      <div class="container section-grid">
+        <div class="section-head">
+          <div class="idx">05</div>
+          <h2 id="inspo-title">Inspo &amp; references</h2>
+          <a class="figma-link" href="https://www.figma.com/design/KHC6qoVP2ejd5zN1JKst0Q?node-id=14-2" target="_blank" rel="noopener">Inspo in Figma ↗</a>
+        </div>
+        <div>
+          <ul class="inspo">
+            <li><a class="row-link" href="https://babich.biz" target="_blank" rel="noopener"><span class="inspo-name">Nick Babich</span><p>One screen, one task. Invisible UI, active negative space, frictionless mobile flows.</p><span class="host">babich.biz ↗</span></a></li>
+            <li><a class="row-link" href="https://emilkowal.ski" target="_blank" rel="noopener"><span class="inspo-name">Emil Kowalski</span><p>Purposeful motion, immediate feedback, component polish.</p><span class="host">emilkowal.ski ↗</span></a></li>
+            <li><a class="row-link" href="https://rauno.me" target="_blank" rel="noopener"><span class="inspo-name">Rauno Freiberg</span><p>Interaction details, gestures, interruptible feedback.</p><span class="host">rauno.me ↗</span></a></li>
+            <li><a class="row-link" href="https://www.interfacecraft.dev" target="_blank" rel="noopener"><span class="inspo-name">Josh Puckett · Interface Craft</span><p>Motion as proof of care, compound motion, live-tuned values.</p><span class="host">interfacecraft.dev ↗</span></a></li>
+            <li><a class="row-link" href="https://designcode.io" target="_blank" rel="noopener"><span class="inspo-name">Meng To</span><p>Visual systems, reusable components, adaptive layouts, native UI.</p><span class="host">designcode.io ↗</span></a></li>
+            <li>
+              <a class="row-link" href="https://developer.apple.com/design/human-interface-guidelines/" target="_blank" rel="noopener"><span class="inspo-name">Apple HIG &amp; SwiftUI samples</span><p>Platform conventions, spacing, large text, tabs, menus and motion.</p><span class="host">developer.apple.com ↗</span></a>
+              <div class="samples">
+                <a href="https://developer.apple.com/documentation/swiftui/food-truck-building-a-swiftui-multiplatform-app" target="_blank" rel="noopener">Food Truck</a>
+                <a href="https://developer.apple.com/documentation/swiftui/backyard-birds-sample" target="_blank" rel="noopener">Backyard Birds</a>
+                <a href="https://developer.apple.com/documentation/swiftui/landmarks-building-a-swiftui-multiplatform-app" target="_blank" rel="noopener">Landmarks</a>
+              </div>
+            </li>
+            <li><a class="row-link" href="https://www.useronboard.com" target="_blank" rel="noopener"><span class="inspo-name">Samuel Hulick</span><p>Value Paths: what brought someone in, their first useful result, and why they came back or shared.</p><span class="host">useronboard.com ↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 DESIGN.md -->
+    <section class="section" id="markdown" aria-labelledby="markdown-title">
+      <div class="container">
+        <div class="md-head">
+          <div>
+            <h2 id="markdown-title">DESIGN.md</h2>
+            <p class="md-meta" id="md-meta">pipedream.ventures/design/DESIGN.md</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="button" data-copy-md>
+              <span class="swap" aria-live="polite"><span>Copy Markdown</span><span class="is-done-label" aria-hidden="true">Copied</span><span class="is-error-label" aria-hidden="true">Copy failed</span></span>
+            </button>
+            <a class="btn" href="/design/DESIGN.md" download="DESIGN.md">Download</a>
+            <a class="btn" href="/design/DESIGN.md">Open raw <span class="arrow-out" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <pre class="md-preview" id="md-preview" tabindex="0" aria-label="DESIGN.md contents">Loading DESIGN.md…</pre>
+        <noscript><p class="note">Open <a class="link" href="/design/DESIGN.md">/design/DESIGN.md</a> for the Markdown.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container bar"><span>Pipedream Ventures LLC</span><span>Columbus, Ohio</span></div>
+  </footer>
+
+  <script>
+    (() => {
+      const MD_URL = "/design/DESIGN.md";
+      const preview = document.getElementById("md-preview");
+      const meta = document.getElementById("md-meta");
+      let mdText = null;
+
+      const mdReady = fetch(MD_URL, { cache: "no-cache" })
+        .then((r) => { if (!r.ok) throw new Error("DESIGN.md " + r.status); return r.text(); })
+        .then((text) => {
+          mdText = text;
+          preview.textContent = "";
+          const frag = document.createDocumentFragment();
+          text.split("\n").forEach((line, i, all) => {
+            const nl = i < all.length - 1 ? "\n" : "";
+            if (/^#{1,3} /.test(line)) {
+              const s = document.createElement("span");
+              s.className = "h";
+              s.textContent = line;
+              frag.append(s, nl);
+            } else {
+              frag.append(line + nl);
+            }
+          });
+          preview.append(frag);
+          const lines = text.replace(/\n$/, "").split("\n").length;
+          meta.textContent = `pipedream.ventures/design/DESIGN.md · ${lines} lines · ${(new Blob([text]).size / 1024).toFixed(1)} KB`;
+          return text;
+        });
+      mdReady.catch(() => {
+        preview.innerHTML = 'Couldn’t load the preview. Open <a class="link" href="/design/DESIGN.md">/design/DESIGN.md</a>.';
+      });
+
+      async function writeText(text) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.append(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        ta.remove();
+        if (!ok) throw new Error("copy failed");
+      }
+
+      async function copyMarkdown() {
+        if (mdText !== null) return writeText(mdText);
+        // Still loading: hand Safari a pending blob so the click's user gesture still counts.
+        if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write && window.isSecureContext) {
+          const blob = mdReady.then((t) => new Blob([t], { type: "text/plain" }));
+          return navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })]);
+        }
+        return writeText(await mdReady);
+      }
+
+      function flash(el, ok) {
+        el.classList.remove("is-done", "is-error");
+        el.classList.add(ok ? "is-done" : "is-error");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove("is-done", "is-error"), 1600);
+      }
+
+      document.addEventListener("click", (e) => {
+        const mdBtn = e.target.closest("[data-copy-md]");
+        if (mdBtn) {
+          copyMarkdown().then(() => flash(mdBtn, true), () => flash(mdBtn, false));
+          return;
+        }
+        const sw = e.target.closest("[data-copy]");
+        if (sw) writeText(sw.dataset.copy).then(() => flash(sw, true), () => flash(sw, false));
+      });
+
+      // Easing demo
+      const track = document.getElementById("ease-track");
+      document.getElementById("ease-play").addEventListener("click", () => track.classList.toggle("is-end"));
+
+      // Anchored popover
+      const trigger = document.getElementById("pop-trigger");
+      const menu = document.getElementById("pop-menu");
+      const setOpen = (open) => {
+        menu.classList.toggle("is-open", open);
+        trigger.setAttribute("aria-expanded", String(open));
+      };
+      trigger.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+      menu.addEventListener("click", (e) => { if (e.target.closest("[role=menuitem]")) { setOpen(false); trigger.focus(); } });
+      document.addEventListener("click", (e) => { if (!e.target.closest(".pop-wrap")) setOpen(false); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("is-open")) { setOpen(false); trigger.focus(); } });
+
+      // Tabular vs proportional timers, ticking only while visible
+      const outs = document.querySelectorAll("[data-timer]");
+      let start = 0, timer = null;
+      const fmt = (ms) => {
+        const m = Math.floor(ms / 60000), s = Math.floor(ms / 1000) % 60, cs = Math.floor(ms / 10) % 100;
+        return `${m}:${String(s).padStart(2, "0")}.${String(cs).padStart(2, "0")}`;
+      };
+      const tick = () => { const t = fmt(performance.now() - start); outs.forEach((o) => { o.textContent = t; }); };
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && !timer) { start = performance.now(); timer = setInterval(tick, 47); }
+        else if (!entry.isIntersecting && timer) { clearInterval(timer); timer = null; }
+      }).observe(document.getElementById("timers"));
+    })();
+  </script>
+</body>
+</html>
