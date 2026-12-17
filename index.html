@@ -4,20 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Pipedream Ventures</title>
-  <meta name="description" content="Rapchat, Music House, Ratio Labs, AllTails and Mangia. Made in Columbus, Ohio.">
+  <title>Pipedream Ventures | Product studio building consumer apps</title>
+  <meta name="description" content="Pipedream Ventures is a Columbus, Ohio product studio founded by Seth Miller. We build and run consumer apps: Rapchat, Music House, Ratio Labs, AllTails and Mangia.">
+  <meta name="author" content="Seth Miller">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://pipedream.ventures/">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pipedream Ventures">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Pipedream Ventures">
-  <meta property="og:description" content="Rapchat, Music House, Ratio Labs, AllTails and Mangia. Made in Columbus, Ohio.">
-  <meta property="og:image" content="https://pipedream.ventures/assets/brand/pipedream-og-1200x630.png?v=14">
+  <meta property="og:description" content="A product studio building consumer apps: Rapchat, Music House, Ratio Labs, AllTails and Mangia. Made in Columbus, Ohio.">
   <meta property="og:url" content="https://pipedream.ventures/">
+  <meta property="og:image" content="https://pipedream.ventures/assets/brand/pipedream-og-1200x630.png?v=14">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Pipedream Ventures seal above the studio's apps: Rapchat, Music House, Ratio Labs, AllTails and Mangia.">
 
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sethmills21">
+  <meta name="twitter:creator" content="@sethmills21">
   <meta name="twitter:title" content="Pipedream Ventures">
-  <meta name="twitter:description" content="Rapchat, Music House, Ratio Labs, AllTails and Mangia. Made in Columbus, Ohio.">
+  <meta name="twitter:description" content="A product studio building consumer apps: Rapchat, Music House, Ratio Labs, AllTails and Mangia. Made in Columbus, Ohio.">
   <meta name="twitter:image" content="https://pipedream.ventures/assets/brand/pipedream-og-1200x630.png?v=14">
+  <meta name="twitter:image:alt" content="The Pipedream Ventures seal above the studio's apps.">
 
   <link rel="icon" href="/favicon.ico?v=6" sizes="32x32">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/favicon-96.png?v=6">
@@ -30,21 +42,49 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Pipedream Ventures LLC",
-    "url": "https://pipedream.ventures",
-    "logo": "https://pipedream.ventures/assets/brand/pipedream-og-512.png",
-    "email": "seth@pipedream.ventures",
-    "telephone": "+1-614-634-2357",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "426 Arden Road",
-      "addressLocality": "Columbus",
-      "addressRegion": "OH",
-      "postalCode": "43214",
-      "addressCountry": "US"
-    },
-    "founder": {"@type": "Person", "name": "Seth Miller"}
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://pipedream.ventures/#org",
+        "name": "Pipedream Ventures",
+        "legalName": "Pipedream Ventures LLC",
+        "url": "https://pipedream.ventures/",
+        "logo": {"@type": "ImageObject", "url": "https://pipedream.ventures/assets/brand/pipedream-og-512.png", "width": 512, "height": 512},
+        "image": "https://pipedream.ventures/assets/brand/pipedream-og-1200x630.png",
+        "description": "A product studio that builds and runs consumer apps.",
+        "email": "seth@pipedream.ventures",
+        "telephone": "+1-614-634-2357",
+        "address": {"@type": "PostalAddress", "streetAddress": "426 Arden Road", "addressLocality": "Columbus", "addressRegion": "OH", "postalCode": "43214", "addressCountry": "US"},
+        "areaServed": "Worldwide",
+        "knowsAbout": ["Consumer apps", "Mobile apps", "AI music", "Product design", "Growth"],
+        "founder": {"@id": "https://pipedream.ventures/#seth"},
+        "owns": [
+          {"@type": "SoftwareApplication", "name": "Rapchat", "url": "https://rapchat.com/", "applicationCategory": "MusicApplication", "description": "Record and share music."},
+          {"@type": "SoftwareApplication", "name": "Music House", "url": "https://musichouse.app/", "applicationCategory": "MultimediaApplication", "description": "AI music and video."},
+          {"@type": "SoftwareApplication", "name": "Ratio Labs", "url": "https://ratiolabs.app/", "applicationCategory": "BusinessApplication", "description": "Mobile app studio."},
+          {"@type": "SoftwareApplication", "name": "AllTails", "url": "https://alltailsapp.com/", "applicationCategory": "LifestyleApplication", "description": "Dog walking tracker."},
+          {"@type": "SoftwareApplication", "name": "Mangia", "url": "https://mangia.love/", "applicationCategory": "LifestyleApplication", "description": "Save your favorite meals."}
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://pipedream.ventures/#seth",
+        "name": "Seth Miller",
+        "jobTitle": "Founder",
+        "worksFor": {"@id": "https://pipedream.ventures/#org"},
+        "description": "Founder of Pipedream Ventures and founder and CEO of Rapchat.",
+        "image": "https://pipedream.ventures/assets/brand/seth-sketch.webp",
+        "sameAs": ["https://www.linkedin.com/in/sethmills21/", "https://x.com/sethmills21", "https://github.com/sethmills21"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://pipedream.ventures/#site",
+        "name": "Pipedream Ventures",
+        "url": "https://pipedream.ventures/",
+        "publisher": {"@id": "https://pipedream.ventures/#org"},
+        "inLanguage": "en-US"
+      }
+    ]
   }
   </script>
 </head>

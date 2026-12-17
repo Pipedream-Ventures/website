@@ -1,22 +1,22 @@
 # Pipedream Ventures
 
-A product studio building consumer apps. Founded by Seth Miller, founder and CEO of Rapchat.
+> Pipedream Ventures LLC is a product studio in Columbus, Ohio that builds and runs consumer apps. Founded by Seth Miller, who is also founder and CEO of Rapchat.
 
-## Projects
+## Apps
 
-- Rapchat: https://rapchat.com/
-- Music House: https://musichouse.app/
-- Ratio Labs: https://ratiolabs.app/
-- AllTails: https://alltailsapp.com/
-- Mangia: https://mangia.love/
+- [Rapchat](https://rapchat.com/): record and share music.
+- [Music House](https://musichouse.app/): make AI music and video.
+- [Ratio Labs](https://ratiolabs.app/): mobile app studio.
+- [AllTails](https://alltailsapp.com/): track dog walks.
+- [Mangia](https://mangia.love/): save your favorite meals.
 
 ## Design
 
-- Pipedream Design System: https://pipedream.ventures/design/
-- DESIGN.md (Markdown for agents): https://pipedream.ventures/design/DESIGN.md
+- [Pipedream Design System](https://pipedream.ventures/design/)
+- [DESIGN.md](https://pipedream.ventures/design/DESIGN.md): the design system in Markdown, for agents
 
 ## Contact
 
-- Website: https://pipedream.ventures
 - Email: seth@pipedream.ventures
 - Location: Columbus, Ohio
+- Founder: Seth Miller ([LinkedIn](https://www.linkedin.com/in/sethmills21/), [X](https://x.com/sethmills21))
