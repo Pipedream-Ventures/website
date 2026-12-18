@@ -368,3 +368,51 @@ h2 path { stroke-dasharray: 360; animation: sketch 1.3s var(--ease) both; }
   .wb-draw { stroke-dashoffset: 0; }
   .tiles a:is(:hover, :focus-visible) img { transform: none !important; }
 }
+
+.oss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+  font-size: 13px;
+}
+.oss-label {
+  color: var(--ink-3, #6E7687);
+  font-size: 12px;
+  margin-right: 2px;
+}
+.oss a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 8px;
+  border-radius: 999px;
+  background: var(--surface, #F5F5F7);
+  border: 1px solid var(--icon-outline, rgba(15, 17, 21, 0.08));
+  font-weight: 500;
+  letter-spacing: -.01em;
+  transition: transform .2s ease, color .2s ease, border-color .2s ease;
+}
+.oss a:hover {
+  color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+.oss img {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+}
+.oss-glyph {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: #111318;
+  color: #F5F7FA;
+  font-size: 11px;
+  line-height: 1;
+}
