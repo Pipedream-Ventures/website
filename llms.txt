@@ -10,6 +10,11 @@
 - [AllTails](https://alltailsapp.com/): track dog walks.
 - [Mangia](https://mangia.love/): save your favorite meals.
 
+## Open source
+
+- [Hush](https://github.com/Pipedream-Ventures/hush): macOS menu bar app and CLI to see which app is making noise and mute it.
+- [SONIC](https://github.com/sethmills21/SONIC): terminal music player for YouTube, SoundCloud, Mixcloud and Spotify.
+
 ## Design
 
 - [Pipedream Design System](https://pipedream.ventures/design/)
