@@ -373,7 +373,7 @@ h2 path { stroke-dasharray: 360; animation: sketch 1.3s var(--ease) both; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 22px;
+  margin-top: 14px;
 }
 .oss-label {
   color: var(--ink-3, #6E7687);
