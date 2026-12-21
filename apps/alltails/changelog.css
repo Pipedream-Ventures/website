@@ -16,6 +16,7 @@
 .doc .track.now p { color: var(--color-on-band-2); }
 .doc .track.now .name { color: var(--color-on-band); }
 .track.now .name span { color: var(--color-tennis); }
+.doc .track.now a { color: var(--color-on-band); }
 
 .build { margin-top: var(--space-3xl); scroll-margin-top: var(--space-lg); }
 .doc .build .when { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin: 0 0 var(--space-sm); color: var(--color-ink); font-weight: 600; font-size: var(--text-md); font-variant-numeric: tabular-nums; }
