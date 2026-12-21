@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Shantell+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=18">
+  <link rel="stylesheet" href="/assets/site.css?v=19">
 
   <script type="application/ld+json">
   {
@@ -125,6 +125,7 @@
           <b>Founded by Seth&nbsp;Miller</b>
           <span>Founder &amp; CEO of Rapchat</span>
           <button class="note-btn" type="button" id="contact-open">Shoot Seth a note</button>
+          <a class="founder-email" href="mailto:seth@pipedream.ventures">seth@pipedream.ventures</a>
         </div>
       </div>
     </div>
@@ -140,8 +141,9 @@
       <label>Message<textarea name="message" rows="4" required></textarea></label>
       <div class="contact-actions">
         <button type="button" class="contact-cancel" id="contact-close">Cancel</button>
-        <button type="submit" class="contact-send">Send</button>
+        <button type="submit" class="contact-send">Open in email</button>
       </div>
+      <p class="contact-address">Or write to <span>seth@pipedream.ventures</span></p>
     </form>
   </dialog>
   <script>
@@ -152,10 +154,10 @@
       document.getElementById('contact-close').onclick = () => d.close();
       d.addEventListener('click', e => { if (e.target === d) d.close(); });
       if (location.hash === '#contact') open();
-      f.addEventListener('submit', () => {
+      f.addEventListener('submit', e => {
+        e.preventDefault();
         const body = `${f.message.value}\n\n${f.name.value}\n${f.email.value}`;
         location.href = `mailto:seth@pipedream.ventures?subject=${encodeURIComponent('Hello from ' + f.name.value)}&body=${encodeURIComponent(body)}`;
-        f.reset();
       });
     })();
   </script>
