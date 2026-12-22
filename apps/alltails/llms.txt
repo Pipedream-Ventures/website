@@ -12,6 +12,7 @@
   - Apple Watch companion app and live widgets
 
 ## Pages
+- App Store: https://apps.apple.com/us/app/alltails/id6827645579
 - Home: https://alltailsapp.com/
 - User Manual: https://alltailsapp.com/guide
 - Help & FAQ: https://alltailsapp.com/support
