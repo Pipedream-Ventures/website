@@ -4,7 +4,7 @@ AllTails is a fun dog walking app for you and your pups. Its main job is to log
 dog walks and let the people who walk the same dogs share a pack.
 
 The website serves dog owners, family members accepting an invite, and dog
-walkers joining clients' packs. A visitor should be able to install the beta,
+walkers joining clients' packs. A visitor should be able to install the app,
 record a first walk, find a past walk, or recover when something goes wrong.
 
 The October 19, 2026 website request is to explain beta access, provide a
@@ -19,8 +19,8 @@ This site is static. Help search filters local articles. It does not send
 queries or open a support ticket. Packs, accounts, Health, and walk recording
 are app features, not website features. The website must not simulate them.
 
-As of this content update, the public install path is TestFlight. App Store
-submission and the public-download switch have separate release approval.
+The public install path is the App Store, since December 22, 2026. Testers use
+`beta.alltailsapp.com`.
 
 Reading interfaces use a single content column, per Seth's October 19 feedback.
 Use the sticky Contents menu for wayfinding instead of a sidebar.
