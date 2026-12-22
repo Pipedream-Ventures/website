@@ -1,5 +1,5 @@
 /* Hallmark · shape: Product Story (draw 69a318 swapped: its schedule and search bar fit a club, not an app beta) · genre: playful · theme: brand · redesign: full
- * paper: #F7F8FB · accent: #4B55E8 (cobalt #606CFF) · display: Allo Display Round · body: Allo Text · hero: Counter (the beta button beside the replay playing) · nav: edge-aligned · footer: mast · signature: the walk replay of Ralph and Arlo, playing large in the hero
+ * paper: #F7F8FB · accent: #4B55E8 (cobalt #606CFF) · display: Allo Display Round · body: Allo Text · hero: Counter (the Get AllTails button beside the replay playing) · nav: edge-aligned · footer: mast · signature: the walk replay of Ralph and Arlo, playing large in the hero
  * axes: light/rounded-sans/chromatic-blue · posture: Counter · colour posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · waive 23 · .band is the only accent field on the page · cobalt carries the Share anywhere band, where the share cards are the marketing */
 /* Hallmark · waive 26b · no disabled attribute anywhere · every button and link on the page always works, so nothing shows a disabled state */
@@ -99,17 +99,17 @@ body { line-height: 1.55; }
 .panel.walker > p { color: var(--color-on-band-2); }
 .panel.walker li { border-top-color: color-mix(in oklab, var(--color-on-band) 18%, transparent); }
 
-/* Beta steps */
-.beta-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-lg); }
+/* Get AllTails steps */
+.get-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-lg); }
 .steps { counter-reset: step; list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
 .steps li { counter-increment: step; }
 .steps li::before { content: counter(step); display: block; margin-bottom: var(--space-md); font-family: var(--font-display); font-weight: 800; font-size: var(--text-display-s); line-height: 1; color: var(--color-cobalt); }
 .steps h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg); letter-spacing: 0; }
 .steps p { margin-top: var(--space-xs); color: var(--color-ink-2); }
-.steps a, .beta-help a { color: var(--color-accent); font-weight: 600; text-underline-offset: 0.2em; }
-.steps a:hover, .beta-help a:hover { color: var(--color-accent-deep); }
-.steps a:focus-visible, .beta-help a:focus-visible, .hero .note a:focus-visible, .fine a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
-.beta-help { margin-top: var(--space-2xl); color: var(--color-ink-2); max-width: 52rem; }
+.steps a, .get-help a { color: var(--color-accent); font-weight: 600; text-underline-offset: 0.2em; }
+.steps a:hover, .get-help a:hover { color: var(--color-accent-deep); }
+.steps a:focus-visible, .get-help a:focus-visible, .hero .note a:focus-visible, .fine a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.get-help { margin-top: var(--space-2xl); color: var(--color-ink-2); max-width: 52rem; }
 #beta { scroll-margin-top: 80px; }
 
 /* Footer: mast */
@@ -145,7 +145,7 @@ body { line-height: 1.55; }
   .split.flip .duo .screen { scroll-snap-align: center; }
   .split.flip .duo .screen:last-child { margin-top: 0; }
   .facts, .pair, .rail, .steps { margin-top: var(--space-xl); }
-  .beta-help { margin-top: var(--space-xl); }
+  .get-help { margin-top: var(--space-xl); }
 }
 @media (max-width: 22.5rem) {
   .nav-links a.nav-manual { display: none; }

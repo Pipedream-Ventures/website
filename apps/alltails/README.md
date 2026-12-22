@@ -1,8 +1,8 @@
 # AllTails website
 
-Current content: December 7, 2026 (build 24). AllTails is in free beta on TestFlight.
+Current content: December 22, 2026. AllTails 1.0 is on the App Store; every Get AllTails button goes there.
 
-- Home: `https://alltailsapp.com/`, including the `#beta` install steps.
+- Home: `https://alltailsapp.com/`, including the install steps (`#beta` stays as a stable link).
 - User manual: `https://alltailsapp.com/apps/alltails/guide.html`.
 - Help center: `https://alltailsapp.com/support` and the existing `support.html` path.
 - Privacy: `https://alltailsapp.com/privacy`.
@@ -59,9 +59,8 @@ update this record and the help center's contact copy.
 ## Release
 
 The Render static site auto-deploys `main`. Merge is a production deployment and
-needs scoped approval. The separate draft App Store launch PR #27 must keep
-these manual, help and beta links when rebased. Change the public download CTA
-only after the App Store app is available and that switch is approved.
+needs scoped approval. Seth approved the switch from the beta to the App Store on
+December 22, 2026. Testers join at `beta.alltailsapp.com`, linked from What's New.
 
 ## Hosted demo
 
