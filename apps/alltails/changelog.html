@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>What’s New · AllTails</title>
-  <meta name="description" content="What changed in each version of AllTails.">
+  <meta name="description" content="What changed in each version of AllTails for iPhone and Apple Watch.">
   <meta name="robots" content="index, follow">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#F7F8FB">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alltailsapp.com/changelog">
   <meta property="og:title" content="What’s New · AllTails">
-  <meta property="og:description" content="What changed in each version of AllTails.">
+  <meta property="og:description" content="What changed in each version of AllTails for iPhone and Apple Watch.">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://alltailsapp.com/apps/alltails/img/og-40.jpg">
   <link rel="preload" href="/apps/alltails/fonts/AlloAT-DisplayRound.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,183 +27,226 @@
   <main class="doc">
     <header>
       <h1>What’s New</h1>
-      <p>What changed in each version.</p>
+      <p>Every update to AllTails on iPhone and Apple Watch. <a href="https://apps.apple.com/us/app/alltails/id6827645579">Get the app</a>.</p>
     </header>
 
     <div class="tracks">
       <div class="track now">
         <p>App Store</p>
-        <p class="name">1.1 <span>Build 48</span></p>
+        <p class="name">1.2 <span>Build 50</span></p>
         <p><a href="https://apps.apple.com/us/app/alltails/id6827645579">Get AllTails</a> for iPhone and Apple Watch.</p>
       </div>
       <div class="track">
         <p>TestFlight</p>
-        <p class="name">Beta</p>
-        <p>The next version shows up here first. <a href="https://beta.alltailsapp.com">Join the beta</a> and tell us what’s off.</p>
+        <p class="name">1.2 <span>Build 50</span></p>
+        <p>New builds land here first. <a href="https://beta.alltailsapp.com">Join the beta</a> and tell us what’s off.</p>
       </div>
     </div>
 
+    <div class="filter-bar" role="group" aria-label="Filter by platform">
+      <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-pill" type="button" data-filter="ios" aria-pressed="false">iPhone</button>
+      <button class="filter-pill" type="button" data-filter="watch" aria-pressed="false">Apple Watch</button>
+    </div>
+
     <!-- builds: newest first -->
-    <section class="build" id="build-48">
-      <p class="when"><span>1.1 · Build 48 · <time datetime="2026-12-22">Dec 22, 2026</time></span> <span class="tag">Live</span></p>
-      <h2>Joining a pack and staying signed in</h2>
-      <div class="cols">
-        <div class="panel">
-          <h3>New</h3>
-          <ul class="new">
-            <li>What’s New shows once after an update. Settings opens it any time.</li>
-          </ul>
-          <h3>Fixed</h3>
-          <ul class="new">
-            <li>You see “You’re in!” when you join a pack, even on a slow connection. The dogs show up once they load.</li>
-            <li>You keep your account, pack and backup when your connection drops.</li>
-            <li>One invite link sends the owner one notification, not two.</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>Try this</h3>
-          <ul class="try">
-            <li><label><input type="checkbox"><span>Update AllTails and open it. Does What’s New show once, and not the next time?</span></label></li>
-            <li><label><input type="checkbox"><span>Invite someone to your pack and have them open the link. Do they see “You’re in!” and then your dogs?</span></label></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-    <section class="build" id="build-47">
-      <p class="when"><span>1.0 · Build 47 · <time datetime="2026-12-21">Dec 21, 2026</time></span></p>
-      <h2>AllTails is on the App Store</h2>
-      <p>Log your dog walks, share a pack with your family or dog walker, and meet other dogs in Happy Tails.</p>
-      <div class="cols">
-        <div class="panel">
-          <h3>New</h3>
-          <ul class="new">
-            <li>Tap a dog in Happy Tails and its card floats over the blurred screen.</li>
-            <li>Love a dog and the card celebrates with hearts and a quick thanks.</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>Improved</h3>
-          <ul class="new">
-            <li>The dog’s Pack and Love buttons sit side by side, the same size.</li>
-          </ul>
-          <h3>Fixed</h3>
-          <ul class="new">
-            <li>Happy Tails no longer flashes cartoon breed art before a dog’s real photo loads.</li>
-          </ul>
+    <section class="build" id="build-50" data-platforms="ios watch">
+      <p class="release-meta">
+        <span class="tag live">Live</span>
+        <span>1.2 · Build 50 · <time datetime="2026-12-23">Dec 23, 2026</time></span>
+        <span class="plat-pill">iPhone</span>
+        <span class="plat-pill">Apple Watch</span>
+      </p>
+      <h2>Past walks, shareable dog cards, and every walk on Home</h2>
+      <p class="lede">Log a walk you forgot to record, import older Apple Health workouts, and scroll your entire walk history right from Home.</p>
+
+      <div class="hero-card">
+        <div class="hero-gallery">
+          <figure>
+            <img src="/apps/alltails/img/happy-tails-40.webp" alt="Happy Tails wall showing public dogs in AllTails" loading="eager">
+            <figcaption>Happy Tails</figcaption>
+          </figure>
+          <figure>
+            <img src="/apps/alltails/img/dog-40.webp" alt="Dog trading card sheet with Love and Share buttons" loading="eager">
+            <figcaption>Shareable dog cards</figcaption>
+          </figure>
+          <figure>
+            <img src="/apps/alltails/img/detail-40.webp" alt="Walk detail view with route map and stats" loading="eager">
+            <figcaption>Full walk history &amp; maps</figcaption>
+          </figure>
         </div>
       </div>
-    </section>
-    <section class="build" id="build-40">
-      <p class="when"><span>1.0 · Build 40 · <time datetime="2026-12-17">Dec 17, 2026</time></span> <span class="tag">Team</span></p>
-      <h2>Meet the pups in Happy Tails</h2>
-      <p>Open a card to show some love. Tap a pack name to follow all their public dogs.</p>
-      <p>Public dogs appear automatically. Open Profile → Settings → Sharing to hide a dog or add a public pack photo.</p>
-    </section>
-    <section class="build" id="build-37">
-      <p class="when"><span>1.0 · Build 37 · <time datetime="2026-12-16">Dec 16, 2026</time></span> <span class="tag">Team</span></p>
-      <h2>Meet the dogs in The Dog Show</h2>
-      <p>Browse dogs on Home, tap a card and send a link. Enter your own dog in Profile → Settings → Sharing.</p>
-      <p>Tap your pack to rename it or invite someone. Open your streak to see the month, or check Milestones for your new pins.</p>
-    </section>
-    <section class="build" id="build-24">
-      <p class="when"><span>1.0 · Build 24 · <time datetime="2026-12-07">Dec 7, 2026</time></span> <span class="tag">Beta</span></p>
-      <h2>Explore ranks dogs by happy minutes</h2>
-      <div class="cols">
-        <div class="panel">
-          <h3>New</h3>
-          <ul class="new">
-            <li>Sort Explore by Happy Minutes, Streak or Newest.</li>
-          </ul>
-          <h3>Improved</h3>
-          <ul class="new">
-            <li>The board counts each dog’s happy minutes this week instead of miles.</li>
-          </ul>
-          <h3>Not yet</h3>
-          <ul class="new later">
-            <li>Walks imported from Apple Health don’t count toward the board.</li>
-          </ul>
+
+      <ul class="highlights">
+        <li><strong>Log past walks:</strong> add a walk by hand in Log Activity, or import from Apple Health as far back as Health goes.</li>
+        <li><strong>Shareable dog cards:</strong> cards open in a sheet with the heart up top and a link to the pack underneath, and dog links open straight in the app.</li>
+        <li><strong>Every walk on Home:</strong> keep scrolling to see your full history, with search and sort under Search Walks.</li>
+        <li><strong>Pack edits stay in sync:</strong> when someone trims or edits a pack walk, everyone in the pack sees the update.</li>
+      </ul>
+
+      <details class="more-details">
+        <summary>View all 10 changes in 1.2</summary>
+        <div class="cols">
+          <div class="panel">
+            <h3>New</h3>
+            <ul class="new">
+              <li>Add a walk you already took in Log Activity, or import it from Apple Health beyond 90 days.</li>
+              <li>People can share a new public dog’s card. Owners of dogs already public are asked once on Happy Tails.</li>
+              <li>Keep scrolling Home to see every walk. Search and sort moved to Search Walks in the filter menu.</li>
+            </ul>
+            <h3>Improved</h3>
+            <ul class="new">
+              <li>A dog’s card opens in a sheet, with the heart beside Share and a link to the pack underneath.</li>
+              <li>Dog links open straight in AllTails when the app is installed, with the heart ready right away.</li>
+              <li>Route maps fill in after fast scrolling and stay up when your connection drops.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Fixed</h3>
+            <ul class="new">
+              <li>Trims and edits to a pack walk show on everyone’s phone in the pack.</li>
+              <li>If Apple ends your session, AllTails asks you to sign back in and keeps your walks instead of starting an empty backup.</li>
+              <li>Walks back up again after a phone lands on a new account, and restore brings back accounts with more than 1,000 walks.</li>
+              <li>Home’s bell in dark mode, walk dates in Activity after joining a pack, and calendar minutes.</li>
+            </ul>
+          </div>
         </div>
-        <div class="panel">
-          <h3>Try this</h3>
-          <ul class="try">
-            <li><label><input type="checkbox"><span>Take a walk, then open Explore. Is your dog where you’d expect on the board?</span></label></li>
-            <li><label><input type="checkbox"><span>Switch between Happy Minutes, Streak and Newest. Does each order look right?</span></label></li>
-          </ul>
+      </details>
+    </section>
+
+    <section class="build" id="build-48" data-platforms="ios">
+      <p class="release-meta">
+        <span>1.1 · Build 48 · <time datetime="2026-12-22">Dec 22, 2026</time></span>
+        <span class="plat-pill">iPhone</span>
+      </p>
+      <h2>Faster pack joins and rock-solid sign-in</h2>
+      <p class="lede">Joining a pack confirms right away even on a slow connection, and your account stays signed in when service drops.</p>
+
+      <div class="hero-card tone-pack">
+        <div class="hero-gallery two">
+          <figure>
+            <img src="/apps/alltails/img/pack-40.webp" alt="AllTails pack view with dogs and weekly activity" loading="lazy">
+            <figcaption>Your pack &amp; week</figcaption>
+          </figure>
+          <figure>
+            <img src="/apps/alltails/img/public-pack-40.webp" alt="Public pack profile showing dogs" loading="lazy">
+            <figcaption>Public pack page</figcaption>
+          </figure>
         </div>
       </div>
+
+      <ul class="highlights">
+        <li><strong>Instant pack confirmation:</strong> you see “You’re in!” as soon as an invite is accepted, and the dogs fill in as they load.</li>
+        <li><strong>Stay signed in offline:</strong> your account, pack, and backup stay intact when your connection drops during a refresh.</li>
+        <li><strong>In-app What’s New:</strong> shows once after an update, and opens any time from Settings.</li>
+      </ul>
+
+      <details class="more-details">
+        <summary>View all 4 changes in 1.1</summary>
+        <div class="cols">
+          <div class="panel">
+            <h3>New</h3>
+            <ul class="new">
+              <li>What’s New shows once after an update. Settings opens it any time.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Fixed</h3>
+            <ul class="new">
+              <li>You see “You’re in!” when you join a pack, even on a slow connection. The dogs show up once they load.</li>
+              <li>You keep your account, pack and backup when your connection drops.</li>
+              <li>One invite link sends the owner one notification, not two.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
     </section>
-    <section class="build" id="build-23">
-      <p class="when"><span>1.0 · Build 23 · <time datetime="2026-12-03">Dec 3, 2026</time></span> <span class="tag">Beta</span></p>
+
+    <section class="build" id="build-47" data-platforms="ios watch">
+      <p class="release-meta">
+        <span>1.0 · Build 47 · <time datetime="2026-12-21">Dec 21, 2026</time></span>
+        <span class="plat-pill">iPhone</span>
+        <span class="plat-pill">Apple Watch</span>
+      </p>
+      <h2>AllTails launches on the App Store</h2>
+      <p class="lede">Track every dog walk on iPhone or Apple Watch, share a pack with family or your dog walker, and meet other pups in Happy Tails.</p>
+
+      <div class="hero-card tone-launch">
+        <div class="hero-gallery two">
+          <figure>
+            <img src="/apps/alltails/img/screen-walk-live-b19.webp" alt="Live dog walk map on iPhone" loading="lazy">
+            <figcaption>Live GPS walk tracking</figcaption>
+          </figure>
+          <figure>
+            <img src="/apps/alltails/img/pins-40.webp" alt="Dog milestone pins in AllTails" loading="lazy">
+            <figcaption>Milestones &amp; pins</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <ul class="highlights">
+        <li><strong>Floating dog cards:</strong> tap any dog in Happy Tails and its card floats over a blurred backdrop.</li>
+        <li><strong>Show some love:</strong> tap Love on a dog’s card for a burst of hearts and a quick thanks.</li>
+        <li><strong>Cleaner card actions:</strong> Pack and Love sit side by side at the same size, with real dog photos loading cleanly.</li>
+      </ul>
+    </section>
+
+    <section class="build" id="build-23" data-platforms="ios">
+      <p class="release-meta">
+        <span>1.0 · Build 23 · <time datetime="2026-12-03">Dec 3, 2026</time></span>
+        <span class="plat-pill">iPhone</span>
+      </p>
       <h2>Share cards that move</h2>
-      <p class="lede">Three walk cards come in with a little motion and share as a short video. One is new, and it’s only your dog.</p>
+      <p class="lede">Three walk cards come in with motion and export as a 5-second video, including Portrait for just your dog.</p>
       <div class="shots">
         <figure><video src="/apps/alltails/video/share-portrait-b23.mp4" poster="/apps/alltails/img/share-portrait-b23.webp" width="540" height="960" autoplay muted loop playsinline aria-label="Portrait card: Ralph’s photo pushes in and his name rises under it."></video><figcaption>Portrait. Photo and name, no numbers.</figcaption></figure>
         <figure><video src="/apps/alltails/video/share-bignumber-b23.mp4" poster="/apps/alltails/img/share-bignumber-b23.webp" width="540" height="960" autoplay muted loop playsinline aria-label="Big Number card: the miles count up to 0.20."></video><figcaption>Big Number counts up.</figcaption></figure>
         <figure><video src="/apps/alltails/video/share-poster-b23.mp4" poster="/apps/alltails/img/share-poster-b23.webp" width="540" height="960" autoplay muted loop playsinline aria-label="Poster card: RALPH slides in and his photo pops up."></video><figcaption>Poster. The dog pops in.</figcaption></figure>
       </div>
       <button class="motion alternate-label" type="button" hidden><span>Pause the cards</span><span>Play the cards</span></button>
-      <div class="cols">
-        <div class="panel">
-          <h3>New</h3>
-          <ul class="new">
-            <li>Portrait card: your dog’s photo and name.</li>
-            <li>Portrait, Big Number and Poster share as a 5 second video.</li>
-            <li>Motion switch in each card’s settings. Off shares a picture.</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>Try this</h3>
-          <ul class="try">
-            <li><label><input type="checkbox"><span>Take a walk, tap Share Walk and swipe through the cards.</span></label></li>
-            <li><label><input type="checkbox"><span>Text a video card to a friend. How does it look when it lands?</span></label></li>
-            <li><label><input type="checkbox"><span>Share Portrait to an Instagram story.</span></label></li>
-            <li><label><input type="checkbox"><span>Walk two dogs, then swipe to Poster. Does it fit them both?</span></label></li>
-            <li><label><input type="checkbox"><span>Turn Motion off in a card’s settings and share it. You should get a picture.</span></label></li>
-          </ul>
-        </div>
-      </div>
     </section>
 
     <section class="earlier">
-      <h2>Earlier builds</h2>
+      <h2>Earlier beta builds</h2>
       <details>
-        <summary><span class="when">1.0 · Build 22 · <time datetime="2026-12-03">Dec 3, 2026</time></span><b>Explore is a wall of dog cards</b></summary>
+        <summary><span class="when">1.0 · Build 40 · <time datetime="2026-12-17">Dec 17, 2026</time></span><b>Meet the pups in Happy Tails</b></summary>
         <ul class="new">
-          <li>Explore opens on Everyone. Following is the second tab.</li>
-          <li>Rank by distance, streak or newest.</li>
-          <li>Thirteen breed portraits for dogs without a photo.</li>
-          <li>Show City: you choose whether your dog’s city appears. Never the route.</li>
+          <li>Open a card to show some love, or tap a pack name to follow all their public dogs.</li>
+          <li>Hide a dog or add a public pack photo anytime in Profile → Settings → Sharing.</li>
         </ul>
       </details>
       <details>
-        <summary><span class="when">1.0 · Build 21 · <time datetime="2026-12-03">Dec 3, 2026</time></span><b>Explore arrives</b></summary>
+        <summary><span class="when">1.0 · Build 37 · <time datetime="2026-12-16">Dec 16, 2026</time></span><b>Meet the dogs in The Dog Show</b></summary>
         <ul class="new">
-          <li>Put a dog on Explore and follow other dogs. Their week shows under Following.</li>
-          <li>Report and Block are under the more button on any dog.</li>
-          <li>Walk share cards show distance and time. Pace is on the Photo card only.</li>
+          <li>Browse dogs on Home, tap a card, and send a link.</li>
+          <li>Tap your pack to rename it or invite someone, open your streak for the month, or check Milestones for new pins.</li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="when">1.0 · Build 24 · <time datetime="2026-12-07">Dec 7, 2026</time></span><b>Explore ranks dogs by happy minutes</b></summary>
+        <ul class="new">
+          <li>Sort Explore by Happy Minutes, Streak or Newest.</li>
+          <li>Counts each dog’s happy minutes this week instead of miles.</li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="when">1.0 · Build 22 · <time datetime="2026-12-03">Dec 3, 2026</time></span><b>Explore is a wall of dog cards</b></summary>
+        <ul class="new">
+          <li>Explore opens on Everyone, with Following as the second tab.</li>
+          <li>Thirteen breed portraits for dogs without a photo, plus opt-in Show City.</li>
         </ul>
       </details>
       <details>
         <summary><span class="when">1.0 · Build 20 · <time datetime="2026-12-03">Dec 3, 2026</time></span><b>Dog pages and trading cards</b></summary>
         <ul class="new">
-          <li>Every dog has a page: its card, its week against what a dog like it needs, and milestones.</li>
-          <li>Cards get shinier as a dog earns milestones: Rookie, Silver, Gold, Holo.</li>
-          <li>Share Card sends a short looping video or a picture.</li>
-          <li>Setup asks to connect Apple Health, so walks save as workouts.</li>
-        </ul>
-      </details>
-      <details>
-        <summary><span class="when">1.0 · Build 19 · <time datetime="2026-11-24">Nov 24, 2026</time></span><b>Fixes from a phone pass</b></summary>
-        <ul class="new">
-          <li>Share Recap shows the recap in the share sheet before you send it.</li>
-          <li>Pack Activity opens straight to the activity.</li>
-          <li>History cards show a photo only when the walk has one.</li>
+          <li>Every dog has a page with its card, weekly goal, and milestones (Rookie, Silver, Gold, Holo).</li>
+          <li>Setup asks to connect Apple Health so walks save as workouts.</li>
         </ul>
       </details>
       <details>
         <summary><span class="when">1.0 · Build 18 · <time datetime="2026-11-24">Nov 24, 2026</time></span><b>Widgets match the app</b></summary>
         <ul class="new">
-          <li>Home Screen and Lock Screen widgets, the walk Live Activity and the Watch complication use the same font as the app.</li>
+          <li>Home Screen and Lock Screen widgets, the walk Live Activity, and the Watch complication use the same font as the app.</li>
         </ul>
       </details>
     </section>
@@ -227,6 +270,22 @@
     </div>
   </footer>
   <script>
+    // Platform filter pills
+    (function () {
+      var pills = document.querySelectorAll(".filter-pill");
+      var builds = document.querySelectorAll(".build[data-platforms]");
+      if (!pills.length || !builds.length) return;
+      pills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          var key = pill.getAttribute("data-filter");
+          pills.forEach(function (p) { p.setAttribute("aria-pressed", p === pill ? "true" : "false"); });
+          builds.forEach(function (b) {
+            var plats = (b.getAttribute("data-platforms") || "").split(/\s+/);
+            b.hidden = key !== "all" && plats.indexOf(key) === -1;
+          });
+        });
+      });
+    })();
     // One button pauses the three card videos. They start still for reduced motion.
     (function () {
       var vids = document.querySelectorAll(".shots video"), b = document.querySelector(".motion");
